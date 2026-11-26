@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#28222e"/>
+      <stop offset="100%" stop-color="#14131a"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffe082"/>
+      <stop offset="100%" stop-color="#c89636"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <!-- Three interlocking rings: Than - Tam - Tri -->
+  <circle cx="275" cy="175" r="64" fill="none" stroke="url(#gold)" stroke-width="2.8" stroke-opacity="0.9"/>
+  <circle cx="365" cy="175" r="64" fill="none" stroke="url(#gold)" stroke-width="2.8" stroke-opacity="0.9"/>
+  <circle cx="320" cy="238" r="64" fill="none" stroke="url(#gold)" stroke-width="2.8" stroke-opacity="0.9"/>
+  <!-- 11 satellite community stars -->
+  <g fill="#ffe082" fill-opacity="0.85">
+    <circle cx="170" cy="125" r="4"/><circle cx="150" cy="185" r="4.5"/><circle cx="175" cy="248" r="4"/>
+    <circle cx="235" cy="92" r="4"/><circle cx="320" cy="78" r="5"/><circle cx="405" cy="92" r="4"/>
+    <circle cx="465" cy="125" r="4"/><circle cx="490" cy="185" r="4.5"/><circle cx="465" cy="248" r="4"/>
+    <circle cx="250" cy="298" r="4"/><circle cx="390" cy="298" r="4"/>
+  </g>
+  <rect x="44" y="36" width="234" height="32" rx="16" fill="#2f2838" stroke="url(#gold)" stroke-width="1.2"/>
+  <text x="161" y="57" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" letter-spacing="1.2" fill="#ffe082">11 FANPAGE CỘNG ĐỒNG</text>
+  <text x="320" y="344" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="23" font-weight="700" fill="#f8f8fa">HỆ SINH THÁI THÂN - TÂM - TRÍ</text>
+  <text x="320" y="372" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#cbc4d4">Đồng hành cùng người đi làm độ tuổi 38–58</text>
+</svg>

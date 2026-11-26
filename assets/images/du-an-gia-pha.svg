@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2c2219"/>
+      <stop offset="100%" stop-color="#17120e"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffe082"/>
+      <stop offset="100%" stop-color="#c89636"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <!-- Heritage lineage tree & traditional bronze drum concentric motif -->
+  <circle cx="320" cy="188" r="102" fill="none" stroke="url(#gold)" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <circle cx="320" cy="188" r="82" fill="none" stroke="url(#gold)" stroke-opacity="0.45" stroke-width="1.8"/>
+  <g stroke="url(#gold)" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M320 262 V176"/>
+    <path d="M320 212 C292 200 272 178 266 150"/>
+    <path d="M320 212 C348 200 368 178 374 150"/>
+    <path d="M320 184 C302 166 294 146 296 126"/>
+    <path d="M320 184 C338 166 346 146 344 126"/>
+    <path d="M286 264 Q320 252 354 264"/>
+  </g>
+  <g fill="#ffe082">
+    <circle cx="266" cy="148" r="5.5"/><circle cx="374" cy="148" r="5.5"/>
+    <circle cx="296" cy="124" r="5.5"/><circle cx="344" cy="124" r="5.5"/>
+    <circle cx="320" cy="114" r="6.5"/>
+  </g>
+  <rect x="44" y="36" width="218" height="32" rx="16" fill="#36291e" stroke="url(#gold)" stroke-width="1.2"/>
+  <text x="153" y="57" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" letter-spacing="1.2" fill="#ffe082">DI SẢN DÒNG TỘC</text>
+  <text x="320" y="344" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="23" font-weight="700" fill="#f8f8fa">GIA PHẢ CHI II HỌ NGUYỄN KIÊM</text>
+  <text x="320" y="372" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#d6c7b8">Gìn giữ cội nguồn &amp; tiếp nối truyền thống nhiều thế hệ</text>
+</svg>
