@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 96" fill="none">
+  <defs>
+    <linearGradient id="indecoAmber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFB830"/>
+      <stop offset="55%" stop-color="#F28C1B"/>
+      <stop offset="100%" stop-color="#E8641B"/>
+    </linearGradient>
+  </defs>
+  <!-- 3-Hexagon INDECO Mark -->
+  <g transform="translate(8,8)">
+    <!-- Left hexagon -->
+    <polygon points="22,22 36,30 36,48 22,56 8,48 8,30" stroke="url(#indecoAmber)" stroke-width="7.5" stroke-linejoin="round" fill="none"/>
+    <!-- Top-right hexagon -->
+    <polygon points="48,6 62,14 62,32 48,40 34,32 34,14" stroke="url(#indecoAmber)" stroke-width="7.5" stroke-linejoin="round" fill="none"/>
+    <!-- Bottom-right hexagon -->
+    <polygon points="48,40 62,48 62,66 48,74 34,66 34,48" stroke="url(#indecoAmber)" stroke-width="7.5" stroke-linejoin="round" fill="none"/>
+    <!-- Center core -->
+    <circle cx="35" cy="40" r="5" fill="#167D9A"/>
+  </g>
+  <!-- INDECO Wordmark -->
+  <text x="88" y="61" font-family="'Plus Jakarta Sans', 'Be Vietnam Pro', Arial, sans-serif" font-weight="800" font-size="44" letter-spacing="3" fill="currentColor">INDECO</text>
+</svg>

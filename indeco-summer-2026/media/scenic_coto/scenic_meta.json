@@ -1,0 +1,30 @@
+[
+  {
+    "id": "coto_hong_van",
+    "label": "Bãi biển Hồng Vàn – Cô Tô, Quảng Ninh",
+    "webp": "media/scenic_coto/coto_hong_van.webp",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons / Tư liệu minh họa Cô Tô"
+  },
+  {
+    "id": "coto_cot_co",
+    "label": "Cột cờ Tổ quốc trên đảo Cô Tô, Quảng Ninh",
+    "webp": "media/scenic_coto/coto_cot_co.webp",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons / Tư liệu minh họa Cô Tô"
+  },
+  {
+    "id": "coto_dao_su_tu",
+    "label": "Đảo Sư Tử – Cô Tô, Quảng Ninh",
+    "webp": "media/scenic_coto/coto_dao_su_tu.webp",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons / Tư liệu minh họa Cô Tô"
+  },
+  {
+    "id": "coto_au_cang",
+    "label": "Âu cảng Cô Tô – Quảng Ninh",
+    "webp": "media/scenic_coto/coto_au_cang.webp",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons / Tư liệu minh họa Cô Tô"
+  }
+]

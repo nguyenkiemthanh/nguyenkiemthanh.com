@@ -1,0 +1,20 @@
+{
+  "brand": {
+    "name": "INDECO",
+    "fullName": "Công ty Cổ phần Đầu tư Phát triển Công nghiệp",
+    "heritageTitle": "INDECO MEMORY – HÀNH TRÌNH VÀ DI SẢN"
+  },
+  "activeEventId": "summer-2026-coto",
+  "events": [
+    {
+      "id": "summer-2026-coto",
+      "title": "INDECO SUMMER 2026",
+      "subtitle": "CÔ TÔ – GẮN KẾT ĐỂ VƯƠN XA",
+      "dateRange": "18–20.06.2026",
+      "location": "Cô Tô – Vân Đồn – Quảng Ninh",
+      "duration": "3 ngày 2 đêm",
+      "catalogPath": "src/data/media_catalog.json",
+      "status": "published"
+    }
+  ]
+}
