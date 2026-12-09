@@ -1,102 +1,124 @@
 'use strict';
 
 /**
- * Kịch bản điều khiển giao diện Website Thương hiệu Cá nhân
- * Nguyễn Kiêm Thành — nguyenkiemthanh.com
- * Chuẩn DOM/Selector thuần khiết, không phụ thuộc thư viện nặng.
+ * Kịch bản tương tác Editorial Luxury — nguyenkiemthanh.com
+ * Thuần DOM/Selector, tối ưu hiệu năng và khả năng truy cập.
  */
 
-const toggleActive = function (elem) {
-  if (elem) elem.classList.toggle('active');
-};
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* 1. Đóng/mở thông tin liên hệ trên thanh bên (khổ điện thoại & máy tính bảng) */
-const sidebar = document.querySelector('[data-sidebar]');
-const sidebarBtn = document.querySelector('[data-sidebar-btn]');
+/* 1. Mobile Navigation Drawer */
+const mobileMenuBtn = document.querySelector('[data-mobile-menu-btn]');
+const mainNav = document.querySelector('[data-nav]');
+const navLinks = document.querySelectorAll('[data-nav-link]');
 
-if (sidebar && sidebarBtn) {
-  sidebarBtn.addEventListener('click', function () {
-    toggleActive(sidebar);
-    const isExpanded = sidebar.classList.contains('active');
-    sidebarBtn.setAttribute('aria-expanded', String(isExpanded));
+if (mobileMenuBtn && mainNav) {
+  mobileMenuBtn.addEventListener('click', function () {
+    const isOpen = mainNav.classList.toggle('open');
+    mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  navLinks.forEach(function (link) {
+    link.addEventListener('click', function () {
+      mainNav.classList.remove('open');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    });
   });
 }
 
-/* 2. Điều hướng mượt mà giữa 5 chuyên mục chính */
-const navigationLinks = document.querySelectorAll('[data-nav-link]');
-const pages = document.querySelectorAll('[data-page]');
+/* 2. Active Nav Link on Scroll + Smooth Scroll Reveal */
+const revealElements = document.querySelectorAll('.reveal');
+const sections = document.querySelectorAll('[data-section]');
 
-const activatePage = function (targetPageKey) {
-  pages.forEach(function (page) {
-    const isMatch = page.dataset.page === targetPageKey;
-    page.classList.toggle('active', isMatch);
+if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+  const revealObserver = new IntersectionObserver(
+    function (entries, observer) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          const delay = Number(entry.target.dataset.revealDelay || 0);
+          setTimeout(function () {
+            entry.target.classList.add('is-visible');
+          }, delay);
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+  );
+
+  revealElements.forEach(function (el) {
+    revealObserver.observe(el);
+  });
+} else {
+  revealElements.forEach(function (el) {
+    el.classList.add('is-visible');
+  });
+}
+
+if ('IntersectionObserver' in window && sections.length > 0) {
+  const navObserver = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        const id = entry.target.getAttribute('id');
+        navLinks.forEach(function (link) {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+        });
+      });
+    },
+    { threshold: 0.3, rootMargin: '-80px 0px -40% 0px' }
+  );
+
+  sections.forEach(function (sec) {
+    navObserver.observe(sec);
+  });
+}
+
+/* 3. Cursor-Tracking Spotlight on Bento & Showcase Cards */
+if (!prefersReducedMotion) {
+  document.querySelectorAll('[data-spotlight]').forEach(function (card) {
+    card.addEventListener('pointermove', function (e) {
+      const rect = card.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      card.style.setProperty('--mouse-x', x.toFixed(2) + '%');
+      card.style.setProperty('--mouse-y', y.toFixed(2) + '%');
+    });
   });
 
-  navigationLinks.forEach(function (navBtn) {
-    const isMatch = navBtn.dataset.navTarget === targetPageKey;
-    navBtn.classList.toggle('active', isMatch);
-  });
+  const tiltCard = document.querySelector('[data-tilt-card]');
+  if (tiltCard) {
+    tiltCard.addEventListener('pointermove', function (e) {
+      const rect = tiltCard.getBoundingClientRect();
+      const rx = ((e.clientY - rect.top) / rect.height - 0.5) * -5;
+      const ry = ((e.clientX - rect.left) / rect.width - 0.5) * 5;
+      tiltCard.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+    });
+    tiltCard.addEventListener('pointerleave', function () {
+      tiltCard.style.transform = '';
+    });
+  }
+}
 
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-};
-
-navigationLinks.forEach(function (navBtn) {
-  navBtn.addEventListener('click', function () {
-    activatePage(this.dataset.navTarget);
-  });
-});
-
-document.querySelectorAll('[data-jump-page]').forEach(function (jumpBtn) {
-  jumpBtn.addEventListener('click', function () {
-    activatePage(this.dataset.jumpPage);
-  });
-});
-
-/* 3. Bộ lọc danh mục Hệ sinh thái Dự án */
-const select = document.querySelector('[data-select]');
-const selectItems = document.querySelectorAll('[data-select-item]');
-const selectValue = document.querySelector('[data-select-value]');
+/* 4. Bộ lọc Hệ sinh thái Dự án */
 const filterButtons = document.querySelectorAll('[data-filter-btn]');
 const filterItems = document.querySelectorAll('[data-filter-item]');
-
-const applyProjectFilter = function (selectedCategory) {
-  filterItems.forEach(function (item) {
-    const matches =
-      selectedCategory === 'all' || item.dataset.category === selectedCategory;
-    item.classList.toggle('active', matches);
-  });
-};
-
-if (select) {
-  select.addEventListener('click', function () {
-    toggleActive(this);
-  });
-}
-
-selectItems.forEach(function (item) {
-  item.addEventListener('click', function () {
-    const val = this.dataset.filterValue || 'all';
-    if (selectValue) selectValue.textContent = this.textContent.trim();
-    if (select) select.classList.remove('active');
-    applyProjectFilter(val);
-  });
-});
-
-let lastActiveFilterBtn = filterButtons[0] || null;
 
 filterButtons.forEach(function (btn) {
   btn.addEventListener('click', function () {
     const val = this.dataset.filterValue || 'all';
-    if (selectValue) selectValue.textContent = this.textContent.trim();
-    applyProjectFilter(val);
-
-    if (lastActiveFilterBtn) lastActiveFilterBtn.classList.remove('active');
-    this.classList.add('active');
-    lastActiveFilterBtn = this;
+    filterButtons.forEach(function (b) {
+      b.classList.toggle('active', b === btn);
+    });
+    filterItems.forEach(function (item) {
+      const matches = val === 'all' || item.dataset.category === val;
+      item.classList.toggle('active', matches);
+      if (matches) item.classList.add('is-visible');
+    });
   });
 });
 
-/* 4. Kho nội dung chi tiết cho Dự án & Bài viết Thân - Tâm - Trí */
+/* 5. Kho nội dung chi tiết cho Dự án & Bài viết Thân - Tâm - Trí */
 const DETAIL_CONTENT = {
   'fanpage-11': {
     badge: 'Hệ sinh thái Cộng đồng • 38–58 tuổi',
@@ -203,6 +225,7 @@ const DETAIL_CONTENT = {
   }
 };
 
+/* 6. Modal Chi tiết & Kết nối */
 const modalContainer = document.querySelector('[data-modal-container]');
 const overlay = document.querySelector('[data-overlay]');
 const modalCloseBtn = document.querySelector('[data-modal-close-btn]');
@@ -227,8 +250,8 @@ const setTopicSelection = function (topicVal, topicLabel) {
 
 if (topicSelectBtn) {
   topicSelectBtn.addEventListener('click', function () {
-    toggleActive(this);
-    this.setAttribute('aria-expanded', String(this.classList.contains('active')));
+    const isActive = this.classList.toggle('active');
+    this.setAttribute('aria-expanded', String(isActive));
   });
 }
 
@@ -242,7 +265,6 @@ let currentModalTopic = '';
 
 const closeDetailModal = function () {
   if (modalContainer) modalContainer.classList.remove('active');
-  if (overlay) overlay.classList.remove('active');
 };
 
 const openDetailModal = function (key) {
@@ -256,7 +278,6 @@ const openDetailModal = function (key) {
   currentModalTopic = data.topic || '';
 
   modalContainer.classList.add('active');
-  overlay.classList.add('active');
 };
 
 document.querySelectorAll('[data-detail-trigger]').forEach(function (trigger) {
@@ -278,36 +299,15 @@ document.addEventListener('keydown', function (event) {
 if (modalConnectBtn) {
   modalConnectBtn.addEventListener('click', function () {
     closeDetailModal();
-    activatePage('lien-he');
+    const contactSec = document.getElementById('lien-he');
+    if (contactSec) contactSec.scrollIntoView({ behavior: 'smooth' });
     if (currentModalTopic) {
       setTopicSelection(currentModalTopic, 'Chủ đề: ' + currentModalTopic);
     }
   });
 }
 
-/* 5. Chức năng ướm thử ảnh chân dung trực tiếp trên trình duyệt (100% cục bộ) */
-const portraitInput = document.querySelector('[data-portrait-input]');
-const portraitDisplays = document.querySelectorAll('[data-portrait-display]');
-
-if (portraitInput) {
-  portraitInput.addEventListener('change', function () {
-    const file = this.files && this.files[0];
-    if (!file) return;
-
-    const reader = new FileReader();
-    reader.addEventListener('load', function (e) {
-      const dataUrl = e.target && e.target.result;
-      if (typeof dataUrl === 'string') {
-        portraitDisplays.forEach(function (img) {
-          img.src = dataUrl;
-        });
-      }
-    });
-    reader.readAsDataURL(file);
-  });
-}
-
-/* 6. Biểu mẫu Liên hệ lịch sự — chuẩn tĩnh cho GitHub Pages / Cloudflare Pages */
+/* 7. Biểu mẫu Liên hệ — Chuẩn tĩnh cho GitHub Pages */
 const form = document.querySelector('[data-form]');
 const formInputs = document.querySelectorAll('[data-form-input]');
 const formBtn = document.querySelector('[data-form-btn]');
