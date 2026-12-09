@@ -1,450 +1,929 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Ấn bản kỷ vật 10 trang lưu giữ chuyến đi Xuyên Việt (30/05 – 14/06/2026, Hà Nội ⇄ Đà Lạt, 3.642 km) của đại gia đình ba thế hệ.">
-  <title>Ký Ức Xuyên Việt 2026 — Gửi Đại Gia Đình Thương Yêu</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23231812'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='34' fill='%23DFB46B'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+  <title>Nguyễn Kiêm Thành — Nhà điều hành • Thân - Tâm - Trí &amp; Kết nối Cộng đồng</title>
+  <meta name="description"
+    content="Cổng thông tin thương hiệu cá nhân và di sản kết nối của Nguyễn Kiêm Thành: Điều hành Thép INDECO, Tư vấn Bảo hiểm Chubb Life, Hệ sinh thái 11 Fanpage Thân - Tâm - Trí, CLB Golf Friendship và Gia phả Chi II Họ Nguyễn Kiêm.">
+  <meta name="author" content="Nguyễn Kiêm Thành">
+  <link rel="canonical" href="https://nguyenkiemthanh.com/">
+
+  <!-- Biểu tượng nhận diện NKT -->
+  <link rel="icon" href="./assets/images/favicon.svg" type="image/svg+xml">
+
+  <!-- Phông chữ tiếng Việt chuẩn mực Be Vietnam Pro -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/style.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet">
+
+  <!-- Giao diện tùy biến -->
+  <link rel="stylesheet" href="./assets/css/style.css">
 </head>
-<body data-theme="family-heritage">
-  <canvas id="bokeh-canvas" class="bokeh-canvas" aria-hidden="true"></canvas>
 
-  <!-- WELCOME OVERLAY — PHONG THƯ GIA ĐÌNH 3D MỞ RA ẤN BẢN KỶ VẬT 10 TRANG -->
-  <div id="welcome-overlay" class="welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
-    <div class="envelope-backdrop" aria-hidden="true"></div>
-    <div class="ambient-glow" aria-hidden="true"></div>
+<body>
 
-    <div class="welcome-envelope-stage">
-      <div class="envelope-scene">
-        <div class="silk-envelope" id="silk-envelope">
-          <div class="env-back" aria-hidden="true"></div>
-          <div class="env-letter">
-            <div class="welcome-cameo-ring" id="welcome-cameo-wrap">
-              <img id="welcome-cameo" class="welcome-cameo-img" src="./assets/images/hero-family.webp" alt="Đại gia đình trên đường thông Xuyên Việt 2026">
-            </div>
-            <p id="welcome-eyebrow" class="eyebrow env-eyebrow">Kính tặng Bố Mẹ, gia đình ba anh em và các cháu</p>
-            <h1 id="welcome-title" class="welcome-title">Ký Ức Xuyên Việt 2026</h1>
-            <p id="welcome-subtitle" class="welcome-subtitle">Ấn bản kỷ vật 10 chặng — 16 ngày, 3.642 km gắn kết ba thế hệ từ Hà Nội vào tới Đà Lạt.</p>
-          </div>
-          <div class="env-pocket" aria-hidden="true"></div>
-          <div class="env-flap" aria-hidden="true">
-            <span class="env-wax-seal">✦</span>
-          </div>
+  <main>
+
+    <!--
+      - #THANH BÊN (SIDEBAR THƯƠNG HIỆU CÁ NHÂN)
+    -->
+    <aside class="sidebar" data-sidebar>
+
+      <div class="sidebar-info">
+
+        <figure class="avatar-box" title="Vị trí ảnh chân dung anh Nguyễn Kiêm Thành">
+          <img src="./assets/images/chan-dung-nguyen-kiem-thanh.svg"
+            alt="Chân dung anh Nguyễn Kiêm Thành" width="96" data-portrait-display>
+        </figure>
+
+        <div class="info-content">
+          <h1 class="name" title="Nguyễn Kiêm Thành">Nguyễn Kiêm&nbsp;Thành</h1>
+          <p class="title">Nhà điều hành • Thân&nbsp;-&nbsp;Tâm&nbsp;-&nbsp;Trí</p>
         </div>
-      </div>
 
-      <div class="welcome-cta-stack">
-        <button id="open-gift-btn" class="btn-primary btn-open-gift" type="button">
-          Chạm để mở ấn bản kỷ niệm
+        <button class="info_more-btn" type="button" data-sidebar-btn aria-expanded="false">
+          <span>Thông tin kết nối</span>
+          <ion-icon name="chevron-down" aria-hidden="true"></ion-icon>
         </button>
-        <p id="welcome-hint" class="welcome-hint">Nhạc nền Piano, Guitar &amp; Dàn Dây sẽ vang lên dịu êm khi mở thư.</p>
+
       </div>
-    </div>
-  </div>
 
-  <!-- HEADER & QUICK-JUMP 10 CHAPTER NAVIGATOR -->
-  <header class="gift-header" id="gift-header">
-    <div class="header-inner">
-      <div class="brand-tag" id="header-occasion">Ký Ức Xuyên Việt 2026</div>
-      <nav class="page-dots" id="page-dots" aria-label="Tiến độ 10 Trang Kỷ Vật">
-        <button type="button" class="dot-btn is-active" data-target-page="1" aria-label="Trang 1: Mở đầu và Bản đồ cung đường" aria-current="step"></button>
-        <button type="button" class="dot-btn" data-target-page="2" aria-label="Trang 2: Chặng I Cửa Tùng - Quảng Trị - Huế"></button>
-        <button type="button" class="dot-btn" data-target-page="3" aria-label="Trang 3: Chặng II Ba Tơ - Măng Đen"></button>
-        <button type="button" class="dot-btn" data-target-page="4" aria-label="Trang 4: Chặng III Kon Tum - Pleiku - Buôn Ma Thuột"></button>
-        <button type="button" class="dot-btn" data-target-page="5" aria-label="Trang 5: Chặng IV Cao nguyên Đà Lạt"></button>
-        <button type="button" class="dot-btn" data-target-page="6" aria-label="Trang 6: Chặng V Biển xanh và Đường về Bắc"></button>
-        <button type="button" class="dot-btn" data-target-page="7" aria-label="Trang 7: Những mái ấm và thế hệ"></button>
-        <button type="button" class="dot-btn" data-target-page="8" aria-label="Trang 8: Thước phim 31 khoảnh khắc"></button>
-        <button type="button" class="dot-btn" data-target-page="9" aria-label="Trang 9: Lời từ trái tim và 3 phong ấn tri ân"></button>
-        <button type="button" class="dot-btn" data-target-page="10" aria-label="Trang 10: Lời hẹn cung đường tiếp theo"></button>
-      </nav>
-      <button type="button" id="chapter-menu-btn" class="chapter-trigger-btn" aria-expanded="false" aria-controls="chapter-drawer" aria-label="Mở mục lục 10 trang">
-        <span id="page-counter" class="page-counter" aria-live="polite">1 / 10</span>
-        <span class="chapter-caret" aria-hidden="true">▾</span>
-      </button>
-    </div>
+      <div class="sidebar-info_more">
 
-    <!-- MỤC LỤC NHẢY NHANH 10 CHẶNG -->
-    <div id="chapter-drawer" class="chapter-drawer" hidden>
-      <div class="chapter-drawer-inner">
-        <div class="chapter-drawer-head">
-          <p class="eyebrow">Mục lục ấn bản 10 trang · Chạm để chuyển nhanh</p>
-          <button type="button" id="chapter-drawer-close" class="tool-btn" aria-label="Đóng mục lục">Đóng ✕</button>
-        </div>
-        <div id="chapter-list" class="chapter-grid"></div>
-      </div>
-    </div>
-  </header>
+        <div class="separator"></div>
 
-  <!-- MAIN 10-PAGE HERITAGE STAGE -->
-  <main id="gift-stage" class="gift-stage" tabindex="-1">
+        <ul class="contacts-list">
 
-    <!-- TRANG 01 — ĐẠI GIA ĐÌNH BA THẾ HỆ & BẢN ĐỒ CUNG ĐƯỜNG CHỮ S TƯƠNG TÁC -->
-    <section class="gift-page is-active" data-page="1" aria-labelledby="page1-name">
-      <div class="editorial-stage">
-        <div class="editorial-hero">
-          <div class="portrait-frame portrait-frame--landscape" id="page1-portrait-wrap">
-            <img id="page1-portrait" class="portrait-img portrait-img--group" src="./assets/images/hero-family.webp" alt="Đại gia đình ba thế hệ đứng bên nhau trên con đường rừng thông">
-            <div id="page1-monogram" class="portrait-monogram" hidden aria-hidden="true">GĐ</div>
-          </div>
-          <div class="hero-copy">
-            <span id="page1-badge" class="pill-badge">30/05 – 14/06/2026 · Hà Nội ⇄ Đà Lạt · 3.642 km</span>
-            <p id="page1-eyebrow" class="eyebrow">Trang 01 · Ấn bản kỷ vật 10 trang</p>
-            <h2 id="page1-name" class="display-title">Đại Gia Đình Thương Yêu</h2>
-            <p id="page1-headline" class="lead-subtitle lead-editorial"></p>
-            <div class="gold-divider" aria-hidden="true"></div>
-            <p id="page1-message" class="body-copy"></p>
-            <div id="page1-stats" class="stats-ribbon" aria-label="Thông số hành trình Xuyên Việt"></div>
-            <p class="hero-cue" aria-hidden="true">Chạm vào <strong>từng chặng trên bản đồ dưới đây</strong>, nút <strong>1 / 10 ▾</strong> ở góc trên hoặc <strong>Tiếp →</strong> để lần giở hành trình</p>
-          </div>
-        </div>
-
-        <!-- BẢN ĐỒ CUNG ĐƯỜNG CHỮ S VIỆT NAM TƯƠNG TÁC (CÓ ĐẦY ĐỦ HOÀNG SA & TRƯỜNG SA) -->
-        <section class="route-atlas-card" id="vietnam-route-card" aria-labelledby="atlas-heading">
-          <header class="atlas-header">
-            <p class="eyebrow">Hải trình đường bộ · Công-tơ-mét 182.311 km → 185.953 km</p>
-            <h3 id="atlas-heading" class="chapter-title">Bản Đồ Cung Đường Xuyên Việt Của Đại Gia Đình</h3>
-            <p class="chapter-subtitle">Chạm trực tiếp vào địa danh trên bản đồ hoặc chọn 1 trong 5 chặng bên cạnh để mở ngay trang ảnh của chặng đó.</p>
-          </header>
-
-          <div class="atlas-layout">
-            <div class="atlas-svg-box">
-              <svg class="vietnam-svg" viewBox="0 0 340 520" role="img" aria-label="Bản đồ cung đường Xuyên Việt từ Hà Nội đến Đà Lạt và quần đảo Hoàng Sa, Trường Sa của Việt Nam">
-                <defs>
-                  <linearGradient id="vnLandGrad" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#EFE4D0" />
-                    <stop offset="100%" stop-color="#DFD2B9" />
-                  </linearGradient>
-                  <linearGradient id="routeGoldGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#B3543A" />
-                    <stop offset="55%" stop-color="#9D6B30" />
-                    <stop offset="100%" stop-color="#355341" />
-                  </linearGradient>
-                </defs>
-
-                <!-- Đường bờ biển & dáng hình chữ S Việt Nam khái quát nghệ thuật -->
-                <path class="vn-silhouette" d="M88,26 L132,20 L166,34 L182,58 L176,86 L154,108 L148,136 L160,172 L184,214 L212,254 L234,296 L242,346 L236,392 L214,428 L178,448 L152,474 L130,486 L116,468 L132,438 L162,416 L184,386 L182,342 L172,298 L156,258 L138,218 L122,174 L112,134 L82,106 L58,82 L64,48 Z" fill="url(#vnLandGrad)" stroke="rgba(157,107,48,0.42)" stroke-width="1.6" />
-
-                <!-- Đảo Phú Quốc & Côn Đảo -->
-                <ellipse cx="100" cy="458" rx="6" ry="9" fill="#E5D7BF" stroke="rgba(157,107,48,0.45)" stroke-width="1" />
-                <circle cx="168" cy="488" r="3.2" fill="#E5D7BF" stroke="rgba(157,107,48,0.45)" stroke-width="1" />
-
-                <!-- Quần đảo Hoàng Sa (Việt Nam) -->
-                <g class="sovereignty-group" aria-label="Quần đảo Hoàng Sa của Việt Nam">
-                  <circle cx="278" cy="214" r="2.8" fill="#9D6B30" />
-                  <circle cx="288" cy="219" r="2.2" fill="#9D6B30" />
-                  <circle cx="272" cy="223" r="2.0" fill="#9D6B30" />
-                  <circle cx="284" cy="227" r="1.8" fill="#9D6B30" />
-                  <text x="280" y="242" text-anchor="middle" class="svg-island-label">QĐ. Hoàng Sa</text>
-                  <text x="280" y="252" text-anchor="middle" class="svg-island-sub">(Việt Nam)</text>
-                </g>
-
-                <!-- Quần đảo Trường Sa (Việt Nam) -->
-                <g class="sovereignty-group" aria-label="Quần đảo Trường Sa của Việt Nam">
-                  <circle cx="282" cy="404" r="2.8" fill="#9D6B30" />
-                  <circle cx="294" cy="410" r="2.2" fill="#9D6B30" />
-                  <circle cx="274" cy="416" r="2.2" fill="#9D6B30" />
-                  <circle cx="288" cy="421" r="2.0" fill="#9D6B30" />
-                  <circle cx="298" cy="398" r="1.8" fill="#9D6B30" />
-                  <text x="284" y="437" text-anchor="middle" class="svg-island-label">QĐ. Trường Sa</text>
-                  <text x="284" y="447" text-anchor="middle" class="svg-island-sub">(Việt Nam)</text>
-                </g>
-
-                <!-- Đường đi chiều vào (Hà Nội -> Miền Trung -> Tây Nguyên -> Đà Lạt) -->
-                <path class="svg-route-path" d="M134,92 C136,126 144,158 164,202 C176,226 192,244 202,272 C194,292 188,314 192,340 C195,358 202,372 208,384" fill="none" stroke="url(#routeGoldGrad)" stroke-width="3.4" stroke-linecap="round" />
-
-                <!-- Đường về ven biển (Đà Lạt -> Vĩnh Hy -> Tuy An -> Hải Vân -> Nghệ An -> Ninh Bình -> Hà Nội) -->
-                <path class="svg-return-path" d="M208,384 C224,386 234,376 232,352 C230,318 220,280 198,244 C176,208 156,168 142,126 C138,112 136,102 134,92" fill="none" stroke="#355341" stroke-width="2.1" stroke-dasharray="5 4" stroke-linecap="round" />
-
-                <!-- Các điểm chạm tương tác trên bản đồ -->
-                <g class="map-pin" data-jump-page="1" tabindex="0" role="button" aria-label="Hà Nội - Điểm xuất phát và về đích">
-                  <circle cx="134" cy="92" r="8" class="pin-halo" />
-                  <circle cx="134" cy="92" r="4.8" class="pin-core pin-core--origin" />
-                  <text x="122" y="88" text-anchor="end" class="svg-pin-label svg-pin-label--strong">Hà Nội</text>
-                </g>
-
-                <g class="map-pin" data-jump-page="6" tabindex="0" role="button" aria-label="Ninh Bình và Nghệ An - Chặng V đường về">
-                  <circle cx="143" cy="136" r="4" class="pin-core pin-core--return" />
-                  <text x="131" y="140" text-anchor="end" class="svg-pin-label">Ninh Bình · Nghệ An</text>
-                </g>
-
-                <g class="map-pin" data-jump-page="2" tabindex="0" role="button" aria-label="Cửa Tùng, Quảng Trị và Cố đô Huế - Mở Trang 2">
-                  <circle cx="176" cy="222" r="8" class="pin-halo" />
-                  <circle cx="176" cy="222" r="4.8" class="pin-core" />
-                  <text x="164" y="220" text-anchor="end" class="svg-pin-label svg-pin-label--strong">Quảng Trị · Huế</text>
-                </g>
-
-                <g class="map-pin" data-jump-page="6" tabindex="0" role="button" aria-label="Hải Vân Quan - Mở Trang 6">
-                  <circle cx="192" cy="244" r="4" class="pin-core pin-core--return" />
-                  <text x="181" y="248" text-anchor="end" class="svg-pin-label">Hải Vân Quan</text>
-                </g>
-
-                <g class="map-pin" data-jump-page="3" tabindex="0" role="button" aria-label="Ba Tơ và Măng Đen - Mở Trang 3">
-                  <circle cx="198" cy="276" r="8" class="pin-halo" />
-                  <circle cx="198" cy="276" r="4.8" class="pin-core" />
-                  <text x="186" y="279" text-anchor="end" class="svg-pin-label svg-pin-label--strong">Ba Tơ · Măng Đen</text>
-                </g>
-
-                <g class="map-pin" data-jump-page="4" tabindex="0" role="button" aria-label="Kon Tum, Pleiku và Buôn Ma Thuột - Mở Trang 4">
-                  <circle cx="191" cy="326" r="8" class="pin-halo" />
-                  <circle cx="191" cy="326" r="4.8" class="pin-core" />
-                  <text x="179" y="329" text-anchor="end" class="svg-pin-label svg-pin-label--strong">Kon Tum · Pleiku · BMT</text>
-                </g>
-
-                <g class="map-pin" data-jump-page="6" tabindex="0" role="button" aria-label="Tuy An và Vịnh Vĩnh Hy - Mở Trang 6">
-                  <circle cx="231" cy="364" r="4.2" class="pin-core pin-core--return" />
-                  <text x="240" y="367" text-anchor="start" class="svg-pin-label">Tuy An · Vĩnh Hy</text>
-                </g>
-
-                <g class="map-pin" data-jump-page="5" tabindex="0" role="button" aria-label="Cao nguyên Đà Lạt - Mở Trang 5">
-                  <circle cx="208" cy="384" r="10" class="pin-halo pin-halo--dest" />
-                  <circle cx="208" cy="384" r="5.6" class="pin-core pin-core--dest" />
-                  <text x="196" y="392" text-anchor="end" class="svg-pin-label svg-pin-label--dest">★ ĐÀ LẠT</text>
-                </g>
-              </svg>
-              <div class="atlas-legend" aria-hidden="true">
-                <span><i class="legend-line legend-line--out"></i> Chiều vào Tây Nguyên – Đà Lạt</span>
-                <span><i class="legend-line legend-line--back"></i> Chiều về cung biển Đông</span>
-              </div>
+          <li class="contact-item">
+            <div class="icon-box">
+              <ion-icon name="globe-outline" aria-hidden="true"></ion-icon>
             </div>
-
-            <div id="page1-route-stops" class="atlas-stops-list"></div>
-          </div>
-        </section>
-      </div>
-    </section>
-
-    <!-- TRANG 02 — CHẶNG I: BÌNH MINH CỬA TÙNG, QUẢNG TRỊ & KINH ĐÔ HUẾ -->
-    <section class="gift-page" data-page="2" aria-labelledby="page2-title" hidden>
-      <div class="editorial-stage">
-        <header class="stage-heading">
-          <p id="page2-eyebrow" class="eyebrow">Trang 02 · Chặng I (30–31/05/2026)</p>
-          <h2 id="page2-title" class="section-title">Bình Minh Cửa Tùng &amp; Dấu Xưa Cố Đô Huế</h2>
-          <p id="page2-route" class="route-pill"></p>
-          <p id="page2-intro" class="section-intro"></p>
-        </header>
-        <blockquote id="page2-note" class="chapter-quote"></blockquote>
-        <div id="page2-gallery" class="memory-gallery"></div>
-      </div>
-    </section>
-
-    <!-- TRANG 03 — CHẶNG II: TƯỢNG ĐÀI BA TƠ & RỪNG THÔNG MĂNG ĐEN -->
-    <section class="gift-page" data-page="3" aria-labelledby="page3-title" hidden>
-      <div class="editorial-stage">
-        <header class="stage-heading">
-          <p id="page3-eyebrow" class="eyebrow">Trang 03 · Chặng II (01–02/06/2026)</p>
-          <h2 id="page3-title" class="section-title">Từ Nắng Ba Tơ Lên Rừng Thông Măng Đen</h2>
-          <p id="page3-route" class="route-pill"></p>
-          <p id="page3-intro" class="section-intro"></p>
-        </header>
-        <blockquote id="page3-note" class="chapter-quote"></blockquote>
-        <div id="page3-gallery" class="memory-gallery"></div>
-      </div>
-    </section>
-
-    <!-- TRANG 04 — CHẶNG III: NHÀ THỜ GỖ KON TUM, BIỂN HỒ PLEIKU & BUÔN MA THUỘT -->
-    <section class="gift-page" data-page="4" aria-labelledby="page4-title" hidden>
-      <div class="editorial-stage">
-        <header class="stage-heading">
-          <p id="page4-eyebrow" class="eyebrow">Trang 04 · Chặng III (02–03/06/2026)</p>
-          <h2 id="page4-title" class="section-title">Trục Đại Ngàn: Kon Tum, Pleiku &amp; Buôn Ma Thuột</h2>
-          <p id="page4-route" class="route-pill"></p>
-          <p id="page4-intro" class="section-intro"></p>
-        </header>
-        <blockquote id="page4-note" class="chapter-quote"></blockquote>
-        <div id="page4-gallery" class="memory-gallery memory-gallery--two"></div>
-      </div>
-    </section>
-
-    <!-- TRANG 05 — CHẶNG IV: ĐIỂM HẸN CAO NGUYÊN ĐÀ LẠT -->
-    <section class="gift-page" data-page="5" aria-labelledby="page5-title" hidden>
-      <div class="editorial-stage">
-        <header class="stage-heading">
-          <p id="page5-eyebrow" class="eyebrow">Trang 05 · Chặng IV — Tâm Điểm Hành Trình (04–05/06/2026)</p>
-          <h2 id="page5-title" class="section-title">Đà Lạt Ngàn Thông &amp; Nụ Cười Của Bố Mẹ</h2>
-          <p id="page5-route" class="route-pill"></p>
-          <p id="page5-intro" class="section-intro"></p>
-        </header>
-        <blockquote id="page5-note" class="chapter-quote"></blockquote>
-
-        <div id="page5-spotlight" class="duo-spread"></div>
-        <div id="page5-gallery" class="memory-gallery"></div>
-      </div>
-    </section>
-
-    <!-- TRANG 06 — CHẶNG V: VỊNH VĨNH HY, ĐÈO HẢI VÂN & ĐƯỜNG VỀ ĐẤT BẮC -->
-    <section class="gift-page" data-page="6" aria-labelledby="page6-title" hidden>
-      <div class="editorial-stage">
-        <header class="stage-heading">
-          <p id="page6-eyebrow" class="eyebrow">Trang 06 · Chặng V (07–14/06/2026)</p>
-          <h2 id="page6-title" class="section-title">Vịnh Biển Ngọc Bích, Hải Vân Quan &amp; Đường Về Đất Bắc</h2>
-          <p id="page6-route" class="route-pill"></p>
-          <p id="page6-intro" class="section-intro"></p>
-        </header>
-        <blockquote id="page6-note" class="chapter-quote"></blockquote>
-        <div id="page6-gallery" class="memory-gallery"></div>
-      </div>
-    </section>
-
-    <!-- TRANG 07 — NHỮNG MÁI ẤM & THẾ HỆ TRONG ĐẠI GIA ĐÌNH -->
-    <section class="gift-page" data-page="7" aria-labelledby="page7-title" hidden>
-      <div class="editorial-stage">
-        <header class="stage-heading">
-          <p id="page7-eyebrow" class="eyebrow">Trang 07 · Góc Trân Trọng Dành Cho Từng Thế Hệ</p>
-          <h2 id="page7-title" class="section-title">Những Mái Ấm Trong Một Đại Gia Đình</h2>
-          <p id="page7-intro" class="section-intro"></p>
-        </header>
-
-        <div id="page7-households" class="households-grid"></div>
-        <p id="page7-expansion-note" class="expansion-banner"></p>
-      </div>
-    </section>
-
-    <!-- TRANG 08 — THƯỚC PHIM TỔNG HỢP 31 KHOẢNH KHẮC (SILKY V3.2 SLIDESHOW) -->
-    <section class="gift-page" data-page="8" aria-labelledby="page8-title" hidden>
-      <div class="editorial-stage">
-        <header class="stage-heading">
-          <p id="page8-eyebrow" class="eyebrow">Trang 08 · Rạp Chiếu Ký Ức Gia Đình</p>
-          <h2 id="page8-title" class="section-title">Thước Phim Tổng Hợp 31 Khoảnh Khắc</h2>
-          <p id="page8-intro" class="section-intro"></p>
-        </header>
-
-        <div id="slideshow-filters" class="filter-bar" role="tablist" aria-label="Lọc ảnh trình chiếu theo vùng đất"></div>
-
-        <div id="memory-slideshow" class="slideshow-theater" aria-label="Trình chiếu thước phim kỷ niệm Xuyên Việt">
-          <div class="slideshow-matte">
-            <img id="slideshow-img-a" class="slideshow-layer is-visible" src="./assets/images/cuatung-brothers.webp" alt="Khoảnh khắc Xuyên Việt 2026">
-            <img id="slideshow-img-b" class="slideshow-layer" src="" alt="" aria-hidden="true">
-          </div>
-          <p id="slideshow-caption" class="slideshow-caption"></p>
-          <div class="slideshow-controls">
-            <button id="slideshow-prev" class="tool-btn slide-ctl-btn" type="button" aria-label="Ảnh trình chiếu trước">‹ Trước</button>
-            <button id="slideshow-toggle" class="tool-btn slide-ctl-btn" type="button" aria-pressed="true">Tạm dừng</button>
-            <span id="slideshow-counter" class="slideshow-counter">1 / 31</span>
-            <button id="slideshow-next" class="tool-btn slide-ctl-btn" type="button" aria-label="Ảnh trình chiếu tiếp theo">Sau ›</button>
-          </div>
-
-          <div id="slideshow-filmstrip" class="filmstrip-rail" aria-label="Danh sách thu nhỏ các khung hình"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TRANG 09 — LỜI TỪ TRÁI TIM & BA PHONG ẤN SÁP TRI ÂN RIÊNG -->
-    <section class="gift-page" data-page="9" aria-labelledby="page9-title" hidden>
-      <div class="editorial-stage editorial-letter-stage">
-        <article class="letter-card letter-card--stationery">
-          <span class="corner-ornament corner-tl" aria-hidden="true"></span>
-          <span class="corner-ornament corner-tr" aria-hidden="true"></span>
-          <span class="corner-ornament corner-bl" aria-hidden="true"></span>
-          <span class="corner-ornament corner-br" aria-hidden="true"></span>
-          <div class="wax-seal-crest" aria-hidden="true">✦</div>
-          <p id="page9-eyebrow" class="eyebrow">Trang 09 · Lời từ trái tim</p>
-          <h2 id="page9-title" class="section-title">Gửi Bố Mẹ &amp; Toàn Thể Đại Gia Đình</h2>
-
-          <figure id="page9-keepsake-wrap" class="letter-keepsake" hidden>
-            <img id="page9-keepsake" src="" alt="Bố Mẹ cùng ba người con trai bên hồ rừng thông Đà Lạt" loading="lazy">
-            <figcaption id="page9-keepsake-caption"></figcaption>
-          </figure>
-
-          <p id="page9-salutation" class="letter-salutation"></p>
-          <div id="page9-paragraphs" class="letter-body"></div>
-          <p id="page9-signature" class="letter-signature" hidden></p>
-
-          <div class="tribute-seals-zone" id="tribute-seals-zone">
-            <p id="page9-tribute-intro" class="tribute-intro"></p>
-            <div id="tribute-seals-buttons" class="tribute-seal-row"></div>
-            <div id="tribute-seal-card" class="secret-postscript tribute-reveal-box" hidden>
-              <h3 id="tribute-seal-heading" class="tribute-reveal-heading"></h3>
-              <p id="tribute-seal-message"></p>
+            <div class="contact-info">
+              <p class="contact-title">Cổng chính thức</p>
+              <a href="https://nguyenkiemthanh.com" class="contact-link">nguyenkiemthanh.com</a>
             </div>
-          </div>
-        </article>
-      </div>
-    </section>
+          </li>
 
-    <!-- TRANG 10 — LỜI HẸN TƯƠNG LAI & LA BÀN HẸN ƯỚC CUNG ĐƯỜNG TIẾP THEO -->
-    <section class="gift-page" data-page="10" aria-labelledby="page10-title" hidden>
-      <div class="editorial-stage page-closing">
-        <p id="page10-eyebrow" class="eyebrow">Trang 10 · Lời hẹn tương lai &amp; động lực lên đường</p>
-        <h2 id="page10-title" class="section-title">Hẹn Những Mùa Xuyên Việt Tiếp Theo</h2>
+          <li class="contact-item">
+            <div class="icon-box">
+              <ion-icon name="business-outline" aria-hidden="true"></ion-icon>
+            </div>
+            <div class="contact-info">
+              <p class="contact-title">Thép INDECO</p>
+              <a href="https://indeco.vn" target="_blank" rel="noopener noreferrer" class="contact-link">indeco.vn</a>
+            </div>
+          </li>
 
-        <div id="page10-visual-wrap" class="closing-visual closing-visual--landscape" hidden>
-          <img id="page10-visual" src="" alt="Đại gia đình trước Ga Đà Lạt" loading="lazy">
-        </div>
+          <li class="contact-item">
+            <div class="icon-box">
+              <ion-icon name="golf-outline" aria-hidden="true"></ion-icon>
+            </div>
+            <div class="contact-info">
+              <p class="contact-title">CLB Golf Friendship</p>
+              <a href="https://clb-golf-friendship.github.io/" target="_blank" rel="noopener noreferrer" class="contact-link">Cổng thông tin CLB</a>
+            </div>
+          </li>
 
-        <p id="page10-wish" class="closing-wish"></p>
-        <p id="page10-note" class="closing-note"></p>
+          <li class="contact-item">
+            <div class="icon-box">
+              <ion-icon name="mail-outline" aria-hidden="true"></ion-icon>
+            </div>
+            <div class="contact-info">
+              <p class="contact-title">Thư điện tử</p>
+              <a href="mailto:lienhe@nguyenkiemthanh.com" class="contact-link">lienhe@nguyenkiemthanh.com</a>
+            </div>
+          </li>
 
-        <!-- LA BÀN HẸN ƯỚC CUNG ĐƯỜNG TIẾP THEO -->
-        <section class="next-planner-card" id="next-journey-planner" aria-labelledby="planner-heading">
-          <p class="eyebrow">Truyền thống du hành 3 thế hệ · Mỗi năm một chân trời mới</p>
-          <h3 id="planner-heading" class="chapter-title">La Bàn Hẹn Ước — Cung Đường Tiếp Theo Của Đại Gia Đình</h3>
-          <p id="planner-subheading" class="chapter-subtitle"></p>
+          <li class="contact-item">
+            <div class="icon-box">
+              <ion-icon name="location-outline" aria-hidden="true"></ion-icon>
+            </div>
+            <div class="contact-info">
+              <p class="contact-title">Không gian kết nối</p>
+              <address>Việt Nam • Toàn quốc</address>
+            </div>
+          </li>
 
-          <div id="next-trips-grid" class="next-trips-grid"></div>
+        </ul>
 
-          <div id="next-trip-pledge" class="pledge-certificate" hidden>
-            <div class="pledge-seal-badge" aria-hidden="true">✦ DẤU ẤN HẸN ƯỚC ĐẠI GIA ĐÌNH ✦</div>
-            <h4 id="pledge-title" class="pledge-title"></h4>
-            <p id="pledge-route" class="pledge-route"></p>
-            <p id="pledge-vision" class="pledge-vision"></p>
-            <p class="pledge-motto">“Còn sức khỏe của Bố Mẹ, còn sự đồng lòng của ba anh em — đại gia đình mình còn nắm tay nhau đi khắp dải đất hình chữ S!”</p>
-            <button type="button" id="copy-pledge-btn" class="btn-secondary btn-copy-pledge">
-              Sao chép lời hẹn gửi nhóm Zalo gia đình
+        <div class="separator"></div>
+
+        <ul class="social-list" aria-label="Liên kết nhanh hệ sinh thái">
+          <li class="social-item">
+            <a href="https://indeco.vn" target="_blank" rel="noopener noreferrer" class="social-link"
+              title="Thép INDECO (indeco.vn)">
+              <ion-icon name="business-outline" aria-hidden="true"></ion-icon>
+            </a>
+          </li>
+          <li class="social-item">
+            <a href="https://clb-golf-friendship.github.io/" target="_blank" rel="noopener noreferrer" class="social-link"
+              title="CLB Golf Friendship">
+              <ion-icon name="golf-outline" aria-hidden="true"></ion-icon>
+            </a>
+          </li>
+          <li class="social-item">
+            <button type="button" class="social-link" data-jump-page="than-tam-tri"
+              title="Chia sẻ Thân - Tâm - Trí">
+              <ion-icon name="leaf-outline" aria-hidden="true"></ion-icon>
             </button>
-          </div>
+          </li>
+          <li class="social-item">
+            <button type="button" class="social-link" data-jump-page="lien-he"
+              title="Liên hệ &amp; Kết nối">
+              <ion-icon name="paper-plane-outline" aria-hidden="true"></ion-icon>
+            </button>
+          </li>
+        </ul>
+
+      </div>
+
+    </aside>
+
+
+    <!--
+      - #NỘI DUNG TRUNG TÂM (5 CHUYÊN MỤC)
+    -->
+    <div class="main-content">
+
+      <!--
+        - #THANH ĐIỀU HƯỚNG 5 MỤC
+      -->
+      <nav class="navbar" aria-label="Điều hướng chính">
+        <ul class="navbar-list">
+
+          <li class="navbar-item">
+            <button class="navbar-link active" type="button" data-nav-link data-nav-target="gioi-thieu">
+              <ion-icon name="person-outline" class="nav-icon" aria-hidden="true"></ion-icon>
+              <span class="nav-full">Giới thiệu</span>
+              <span class="nav-short">Giới thiệu</span>
+            </button>
+          </li>
+
+          <li class="navbar-item">
+            <button class="navbar-link" type="button" data-nav-link data-nav-target="hanh-trinh">
+              <ion-icon name="compass-outline" class="nav-icon" aria-hidden="true"></ion-icon>
+              <span class="nav-full">Hành trình &amp; Vai trò</span>
+              <span class="nav-short">Hành trình</span>
+            </button>
+          </li>
+
+          <li class="navbar-item">
+            <button class="navbar-link" type="button" data-nav-link data-nav-target="he-sinh-thai">
+              <ion-icon name="grid-outline" class="nav-icon" aria-hidden="true"></ion-icon>
+              <span class="nav-full">Hệ sinh thái Dự án</span>
+              <span class="nav-short">Dự án</span>
+            </button>
+          </li>
+
+          <li class="navbar-item">
+            <button class="navbar-link" type="button" data-nav-link data-nav-target="than-tam-tri">
+              <ion-icon name="book-outline" class="nav-icon" aria-hidden="true"></ion-icon>
+              <span class="nav-full">Chia sẻ Thân - Tâm - Trí</span>
+              <span class="nav-short">Thân-Tâm-Trí</span>
+            </button>
+          </li>
+
+          <li class="navbar-item">
+            <button class="navbar-link" type="button" data-nav-link data-nav-target="lien-he">
+              <ion-icon name="chatbubble-ellipses-outline" class="nav-icon" aria-hidden="true"></ion-icon>
+              <span class="nav-full">Liên hệ</span>
+              <span class="nav-short">Liên hệ</span>
+            </button>
+          </li>
+
+        </ul>
+      </nav>
+
+
+      <!--
+        - MỤC 1: #GIỚI THIỆU
+      -->
+      <article class="about active" data-page="gioi-thieu">
+
+        <header>
+          <h2 class="h2 article-title">Giới thiệu</h2>
+        </header>
+
+        <div class="hero-statement">
+          <p class="hero-kicker">CỔNG THÔNG TIN TRUNG TÂM &amp; <span class="nowrap">DI SẢN KẾT NỐI</span></p>
+          <h3 class="h3 hero-headline">
+            Nhà điều hành doanh nghiệp, người kiến tạo giá trị
+            <span class="nowrap">Thân - Tâm - Trí</span> và kết nối <span class="nowrap">cộng đồng</span>
+          </h3>
+        </div>
+
+        <section class="about-text">
+          <p>
+            Chào mừng quý đối tác, khách hàng, bằng hữu và các thế hệ con cháu đến với không gian trực tuyến chính thức
+            của <strong>Nguyễn Kiêm&nbsp;Thành</strong> tại <strong>nguyenkiemthanh.com</strong>. Trải qua chặng đường
+            gắn bó sâu sắc với lĩnh vực điều hành doanh nghiệp thép công nghiệp và hoạch định an toàn tài chính gia đình,
+            tôi luôn tâm niệm rằng thành tựu bền vững nhất của mỗi người nằm ở chữ <strong>Tín</strong> trong công việc,
+            sự <strong>An nhiên</strong> trong tâm hồn và sợi dây <strong>Gắn kết</strong> chân thành với cộng&nbsp;đồng.
+          </p>
+
+          <p>
+            Trang thông tin này được xây dựng như một ngôi nhà số tinh gọn, trang nhã — nơi hội tụ các dự án tâm huyết
+            từ thương trường đến đời sống tinh thần, đồng thời lưu giữ những dấu ấn cống hiến và truyền thống cội nguồn
+            Chi&nbsp;II Họ Nguyễn&nbsp;Kiêm để tiếp nối lâu dài qua nhiều thế&nbsp;hệ.
+          </p>
         </section>
 
-        <div class="closing-actions">
-          <button id="replay-gift-btn" class="btn-secondary" type="button">Xem lại từ Trang 1</button>
-          <button id="closing-audio-btn" class="btn-secondary" type="button" hidden>Bật / Tắt âm nhạc</button>
-          <a id="fb-connect-btn" class="btn-primary" href="#" target="_blank" rel="noopener noreferrer" hidden>
-            Kết nối Facebook
-          </a>
-        </div>
-      </div>
-    </section>
+        <!-- Bốn trụ cột hoạt động -->
+        <section class="service">
+
+          <h3 class="h3 service-title">Bốn trụ cột phụng sự &amp; kết&nbsp;nối</h3>
+
+          <ul class="service-list">
+
+            <li class="service-item">
+              <div class="service-icon-box">
+                <img src="./assets/images/icon-indeco.svg" alt="Biểu tượng Thép INDECO" width="44">
+              </div>
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">Điều hành Thép&nbsp;INDECO</h4>
+                <p class="service-item-text">
+                  Đồng hành cùng đối tác doanh nghiệp xây dựng và công nghiệp với giải pháp cung ứng thép chuẩn mực,
+                  minh bạch và hợp tác bền vững tại <strong>indeco.vn</strong>.
+                </p>
+              </div>
+            </li>
+
+            <li class="service-item">
+              <div class="service-icon-box">
+                <img src="./assets/images/icon-chubb.svg" alt="Biểu tượng Bảo hiểm Chubb Life" width="44">
+              </div>
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">Tư vấn Bảo hiểm Chubb&nbsp;Life</h4>
+                <p class="service-item-text">
+                  Thiết kế lá chắn bảo vệ tài chính và kế hoạch tích lũy dài hạn, giúp các gia đình Việt chủ động
+                  vững tâm trước mọi biến thiên của cuộc&nbsp;sống.
+                </p>
+              </div>
+            </li>
+
+            <li class="service-item">
+              <div class="service-icon-box">
+                <img src="./assets/images/icon-than-tam-tri.svg" alt="Biểu tượng Thân Tâm Trí" width="44">
+              </div>
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">Lan tỏa Thân - Tâm - Trí &amp;&nbsp;xAI</h4>
+                <p class="service-item-text">
+                  Phát triển hệ thống 11 Fanpage cộng đồng dành cho độ tuổi 38–58 và thực hành ứng dụng công nghệ
+                  Kiến Tạo Cuộc Sống xAI vào công việc hằng&nbsp;ngày.
+                </p>
+              </div>
+            </li>
+
+            <li class="service-item">
+              <div class="service-icon-box">
+                <img src="./assets/images/icon-ket-noi.svg" alt="Biểu tượng Kết nối và Di sản" width="44">
+              </div>
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">CLB Golf Friendship &amp; Gia&nbsp;phả</h4>
+                <p class="service-item-text">
+                  Quản trị sân chơi giao lưu thể thao lịch lãm tại <strong>CLB Golf Friendship</strong> và gìn giữ cổng tư liệu
+                  Gia phả Chi&nbsp;II Họ Nguyễn&nbsp;Kiêm cho muôn đời&nbsp;sau.
+                </p>
+              </div>
+            </li>
+
+          </ul>
+
+        </section>
+
+        <!-- Năm nhóm đối tượng thụ hưởng & kết nối -->
+        <section class="community-pillars">
+
+          <h3 class="h3 service-title">Năm nhịp cầu tri ân &amp; đồng&nbsp;hành</h3>
+
+          <div class="audience-grid">
+            <div class="audience-card">
+              <span class="audience-badge">01 • Doanh nghiệp</span>
+              <h4 class="h4 audience-card-title">Đối tác Thép&nbsp;INDECO</h4>
+              <p>Kết nối cung ứng vật tư thép uy tín, tiến độ chuẩn xác và tinh thần thượng tôn chữ&nbsp;Tín.</p>
+            </div>
+
+            <div class="audience-card">
+              <span class="audience-badge">02 • An tâm tài chính</span>
+              <h4 class="h4 audience-card-title">Khách hàng Chubb&nbsp;Life</h4>
+              <p>Tư vấn tận tâm, rõ ràng quyền lợi, đồng hành trọn vẹn trên hành trình bảo vệ tổ&nbsp;ấm.</p>
+            </div>
+
+            <div class="audience-card">
+              <span class="audience-badge">03 • Độ tuổi 38–58</span>
+              <h4 class="h4 audience-card-title">Cộng đồng 11&nbsp;Fanpage</h4>
+              <p>Chia sẻ lối sống cân bằng Thân khỏe – Tâm an – Trí sáng cho người đi làm trung&nbsp;niên.</p>
+            </div>
+
+            <div class="audience-card">
+              <span class="audience-badge">04 • Bằng hữu thể thao</span>
+              <h4 class="h4 audience-card-title">CLB Golf&nbsp;Friendship</h4>
+              <p>Nơi hội tụ những vòng golf đẹp, rèn luyện bản lĩnh và thắt chặt tình hữu&nbsp;nghị.</p>
+            </div>
+
+            <div class="audience-card audience-card-wide">
+              <span class="audience-badge">05 • Di sản dòng tộc</span>
+              <h4 class="h4 audience-card-title">Con cháu Chi II Họ Nguyễn&nbsp;Kiêm</h4>
+              <p>
+                Lưu giữ phả hệ, nếp nhà và ký ức tổ tiên trên nền tảng số dễ tra cứu, để thế hệ trẻ dù ở bất cứ đâu
+                vẫn luôn hướng về cội nguồn dòng&nbsp;tộc.
+              </p>
+            </div>
+          </div>
+
+        </section>
+
+      </article>
+
+
+      <!--
+        - MỤC 2: #HÀNH TRÌNH & VAI TRÒ
+      -->
+      <article class="resume" data-page="hanh-trinh">
+
+        <header>
+          <h2 class="h2 article-title">Hành trình &amp; Vai&nbsp;trò</h2>
+        </header>
+
+        <section class="timeline">
+
+          <div class="title-wrapper">
+            <div class="icon-box">
+              <ion-icon name="briefcase-outline" aria-hidden="true"></ion-icon>
+            </div>
+            <h3 class="h3">Điều hành Doanh nghiệp &amp; Tư vấn Tài&nbsp;chính</h3>
+          </div>
+
+          <ol class="timeline-list">
+
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Điều hành Doanh nghiệp — Thép INDECO (indeco.vn)</h4>
+              <span>Trọng trách điều hành • Phát triển bền vững</span>
+              <p class="timeline-text">
+                Trực tiếp định hướng hoạt động quản trị, xây dựng mạng lưới đối tác công trình và doanh nghiệp sản xuất.
+                Đặt trọng tâm vào chất lượng nguồn thép, kỷ luật cam kết tiến độ và văn hóa hợp tác minh bạch, cùng thắng
+                lâu dài với từng đối&nbsp;tác.
+              </p>
+            </li>
+
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Tư vấn Bảo hiểm Nhân thọ — Chubb Life Việt&nbsp;Nam</h4>
+              <span>Hoạch định bảo vệ • Đồng hành cùng gia đình Việt</span>
+              <p class="timeline-text">
+                Lắng nghe thấu đáo nhu cầu thực tế của từng gia đình và người trụ cột ở giai đoạn chín muồi của sự nghiệp;
+                tư vấn giải pháp bảo vệ sức khỏe, dự phòng rủi ro và tích lũy tài chính kỷ luật với chuẩn mực đạo đức nghề
+                nghiệp cao&nbsp;nhất.
+              </p>
+            </li>
+
+          </ol>
+
+        </section>
+
+        <section class="timeline">
+
+          <div class="title-wrapper">
+            <div class="icon-box">
+              <ion-icon name="people-outline" aria-hidden="true"></ion-icon>
+            </div>
+            <h3 class="h3">Tri thức Mới, Cộng đồng &amp; Gìn giữ Di&nbsp;sản</h3>
+          </div>
+
+          <ol class="timeline-list">
+
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Học viên &amp; Người chia sẻ — Kiến Tạo Cuộc Sống&nbsp;xAI</h4>
+              <span>Học tập suốt đời • Ứng dụng AI thực tiễn</span>
+              <p class="timeline-text">
+                Chủ động tiếp cận và thực hành các công cụ trí tuệ nhân tạo hiện đại để chuẩn hóa quy trình làm việc,
+                sáng tạo nội dung truyền cảm hứng và lan tỏa tinh thần “không ngừng làm mới tư duy” đến cộng đồng người
+                đi làm độ tuổi 38–58 trên hệ thống 11 Fanpage Thân - Tâm -&nbsp;Trí.
+              </p>
+            </li>
+
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Quản trị &amp; Kết nối — CLB Golf Friendship</h4>
+              <span>Văn hóa thể thao • Gắn kết bằng hữu</span>
+              <p class="timeline-text">
+                Tổ chức các hoạt động giao lưu định kỳ, giải đấu thân hữu và duy trì cổng thông tin CLB trực tuyến,
+                tạo dựng môi trường rèn luyện thể lực lành mạnh và giao thương văn minh.
+              </p>
+            </li>
+
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Kiến tạo Cổng tư liệu — Gia phả Chi II Họ Nguyễn&nbsp;Kiêm</h4>
+              <span>Uống nước nhớ nguồn • Tiếp nối thế hệ</span>
+              <p class="timeline-text">
+                Chăm chút biên tập, chuẩn hóa dữ liệu phả đồ và lịch sử dòng họ thành tư liệu số trực quan, giúp con cháu
+                Chi&nbsp;II Họ Nguyễn&nbsp;Kiêm thuận tiện tìm hiểu gốc gác, ngày giỗ chạp và truyền thống hiếu học của cha&nbsp;ông.
+              </p>
+            </li>
+
+          </ol>
+
+        </section>
+
+        <section class="skill">
+
+          <h3 class="h3 skills-title">Phương châm hành động &amp; Trọng tâm phụng&nbsp;sự</h3>
+
+          <ul class="skills-list content-card">
+
+            <li class="skills-item">
+              <div class="title-wrapper">
+                <h5 class="h5">Chữ Tín &amp; Chuẩn mực trong quản trị doanh nghiệp</h5>
+                <data value="100">100%</data>
+              </div>
+              <div class="skill-progress-bg">
+                <div class="skill-progress-fill" style="width: 100%;"></div>
+              </div>
+            </li>
+
+            <li class="skills-item">
+              <div class="title-wrapper">
+                <h5 class="h5">Tận tâm đồng hành bảo vệ an toàn tài chính gia đình</h5>
+                <data value="95">95%</data>
+              </div>
+              <div class="skill-progress-bg">
+                <div class="skill-progress-fill" style="width: 95%;"></div>
+              </div>
+            </li>
+
+            <li class="skills-item">
+              <div class="title-wrapper">
+                <h5 class="h5">Thực hành lối sống cân bằng Thân khỏe – Tâm an – Trí sáng</h5>
+                <data value="92">92%</data>
+              </div>
+              <div class="skill-progress-bg">
+                <div class="skill-progress-fill" style="width: 92%;"></div>
+              </div>
+            </li>
+
+            <li class="skills-item">
+              <div class="title-wrapper">
+                <h5 class="h5">Kết nối cộng đồng &amp; Gìn giữ di sản gia phong lâu dài</h5>
+                <data value="96">96%</data>
+              </div>
+              <div class="skill-progress-bg">
+                <div class="skill-progress-fill" style="width: 96%;"></div>
+              </div>
+            </li>
+
+          </ul>
+
+        </section>
+
+      </article>
+
+
+      <!--
+        - MỤC 3: #HỆ SINH THÁI DỰ ÁN
+      -->
+      <article class="portfolio" data-page="he-sinh-thai">
+
+        <header>
+          <h2 class="h2 article-title">Hệ sinh thái Dự&nbsp;án</h2>
+        </header>
+
+        <p class="section-intro">
+          Các cổng thông tin doanh nghiệp, câu lạc bộ, cộng đồng chia sẻ và di sản dòng tộc do anh
+          Nguyễn Kiêm&nbsp;Thành trực tiếp điều hành, đồng hành và tâm huyết vun&nbsp;đắp.
+        </p>
+
+        <section class="projects">
+
+          <ul class="filter-list">
+            <li class="filter-item">
+              <button class="active" type="button" data-filter-btn data-filter-value="all">Tất cả</button>
+            </li>
+            <li class="filter-item">
+              <button type="button" data-filter-btn data-filter-value="doanh-nghiep">Doanh nghiệp &amp; Tài chính</button>
+            </li>
+            <li class="filter-item">
+              <button type="button" data-filter-btn data-filter-value="cong-dong">Cộng đồng &amp; Thể thao</button>
+            </li>
+            <li class="filter-item">
+              <button type="button" data-filter-btn data-filter-value="di-san">Thân - Tâm - Trí &amp; Di sản</button>
+            </li>
+          </ul>
+
+          <div class="filter-select-box">
+            <button class="filter-select" type="button" data-select>
+              <div class="select-value" data-select-value>Tất cả danh mục</div>
+              <div class="select-icon">
+                <ion-icon name="chevron-down" aria-hidden="true"></ion-icon>
+              </div>
+            </button>
+
+            <ul class="select-list">
+              <li class="select-item">
+                <button type="button" data-select-item data-filter-value="all">Tất cả danh mục</button>
+              </li>
+              <li class="select-item">
+                <button type="button" data-select-item data-filter-value="doanh-nghiep">Doanh nghiệp &amp; Tài chính</button>
+              </li>
+              <li class="select-item">
+                <button type="button" data-select-item data-filter-value="cong-dong">Cộng đồng &amp; Thể thao</button>
+              </li>
+              <li class="select-item">
+                <button type="button" data-select-item data-filter-value="di-san">Thân - Tâm - Trí &amp; Di sản</button>
+              </li>
+            </ul>
+          </div>
+
+          <ul class="project-list">
+
+            <!-- Dự án 1: Thép INDECO -->
+            <li class="project-item active" data-filter-item data-category="doanh-nghiep">
+              <a href="https://indeco.vn" target="_blank" rel="noopener noreferrer">
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="open-outline" aria-hidden="true"></ion-icon>
+                  </div>
+                  <img src="./assets/images/du-an-indeco.svg" alt="Thép INDECO — indeco.vn" loading="lazy">
+                </figure>
+                <h3 class="project-title">Thép INDECO (indeco.vn)</h3>
+                <p class="project-category">Doanh nghiệp &amp; Tài chính • Mở trang indeco.vn</p>
+              </a>
+            </li>
+
+            <!-- Dự án 2: CLB Golf Friendship -->
+            <li class="project-item active" data-filter-item data-category="cong-dong">
+              <a href="https://clb-golf-friendship.github.io/" target="_blank" rel="noopener noreferrer">
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="open-outline" aria-hidden="true"></ion-icon>
+                  </div>
+                  <img src="./assets/images/du-an-golf-friendship.svg" alt="CLB Golf Friendship" loading="lazy">
+                </figure>
+                <h3 class="project-title">CLB Golf Friendship</h3>
+                <p class="project-category">Cộng đồng &amp; Thể thao • Mở trang CLB</p>
+              </a>
+            </li>
+
+            <!-- Dự án 3: Hệ thống 11 Fanpage Thân - Tâm - Trí -->
+            <li class="project-item active" data-filter-item data-category="di-san">
+              <a href="#chi-tiet-11-fanpage" data-detail-trigger="fanpage-11"
+                aria-label="Hệ thống 11 Fanpage Thân - Tâm - Trí dành cho cộng đồng 38 đến 58 tuổi">
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="reader-outline" aria-hidden="true"></ion-icon>
+                  </div>
+                  <img src="./assets/images/du-an-11-fanpage.svg" alt="Hệ thống 11 Fanpage Thân - Tâm - Trí" loading="lazy">
+                </figure>
+                <h3 class="project-title">Hệ thống 11 Fanpage <span class="nowrap">Thân - Tâm - Trí</span></h3>
+                <p class="project-category">Thân - Tâm - Trí &amp; Di sản • Cộng đồng 38–58 tuổi</p>
+              </a>
+            </li>
+
+            <!-- Dự án 4: Cổng Gia phả Chi II Họ Nguyễn Kiêm -->
+            <li class="project-item active" data-filter-item data-category="di-san">
+              <a href="#chi-tiet-gia-pha" data-detail-trigger="gia-pha"
+                aria-label="Cổng Gia phả Chi II Họ Nguyễn Kiêm">
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="git-network-outline" aria-hidden="true"></ion-icon>
+                  </div>
+                  <img src="./assets/images/du-an-gia-pha.svg" alt="Cổng Gia phả Chi II Họ Nguyễn Kiêm" loading="lazy">
+                </figure>
+                <h3 class="project-title">Cổng Gia phả Chi II <span class="nowrap">Họ Nguyễn Kiêm</span></h3>
+                <p class="project-category">Thân - Tâm - Trí &amp; Di sản • Di sản dòng tộc</p>
+              </a>
+            </li>
+
+            <!-- Dự án 5: Tư vấn Bảo hiểm Chubb Life -->
+            <li class="project-item active" data-filter-item data-category="doanh-nghiep">
+              <a href="#chi-tiet-chubb-life" data-detail-trigger="chubb-life">
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="shield-checkmark-outline" aria-hidden="true"></ion-icon>
+                  </div>
+                  <img src="./assets/images/du-an-chubb-life.svg" alt="Tư vấn Bảo hiểm Chubb Life" loading="lazy">
+                </figure>
+                <h3 class="project-title">Hoạch định Bảo hiểm Chubb&nbsp;Life</h3>
+                <p class="project-category">Doanh nghiệp &amp; Tài chính • Bảo vệ gia đình Việt</p>
+              </a>
+            </li>
+
+            <!-- Dự án 6: Kiến Tạo Cuộc Sống xAI -->
+            <li class="project-item active" data-filter-item data-category="cong-dong">
+              <a href="#chi-tiet-xai" data-detail-trigger="kien-tao-xai">
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="sparkles-outline" aria-hidden="true"></ion-icon>
+                  </div>
+                  <img src="./assets/images/du-an-xai.svg" alt="Học tập và Chia sẻ Kiến Tạo Cuộc Sống xAI" loading="lazy">
+                </figure>
+                <h3 class="project-title">Học tập &amp; Chia sẻ Kiến Tạo Cuộc Sống&nbsp;xAI</h3>
+                <p class="project-category">Cộng đồng &amp; Thể thao • Tri thức số ứng dụng</p>
+              </a>
+            </li>
+
+          </ul>
+
+        </section>
+
+      </article>
+
+
+      <!--
+        - MỤC 4: #CHIA SẺ THÂN - TÂM - TRÍ
+      -->
+      <article class="blog" data-page="than-tam-tri">
+
+        <header>
+          <h2 class="h2 article-title">Chia sẻ Thân - Tâm -&nbsp;Trí</h2>
+        </header>
+
+        <p class="section-intro">
+          Chuyên mục dành cho anh chị em đi làm ở độ tuổi <strong>38–58</strong> — giai đoạn gánh vác nhiều trọng trách
+          nhất với doanh nghiệp, gia đình và hai bên nội ngoại, cũng là lúc cần quay về chăm sóc gốc rễ sức khỏe, sự bình an
+          và trí sáng suốt mỗi&nbsp;ngày.
+        </p>
+
+        <section class="blog-posts">
+
+          <ul class="blog-posts-list">
+
+            <!-- Bài viết mẫu 1 -->
+            <li class="blog-post-item">
+              <a href="#bai-viet-than-khoe" data-detail-trigger="post-than-khoe">
+                <figure class="blog-banner-box">
+                  <img src="./assets/images/bai-viet-than-khoe.svg"
+                    alt="Dưỡng Thân tuổi 38–58: Kỷ luật vận động vừa sức để đi đường dài" loading="lazy">
+                </figure>
+                <div class="blog-content">
+                  <div class="blog-meta">
+                    <p class="blog-category">Dưỡng Thân</p>
+                    <span class="dot"></span>
+                    <time datetime="2026-11-25">Chuyên đề 38–58 tuổi</time>
+                  </div>
+                  <h3 class="h3 blog-item-title">
+                    Dưỡng Thân <span class="nowrap">tuổi 38–58:</span> Kỷ luật vận động vừa sức để đi đường&nbsp;dài
+                  </h3>
+                  <p class="blog-text">
+                    Sau tuổi 38, sức mạnh không còn đo bằng những cú bứt tốc nhất thời mà nằm ở nhịp thở đều đặn,
+                    giấc ngủ sâu và 30 phút vận động bền bỉ mỗi buổi&nbsp;sáng.
+                  </p>
+                </div>
+              </a>
+            </li>
+
+            <!-- Bài viết mẫu 2 -->
+            <li class="blog-post-item">
+              <a href="#bai-viet-tam-an" data-detail-trigger="post-tam-an">
+                <figure class="blog-banner-box">
+                  <img src="./assets/images/bai-viet-tam-an.svg"
+                    alt="Giữ Tâm an giữa thương trường: Khoảng lặng sáng suốt của người cầm lái" loading="lazy">
+                </figure>
+                <div class="blog-content">
+                  <div class="blog-meta">
+                    <p class="blog-category">Tĩnh Tâm</p>
+                    <span class="dot"></span>
+                    <time datetime="2026-11-20">Góc nhìn điều hành</time>
+                  </div>
+                  <h3 class="h3 blog-item-title">
+                    Giữ Tâm an giữa thương trường: Khoảng lặng sáng suốt của người cầm&nbsp;lái
+                  </h3>
+                  <p class="blog-text">
+                    Giữa áp lực doanh số, tiến độ công trình và trách nhiệm gia đình, 15 phút tĩnh lặng đầu ngày giúp
+                    người quản lý đưa ra quyết định điềm tĩnh và nhân văn&nbsp;hơn.
+                  </p>
+                </div>
+              </a>
+            </li>
+
+            <!-- Bài viết mẫu 3 -->
+            <li class="blog-post-item">
+              <a href="#bai-viet-tri-sang" data-detail-trigger="post-tri-sang">
+                <figure class="blog-banner-box">
+                  <img src="./assets/images/bai-viet-tri-sang-xai.svg"
+                    alt="Khai Trí cùng xAI: Khi vốn sống chín muồi gặp gỡ công nghệ mới" loading="lazy">
+                </figure>
+                <div class="blog-content">
+                  <div class="blog-meta">
+                    <p class="blog-category">Khai Trí • xAI</p>
+                    <span class="dot"></span>
+                    <time datetime="2026-11-15">Kiến Tạo Cuộc Sống xAI</time>
+                  </div>
+                  <h3 class="h3 blog-item-title">
+                    Khai Trí cùng xAI: Khi vốn sống chín muồi gặp gỡ công nghệ&nbsp;mới
+                  </h3>
+                  <p class="blog-text">
+                    Người đi làm lâu năm có lợi thế vô giá là trải nghiệm thực chiến. Khi biết kết hợp cùng trợ lý AI
+                    đúng cách, hiệu suất tư duy và truyền đạt được nhân lên gấp&nbsp;bội.
+                  </p>
+                </div>
+              </a>
+            </li>
+
+            <!-- Bài viết mẫu 4 -->
+            <li class="blog-post-item">
+              <a href="#bai-viet-gia-phong" data-detail-trigger="post-gia-phong">
+                <figure class="blog-banner-box">
+                  <img src="./assets/images/bai-viet-nep-nha-di-san.svg"
+                    alt="Từ sự nghiệp đến gia phong: Lưu giữ giá trị sống cho thế hệ mai sau" loading="lazy">
+                </figure>
+                <div class="blog-content">
+                  <div class="blog-meta">
+                    <p class="blog-category">Di sản &amp; Gia đình</p>
+                    <span class="dot"></span>
+                    <time datetime="2026-11-10">Gìn giữ cội nguồn</time>
+                  </div>
+                  <h3 class="h3 blog-item-title">
+                    Từ sự nghiệp đến gia phong: Lưu giữ giá trị sống cho thế hệ mai&nbsp;sau
+                  </h3>
+                  <p class="blog-text">
+                    Tài sản quý nhất trao lại cho con cháu không chỉ là nền tảng vật chất vững vàng, mà còn là nếp nhà
+                    hiếu nghĩa và cuốn gia phả ghi khắc công đức tổ&nbsp;tiên.
+                  </p>
+                </div>
+              </a>
+            </li>
+
+          </ul>
+
+        </section>
+
+      </article>
+
+
+      <!--
+        - MỤC 5: #LIÊN HỆ
+      -->
+      <article class="contact" data-page="lien-he">
+
+        <header>
+          <h2 class="h2 article-title">Liên hệ &amp; Kết&nbsp;nối</h2>
+        </header>
+
+        <!-- Khu vực khung ảnh chân dung chuẩn & thông điệp kết nối -->
+        <section class="portrait-connect-card">
+
+          <div class="portrait-slot-column">
+            <figure class="portrait-frame">
+              <img src="./assets/images/chan-dung-nguyen-kiem-thanh.svg"
+                alt="Khung ảnh chân dung chuẩn của anh Nguyễn Kiêm Thành" data-portrait-display>
+            </figure>
+          </div>
+
+          <div class="connect-channels-column">
+            <p class="connect-greeting">Trân trọng đón nhận mọi kết nối chân thành</p>
+            <h3 class="h3 connect-heading">
+              Cùng đồng hành trong công việc, sức khỏe và những giá trị bền&nbsp;lâu
+            </h3>
+            <p class="connect-desc">
+              Dù quý anh/chị là đối tác ngành thép, khách hàng đang tìm kiếm giải pháp bảo vệ tài chính gia đình,
+              bằng hữu yêu thích bộ môn Golf hay người con xa quê của Chi&nbsp;II Họ Nguyễn&nbsp;Kiêm, Thành luôn sẵn lòng
+              lắng nghe và phản hồi chu&nbsp;đáo.
+            </p>
+
+            <ul class="direct-channels-list">
+              <li>
+                <strong>Hợp tác Doanh nghiệp Thép INDECO:</strong>
+                <a href="https://indeco.vn" target="_blank" rel="noopener noreferrer">https://indeco.vn</a>
+              </li>
+              <li>
+                <strong>Giao lưu CLB Golf Friendship:</strong>
+                <a href="https://clb-golf-friendship.github.io/" target="_blank" rel="noopener noreferrer">clb-golf-friendship.github.io</a>
+              </li>
+              <li>
+                <strong>Tư vấn Bảo hiểm Chubb Life &amp; Kết nối chung:</strong>
+                <a href="mailto:lienhe@nguyenkiemthanh.com">lienhe@nguyenkiemthanh.com</a>
+              </li>
+              <li>
+                <strong>Cộng đồng Thân - Tâm - Trí &amp; Gia phả Họ Nguyễn Kiêm:</strong>
+                <span>Gửi lời nhắn trực tiếp qua biểu mẫu bên dưới</span>
+              </li>
+            </ul>
+          </div>
+
+        </section>
+
+        <!-- Biểu mẫu gửi lời nhắn lịch sự -->
+        <section class="contact-form">
+
+          <h3 class="h3 form-title">Gửi lời nhắn trực tiếp đến anh Nguyễn Kiêm&nbsp;Thành</h3>
+
+          <form action="#" class="form" data-form novalidate>
+
+            <div class="input-wrapper">
+              <input type="text" name="fullname" class="form-input" placeholder="Họ và tên quý anh/chị *" required
+                data-form-input>
+
+              <input type="text" name="contact_channel" class="form-input"
+                placeholder="Số điện thoại hoặc Email liên hệ *" required data-form-input>
+            </div>
+
+            <div class="filter-select-box select-topic-wrapper">
+              <input type="hidden" name="topic" value="Hợp tác Doanh nghiệp Thép INDECO" data-topic-input>
+              <button class="filter-select topic-select-btn" type="button" data-topic-select aria-expanded="false">
+                <span class="select-value" data-topic-value>Chủ đề: Hợp tác Doanh nghiệp Thép INDECO</span>
+                <span class="select-icon">
+                  <ion-icon name="chevron-down" aria-hidden="true"></ion-icon>
+                </span>
+              </button>
+
+              <ul class="select-list" data-topic-list>
+                <li class="select-item">
+                  <button type="button" data-topic-option="Hợp tác Doanh nghiệp Thép INDECO">Chủ đề: Hợp tác Doanh nghiệp Thép INDECO</button>
+                </li>
+                <li class="select-item">
+                  <button type="button" data-topic-option="Tư vấn Bảo hiểm Chubb Life">Chủ đề: Tư vấn Bảo hiểm Chubb Life</button>
+                </li>
+                <li class="select-item">
+                  <button type="button" data-topic-option="Giao lưu CLB Golf Friendship">Chủ đề: Giao lưu CLB Golf Friendship</button>
+                </li>
+                <li class="select-item">
+                  <button type="button" data-topic-option="Chia sẻ Cộng đồng Thân - Tâm - Trí (38-58 tuổi)">Chủ đề: Cộng đồng Thân - Tâm - Trí (38–58 tuổi)</button>
+                </li>
+                <li class="select-item">
+                  <button type="button" data-topic-option="Kết nối Gia phả Chi II Họ Nguyễn Kiêm">Chủ đề: Kết nối Gia phả Chi II Họ Nguyễn Kiêm</button>
+                </li>
+                <li class="select-item">
+                  <button type="button" data-topic-option="Kết nối &amp; Trao đổi chung">Chủ đề: Kết nối &amp; Trao đổi chung</button>
+                </li>
+              </ul>
+            </div>
+
+            <textarea name="message" class="form-input"
+              placeholder="Nội dung quý anh/chị mong muốn trao đổi hoặc kết nối... *" required
+              data-form-input></textarea>
+
+            <button class="form-btn" type="submit" disabled data-form-btn>
+              <ion-icon name="paper-plane-outline" aria-hidden="true"></ion-icon>
+              <span>Soạn &amp; Gửi lời nhắn kết nối</span>
+            </button>
+
+          </form>
+
+          <div class="form-feedback" data-form-feedback hidden>
+            <p class="feedback-title" data-feedback-title></p>
+            <p class="feedback-body" data-feedback-body></p>
+            <div class="feedback-actions">
+              <a href="mailto:lienhe@nguyenkiemthanh.com" class="feedback-action-link" data-mailto-link>
+                Mở ứng dụng Email để gửi ngay
+              </a>
+              <button type="button" class="feedback-copy-btn" data-copy-msg-btn>
+                Sao chép nội dung lời nhắn
+              </button>
+            </div>
+          </div>
+
+        </section>
+
+      </article>
+
+      <footer class="site-footer">
+        <p>© Nguyễn Kiêm Thành • <strong>nguyenkiemthanh.com</strong> — Giữ chữ Tín trong sự nghiệp, dưỡng Thân - Tâm - Trí trong đời sống và gìn giữ cội nguồn cho muôn đời&nbsp;sau.</p>
+      </footer>
+
+    </div>
 
   </main>
 
-  <!-- PERSISTENT BOTTOM NAVIGATION & ACCESSIBILITY TOOLBAR -->
-  <footer class="gift-toolbar" aria-label="Điều khiển điều hướng và hiển thị">
-    <div class="toolbar-group toolbar-a11y">
-      <button id="font-dec" class="tool-btn" type="button" aria-label="Giảm cỡ chữ">A-</button>
-      <button id="font-inc" class="tool-btn" type="button" aria-label="Tăng cỡ chữ">A+</button>
-    </div>
 
-    <div class="toolbar-group toolbar-nav">
-      <button id="prev-page" class="nav-btn" type="button" aria-label="Trang trước">← Trước</button>
-      <button id="next-page" class="nav-btn nav-btn-next" type="button" aria-label="Trang tiếp theo">Tiếp →</button>
-    </div>
+  <!--
+    - #HỘP THOẠI ĐỌC BÀI VIẾT & CHI TIẾT DỰ ÁN (MODAL SẠCH)
+  -->
+  <div class="modal-container" data-modal-container role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="overlay" data-overlay></div>
 
-    <div class="toolbar-group toolbar-audio">
-      <button id="audio-toggle" class="tool-btn" type="button" aria-label="Bật hoặc tắt âm thanh" aria-pressed="false">
-        ♪ Tắt
+    <section class="detail-modal">
+      <button class="modal-close-btn" type="button" data-modal-close-btn aria-label="Đóng cửa sổ">
+        <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
       </button>
-      <label class="sr-only" for="audio-volume">Âm lượng nhạc nền</label>
-      <input id="audio-volume" class="volume-slider" type="range" min="0" max="100" value="32" aria-label="Âm lượng nhạc nền">
-    </div>
-  </footer>
 
-  <!-- LIGHTBOX FOR GALLERY IMAGES -->
-  <div id="media-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng lớn" hidden>
-    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Đóng ảnh">✕</button>
-    <figure class="lightbox-figure">
-      <img id="lightbox-img" src="" alt="">
-      <figcaption id="lightbox-caption"></figcaption>
-    </figure>
+      <div class="detail-modal-header">
+        <span class="detail-modal-badge" data-modal-badge>Chuyên đề</span>
+        <h3 class="h3 modal-title" id="detailModalTitle" data-modal-title>Tiêu đề</h3>
+        <p class="detail-modal-meta" data-modal-meta></p>
+      </div>
+
+      <div class="detail-modal-body" data-modal-body></div>
+
+      <div class="detail-modal-footer">
+        <button type="button" class="detail-connect-btn" data-modal-connect-btn>
+          <ion-icon name="chatbubble-ellipses-outline" aria-hidden="true"></ion-icon>
+          <span>Kết nối trao đổi cùng anh Thành</span>
+        </button>
+      </div>
+    </section>
   </div>
 
-  <div id="status-toast" class="status-toast" role="status" aria-live="polite" hidden></div>
-  <audio id="bg-music" preload="none" loop></audio>
-  <script src="./js/app.js"></script>
+
+  <!-- Kịch bản tương tác chuẩn DOM -->
+  <script src="./assets/js/script.js"></script>
+
+  <!-- Bộ biểu tượng Ionicons -->
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
 </body>
+
 </html>
