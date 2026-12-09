@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kỷ Niệm Sinh Nhật Nguyễn Kiêm Thành • 08.12.2026</title>
+  <meta name="description" content="Trang lưu giữ những khoảnh khắc sinh nhật ấm áp, lãng mạn và đáng nhớ của Nguyễn Kiêm Thành bên gia đình và những người bạn trân quý (08/12/2026)." />
+
+  <!-- Open Graph / Zalo & Facebook Share Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Chúc Mừng Sinh Nhật Nguyễn Kiêm Thành • 08.12.2026" />
+  <meta property="og:description" content="Hộp kỷ niệm lưu giữ ánh nến ấm áp, tình anh em, nụ cười gia đình và những lời chúc trân quý." />
+  <meta property="og:image" content="https://nguyenkiemthanh.github.io/sinh-nhat-nguyen-kiem-thanh/assets/images/IMG_3798.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Monogram Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23171110' stroke='%23e8c68d' stroke-width='3'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='26' fill='%23e8c68d'%3EKT%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts optimized for Vietnamese -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  <!-- Ambient Golden Bokeh Canvas -->
+  <canvas id="bokeh-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Intro Keepsake Curtain -->
+  <div id="intro-overlay" class="intro-overlay" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+    <div class="intro-card">
+      <div class="wax-seal" aria-hidden="true">
+        <span>KT</span>
+      </div>
+      <p class="intro-kicker">08 • 12 • 2026</p>
+      <h1 id="intro-title" class="intro-title">Hộp Kỷ Niệm Sinh Nhật</h1>
+      <p class="intro-subtitle">Dành tặng <strong>Nguyễn Kiêm Thành</strong></p>
+      <p class="intro-desc">
+        Nơi lưu giữ ánh nến ấm áp, nụ cười gia đình và những cái ôm trọn vẹn yêu thương.
+      </p>
+      <button id="open-keepsake-btn" class="btn-primary btn-glow" type="button">
+        <span>Mở Thiệp Kỷ Niệm</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M5 12h14M13 5l7 7-7 7" />
+        </svg>
+      </button>
+      <p class="intro-hint">Bấm để bật giai điệu nhẹ nhàng &amp; bước vào không gian kỷ niệm</p>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-brand">
+        <span class="brand-monogram">KT</span>
+        <span class="brand-text">08.12.2026</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="#story">Hành Trình</a>
+        <a href="#gallery">Khoảnh Khắc</a>
+        <a href="#wish-cake">Thổi Nến</a>
+        <a href="#letter">Thư &amp; Lưu Bút</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="music-toggle" class="icon-btn" type="button" aria-label="Bật hoặc tắt nhạc nền" title="Nhạc nền sinh nhật">
+          <svg class="icon-music-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M9 18V5l12-2v13" />
+            <circle cx="6" cy="18" r="3" />
+            <circle cx="18" cy="16" r="3" />
+          </svg>
+          <span class="music-label" id="music-status-text">Nhạc: Tắt</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Hero Section -->
+    <section id="hero" class="hero">
+      <div class="hero-bg">
+        <img src="assets/images/IMG_3853.jpg" alt="Nguyễn Kiêm Thành và gia đình quây quần bên ánh nến sinh nhật" />
+        <div class="hero-vignette"></div>
+      </div>
+
+      <div class="hero-content container">
+        <span class="eyebrow">Kỷ Niệm Ngày Đặc Biệt • 08 Tháng 12, 2026</span>
+        <h1 class="hero-title">
+          Chúc Mừng Sinh Nhật<br />
+          <span class="gold-text">Nguyễn Kiêm Thành</span>
+        </h1>
+        <p class="hero-lead">
+          Một tuổi mới thật nhiều bình an, rực rỡ và trọn vẹn hạnh phúc — nơi mỗi bước đi luôn có gia đình làm điểm tựa và những người bạn tri kỷ đồng hành.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#gallery" class="btn-primary">Xem Bộ Ảnh Kỷ Niệm</a>
+          <button id="start-slideshow-hero" class="btn-outline" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <polygon points="6 4 20 12 6 20 6 4" />
+            </svg>
+            <span>Trình Chiếu Kỷ Niệm</span>
+          </button>
+        </div>
+
+        <div class="hero-stats" aria-label="Tóm tắt kỷ niệm">
+          <div class="stat-item">
+            <span class="stat-num">08–09/12</span>
+            <span class="stat-label">Hai ngày trọn vẹn</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat-item">
+            <span class="stat-num">18</span>
+            <span class="stat-label">Khoảnh khắc chọn lọc</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat-item">
+            <span class="stat-num">∞</span>
+            <span class="stat-label">Yêu thương đong đầy</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#story" class="scroll-cue" aria-label="Cuộn xuống để xem hành trình">
+        <span>Khám phá câu chuyện</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 5v14M5 12l7 7 7-7" />
+        </svg>
+      </a>
+    </section>
+
+    <!-- 2. Story Timeline Section -->
+    <section id="story" class="section story-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Dòng Thời Gian Yêu Thương</span>
+          <h2 class="section-title">Bốn Chương Kỷ Niệm Đáng Nhớ</h2>
+          <p class="section-desc">
+            Từ những cái bắt tay, bó hoa xanh chúc mừng cùng bằng hữu đến bữa tối ấm áp bên vợ và bốn con dưới ánh nến sinh nhật.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <!-- Chapter 1 -->
+          <article class="timeline-row reveal">
+            <div class="timeline-media">
+              <div class="photo-frame" data-photo-id="IMG_8858.JPG">
+                <img src="assets/images/IMG_8858.JPG" alt="Ba anh em nắm tay nhau chúc mừng sinh nhật" loading="lazy" />
+                <span class="photo-badge">Chương I • Tình Anh Em &amp; Bằng Hữu</span>
+              </div>
+            </div>
+            <div class="timeline-body">
+              <span class="time-pill">08/12/2026 • Gắn Kết Yêu Thương</span>
+              <h3>Ba Anh Em Ruột Thịt &amp; Bằng Hữu Tri Kỷ</h3>
+              <p>
+                Những cái nắm tay thật chặt cùng hai em trai ruột, bó hoa xanh từ gia đình các em, lẵng hoa hồng rực rỡ từ <strong>Vietcombank Yên Bái</strong> và bàn tiệc rộn rã tiếng cười bên anh em bạn bè đã mở đầu cho ngày sinh nhật thật trọn vẹn.
+              </p>
+              <blockquote class="mini-quote">
+                “Gia đình là gốc rễ yêu thương, bằng hữu là những người đồng hành quý giá.”
+              </blockquote>
+            </div>
+          </article>
+
+          <!-- Chapter 2 -->
+          <article class="timeline-row timeline-row--reverse reveal">
+            <div class="timeline-media">
+              <div class="photo-frame" data-photo-id="IMG_3798.jpg">
+                <img src="assets/images/IMG_3798.jpg" alt="Gia đình 6 người quây quần bên bàn tiệc tối sinh nhật" loading="lazy" />
+                <span class="photo-badge">Chương II • Gia Đình</span>
+              </div>
+            </div>
+            <div class="timeline-body">
+              <span class="time-pill">08/12/2026 • 19:13</span>
+              <h3>Bữa Tối Sum Vầy Bên Bốn Thiên Thần Nhỏ</h3>
+              <p>
+                Buổi tối ấm cúng nhất là khi cả sáu thành viên quây quần bên bàn tiệc. Những cái ôm thật chặt của bốn con, ánh mắt tự hào và tiếng cụng ly rộn ràng tạo nên bức tranh gia đình viên mãn.
+              </p>
+              <blockquote class="mini-quote">
+                “Gia đình là nơi mọi mệt mỏi tan biến, chỉ còn lại tiếng cười và yêu thương.”
+              </blockquote>
+            </div>
+          </article>
+
+          <!-- Chapter 3: Romantic Spotlight -->
+          <article class="timeline-row reveal">
+            <div class="timeline-media">
+              <div class="photo-frame photo-frame--gold" data-photo-id="IMG_3834.jpg">
+                <img src="assets/images/IMG_3834.jpg" alt="Khoảnh khắc lãng mạn của hai vợ chồng trong bữa tối sinh nhật" loading="lazy" />
+                <span class="photo-badge">Chương III • Lãng Mạn</span>
+              </div>
+            </div>
+            <div class="timeline-body">
+              <span class="time-pill">08/12/2026 • 19:20</span>
+              <h3>Nụ Hôn Ngọt Ngào &amp; Tình Yêu Bền Chặt</h3>
+              <p>
+                Giữa không gian rộn ràng của bữa tiệc, khoảnh khắc hai vợ chồng trao nhau nụ hôn dịu dàng lên má như lời cảm ơn lặng lẽ cho những tháng năm đồng hành, sẻ chia và vun đắp tổ ấm.
+              </p>
+              <blockquote class="mini-quote">
+                “Đi qua bao mùa nắng gió, điều đẹp nhất vẫn là có nhau ở bên.”
+              </blockquote>
+            </div>
+          </article>
+
+          <!-- Chapter 4 -->
+          <article class="timeline-row timeline-row--reverse reveal">
+            <div class="timeline-media">
+              <div class="photo-frame" data-photo-id="IMG_3846.jpg">
+                <img src="assets/images/IMG_3846.jpg" alt="Chiếc bánh kem ghi dòng chữ Chúc mừng Sinh nhật a Kiêm Thành" loading="lazy" />
+                <span class="photo-badge">Chương IV • Ánh Nến</span>
+              </div>
+            </div>
+            <div class="timeline-body">
+              <span class="time-pill">08/12/2026 • 20:03 – 20:08</span>
+              <h3>Ánh Nến Lung Linh &amp; Chiếc Bánh Ngọt Ngào</h3>
+              <p>
+                Chiếc bánh kem cam rực rỡ với dòng chữ <em>“Chúc mừng Sinh nhật a Kiêm Thành”</em> được thắp sáng giữa vòng tay của cả nhà — khép lại đêm sinh nhật bằng khoảnh khắc cùng nhau cắt bánh và ước nguyện.
+              </p>
+              <blockquote class="mini-quote">
+                “Mỗi ngọn nến thắp lên là một điều ước bình an cho tuổi mới.”
+              </blockquote>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Curated Photo Gallery -->
+    <section id="gallery" class="section gallery-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Album Chọn Lọc • 18 Tấm Ảnh Đẹp Nhất</span>
+          <h2 class="section-title">Thư Viện Khoảnh Khắc</h2>
+          <p class="section-desc">
+            Chạm vào từng bức ảnh để xem kích thước lớn, đọc ghi chú kỷ niệm hoặc bật chế độ trình chiếu tự động.
+          </p>
+        </div>
+
+        <div class="gallery-controls reveal">
+          <div class="filter-group" role="tablist" aria-label="Lọc ảnh theo chủ đề">
+            <button class="filter-btn active" data-filter="all" type="button">Tất cả (18)</button>
+            <button class="filter-btn" data-filter="family" type="button">Gia đình (10)</button>
+            <button class="filter-btn" data-filter="romance" type="button">Khoảnh khắc đôi (1)</button>
+            <button class="filter-btn" data-filter="cake" type="button">Bánh kem &amp; Nến (3)</button>
+            <button class="filter-btn" data-filter="friends" type="button">Bạn bè &amp; Hoa (4)</button>
+          </div>
+
+          <button id="start-slideshow-gallery" class="btn-outline btn-sm" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <polygon points="6 4 20 12 6 20 6 4" />
+            </svg>
+            <span>Trình chiếu tự động</span>
+          </button>
+        </div>
+
+        <div id="gallery-grid" class="gallery-grid" aria-live="polite">
+          <!-- Populated dynamically by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Interactive Birthday Cake & Wish -->
+    <section id="wish-cake" class="section wish-section">
+      <div class="container">
+        <div class="wish-card reveal">
+          <span class="section-tag">Nghi Thức Sinh Nhật Tương Tác</span>
+          <h2 class="section-title">Thắp Sáng &amp; Thổi Nến Ước Nguyện</h2>
+          <p class="section-desc">
+            Hãy nhắm mắt lại, nghĩ về một điều ước thật đẹp cho tuổi mới của anh <strong>Nguyễn Kiêm Thành</strong> rồi bấm nút thổi nến bên dưới.
+          </p>
+
+          <!-- Stylized CSS Birthday Cake -->
+          <div class="cake-stage" aria-live="polite">
+            <div class="cake" id="interactive-cake">
+              <div class="candles">
+                <div class="candle"><span class="flame"></span></div>
+                <div class="candle"><span class="flame"></span></div>
+                <div class="candle"><span class="flame"></span></div>
+              </div>
+              <div class="cake-top-icing"></div>
+              <div class="cake-tier cake-tier--top"></div>
+              <div class="cake-tier cake-tier--bottom">
+                <span class="cake-inscription">Happy Birthday Kiêm Thành</span>
+              </div>
+              <div class="cake-plate"></div>
+            </div>
+          </div>
+
+          <div class="cake-actions">
+            <button id="blow-candles-btn" class="btn-primary btn-glow" type="button">
+              Thổi Nến &amp; Gửi Điều Ước
+            </button>
+            <button id="relight-candles-btn" class="btn-outline hidden" type="button">
+              Thắp Nến Lại
+            </button>
+          </div>
+
+          <div id="wish-reveal" class="wish-reveal hidden">
+            <p class="wish-reveal-title">Điều Ước Đã Được Gửi Lên Ánh Sao ✨</p>
+            <p class="wish-reveal-text">
+              Chúc anh Nguyễn Kiêm Thành bước sang tuổi mới luôn mạnh khỏe, tâm an trí sáng, sự nghiệp vững vàng bứt phá, và mãi giữ nụ cười rạng rỡ bên người vợ hiền cùng bốn con yêu dấu!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Heartfelt Letter & Guestbook -->
+    <section id="letter" class="section letter-section">
+      <div class="container letter-layout">
+        <article class="letter-paper reveal">
+          <div class="letter-header">
+            <span class="letter-date">Hà Nội, ngày 08 tháng 12 năm 2026</span>
+            <h2 class="letter-heading">Gửi Anh Kiêm Thành,</h2>
+          </div>
+          <div class="letter-body">
+            <p>
+              Có những ngày trôi qua rất nhanh, nhưng cũng có những khoảnh khắc chỉ cần nhìn lại một tấm ảnh thôi là cả bầu trời ấm áp lại ùa về.
+            </p>
+            <p>
+              Sinh nhật năm nay thật đặc biệt — có những cái nắm tay và bó hoa xanh từ những người anh em đồng hành, có tiếng cười giòn tan của bốn đứa trẻ bên bàn tiệc tối, có nụ hôn dịu dàng của người bạn đời, và ánh nến lung linh soi sáng dòng chữ <em>“Chúc mừng Sinh nhật a Kiêm Thành”</em>.
+            </p>
+            <p>
+              Chúc anh một tuổi mới thật nhiều sức khỏe, bình an trong từng nhịp thở, bản lĩnh và thăng hoa trong mọi dự định phía trước. Dù ngoài kia có bận rộn đến đâu, phía sau anh luôn có một mái ấm rộn ràng tiếng cười chờ đón.
+            </p>
+          </div>
+          <div class="letter-sign">
+            <span>Trân trọng &amp; Yêu thương,</span>
+            <p class="signature">Gia Đình &amp; Những Người Bạn</p>
+          </div>
+        </article>
+
+        <!-- Guestbook / Wish Wall -->
+        <aside class="guestbook-panel reveal">
+          <div class="guestbook-header">
+            <span class="section-tag">Sổ Lưu Bút</span>
+            <h3>Lời Chúc Tuổi Mới</h3>
+            <p>Viết thêm lời chúc gửi tặng anh Thành (lưu ngay trên trình duyệt).</p>
+          </div>
+
+          <form id="wish-form" class="wish-form">
+            <div class="form-group">
+              <label for="wish-author">Tên của bạn</label>
+              <input id="wish-author" type="text" maxlength="50" placeholder="Ví dụ: Em gái, Bạn thân, Đồng nghiệp..." required />
+            </div>
+            <div class="form-group">
+              <label for="wish-message">Lời chúc gửi anh Thành</label>
+              <textarea id="wish-message" rows="3" maxlength="280" placeholder="Chúc anh tuổi mới thật nhiều sức khỏe, bình an và thành công rực rỡ..." required></textarea>
+            </div>
+            <button class="btn-primary btn-full" type="submit">Gửi Lời Chúc</button>
+          </form>
+
+          <div id="wish-list" class="wish-list" aria-live="polite">
+            <!-- Populated by script.js -->
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">Nguyễn Kiêm Thành • Kỷ Niệm Sinh Nhật 08/12/2026</p>
+      <p class="footer-note">Được tạo riêng để lưu giữ những khoảnh khắc đẹp nhất bên gia đình &amp; bằng hữu.</p>
+      <div class="footer-actions">
+        <button id="share-site-btn" class="btn-outline btn-sm" type="button">Sao chép link gửi người thân</button>
+        <a href="#hero" class="back-to-top">Quay lại đầu trang ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Fullscreen Lightbox Modal -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-dialog">
+      <div class="lightbox-topbar">
+        <span id="lightbox-counter" class="lightbox-counter">1 / 16</span>
+        <div class="lightbox-top-actions">
+          <button id="lightbox-autoplay" class="icon-btn" type="button" title="Tự động chuyển ảnh">
+            <span id="autoplay-label">Trình chiếu: Tắt</span>
+          </button>
+          <button id="lightbox-close" class="icon-btn" type="button" aria-label="Đóng">✕</button>
+        </div>
+      </div>
+
+      <div class="lightbox-stage">
+        <button id="lightbox-prev" class="lightbox-nav lightbox-prev" type="button" aria-label="Ảnh trước">‹</button>
+        <figure class="lightbox-figure">
+          <img id="lightbox-img" src="" alt="" />
+        </figure>
+        <button id="lightbox-next" class="lightbox-nav lightbox-next" type="button" aria-label="Ảnh sau">›</button>
+      </div>
+
+      <div class="lightbox-caption">
+        <span id="lightbox-time" class="lightbox-time"></span>
+        <h3 id="lightbox-title"></h3>
+        <p id="lightbox-desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
