@@ -183,16 +183,22 @@ class BirthdayMusicPlayer {
     overtone.frequency.setValueAtTime(freq * 2, now);
 
     const overtoneGain = this.ctx.createGain();
-    overtoneGain.gain.setValueAtTime(0.08, now);
+    overtoneGain.gain.setValueAtTime(0.18, now);
 
     gain.gain.setValueAtTime(0.001, now);
-    gain.gain.exponentialRampToValueAtTime(0.11, now + 0.04);
-    gain.gain.exponentialRampToValueAtTime(0.0008, now + duration + 0.45);
+    gain.gain.exponentialRampToValueAtTime(0.38, now + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + duration + 0.55);
 
     osc.connect(gain);
     overtone.connect(overtoneGain);
     overtoneGain.connect(gain);
-    gain.connect(this.ctx.destination);
+    if (!this.compressor) {
+      this.compressor = this.ctx.createDynamicsCompressor();
+      this.compressor.threshold.setValueAtTime(-14, now);
+      this.compressor.ratio.setValueAtTime(4, now);
+      this.compressor.connect(this.ctx.destination);
+    }
+    gain.connect(this.compressor);
 
     osc.start(now);
     overtone.start(now);
