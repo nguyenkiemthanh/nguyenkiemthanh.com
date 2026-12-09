@@ -151,79 +151,133 @@ const PHOTOS = [
 ];
 
 /* --------------------------------------------------------------------------
-   1. Gentle Web Audio Music Box ("Happy Birthday" in warm F-major)
+   1. Khúc Hát Mừng Sinh Nhật (Phan Đinh Tùng) — Audio / Web Audio Arrangement
    -------------------------------------------------------------------------- */
 class BirthdayMusicPlayer {
   constructor() {
     this.ctx = null;
+    this.compressor = null;
+    this.audioEl = null;
+    this.useAudioFile = false;
     this.isPlaying = false;
     this.timerId = null;
     this.stepIndex = 0;
 
-    // Notes in Hz (F major, gentle music-box / Rhodes feel)
+    // Giai điệu "Khúc Hát Mừng Sinh Nhật" (Phan Đinh Tùng) - Giọng Đô trưởng (C major)
+    // [tần số giai điệu (Hz), độ dài (giây), tần số hợp âm trầm (Hz hoặc null)]
+    const C3 = 130.81, G2 = 98.0, A2 = 110.0, F2 = 87.31;
+    const C4 = 261.63, D4 = 293.66, E4 = 329.63, G4 = 392.0, A4 = 440.0;
+    const C5 = 523.25, D5 = 587.33, E5 = 659.25, G5 = 783.99;
+
     this.melody = [
-      [261.63, 0.35], [261.63, 0.25], [293.66, 0.6], [261.63, 0.6], [349.23, 0.6], [329.63, 1.1],
-      [261.63, 0.35], [261.63, 0.25], [293.66, 0.6], [261.63, 0.6], [392.0, 0.6], [349.23, 1.1],
-      [261.63, 0.35], [261.63, 0.25], [523.25, 0.6], [440.0, 0.6], [349.23, 0.6], [329.63, 0.6], [293.66, 1.0],
-      [466.16, 0.35], [466.16, 0.25], [440.0, 0.6], [349.23, 0.6], [392.0, 0.6], [349.23, 1.3]
+      // Điệp khúc: "Happy birthday, happy birthday to you..."
+      [E5, 0.36, C3], [E5, 0.36, null], [D5, 0.42, null], [C5, 0.65, null],
+      [D5, 0.36, G2], [D5, 0.36, null], [C5, 0.36, null], [A4, 0.38, null], [G4, 0.72, null],
+      [E5, 0.36, A2], [E5, 0.36, null], [D5, 0.42, null], [C5, 0.65, null],
+      [D5, 0.36, F2], [D5, 0.36, null], [E5, 0.42, null], [G5, 0.75, G2],
+      [E5, 0.36, C3], [D5, 0.36, null], [C5, 0.38, null], [A4, 0.38, F2], [C5, 0.85, C3],
+
+      // Lời 1: "Ngày hôm nay ta cùng họp mặt nơi đây..."
+      [E4, 0.32, C3], [G4, 0.32, null], [A4, 0.42, null], [C5, 0.45, null], [C5, 0.32, null], [D5, 0.36, G2], [C5, 0.36, null], [A4, 0.36, null], [G4, 0.68, null],
+      [E4, 0.32, A2], [G4, 0.32, null], [A4, 0.42, null], [C5, 0.45, null], [C5, 0.32, null], [D5, 0.38, F2], [E5, 0.42, null], [D5, 0.38, G2], [C5, 0.72, C3],
+      // "Một hai ba ta cùng thổi tắt nến nhé..."
+      [E4, 0.32, C3], [G4, 0.32, null], [A4, 0.42, null], [C5, 0.45, null], [C5, 0.32, null], [D5, 0.36, G2], [C5, 0.36, null], [A4, 0.36, null], [G4, 0.68, null],
+      [A4, 0.34, F2], [G4, 0.34, null], [E4, 0.36, null], [D4, 0.38, G2], [C4, 0.95, C3]
     ];
   }
 
-  playTone(freq, duration) {
+  playTone(freq, duration, bassFreq = null) {
     if (!this.ctx) return;
     const now = this.ctx.currentTime;
-    const osc = this.ctx.createOscillator();
-    const overtone = this.ctx.createOscillator();
-    const gain = this.ctx.createGain();
-
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(freq, now);
-
-    overtone.type = 'triangle';
-    overtone.frequency.setValueAtTime(freq * 2, now);
-
-    const overtoneGain = this.ctx.createGain();
-    overtoneGain.gain.setValueAtTime(0.18, now);
-
-    gain.gain.setValueAtTime(0.001, now);
-    gain.gain.exponentialRampToValueAtTime(0.38, now + 0.04);
-    gain.gain.exponentialRampToValueAtTime(0.0008, now + duration + 0.55);
-
-    osc.connect(gain);
-    overtone.connect(overtoneGain);
-    overtoneGain.connect(gain);
     if (!this.compressor) {
       this.compressor = this.ctx.createDynamicsCompressor();
       this.compressor.threshold.setValueAtTime(-14, now);
       this.compressor.ratio.setValueAtTime(4, now);
       this.compressor.connect(this.ctx.destination);
     }
+
+    const osc = this.ctx.createOscillator();
+    const overtone = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    const overtoneGain = this.ctx.createGain();
+
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, now);
+
+    overtone.type = 'triangle';
+    overtone.frequency.setValueAtTime(freq * 2, now);
+    overtoneGain.gain.setValueAtTime(0.18, now);
+
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.exponentialRampToValueAtTime(0.38, now + 0.035);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + duration + 0.5);
+
+    osc.connect(gain);
+    overtone.connect(overtoneGain);
+    overtoneGain.connect(gain);
     gain.connect(this.compressor);
 
     osc.start(now);
     overtone.start(now);
-    osc.stop(now + duration + 0.5);
-    overtone.stop(now + duration + 0.5);
+    osc.stop(now + duration + 0.55);
+    overtone.stop(now + duration + 0.55);
+
+    if (bassFreq) {
+      const bass = this.ctx.createOscillator();
+      const bassGain = this.ctx.createGain();
+      bass.type = 'triangle';
+      bass.frequency.setValueAtTime(bassFreq, now);
+      bassGain.gain.setValueAtTime(0.001, now);
+      bassGain.gain.exponentialRampToValueAtTime(0.16, now + 0.05);
+      bassGain.gain.exponentialRampToValueAtTime(0.0008, now + 1.15);
+      bass.connect(bassGain);
+      bassGain.connect(this.compressor);
+      bass.start(now);
+      bass.stop(now + 1.2);
+    }
   }
 
   scheduleNext() {
     if (!this.isPlaying) return;
-    const [freq, dur] = this.melody[this.stepIndex % this.melody.length];
-    this.playTone(freq, dur);
+    const [freq, dur, bass] = this.melody[this.stepIndex % this.melody.length];
+    this.playTone(freq, dur, bass);
     this.stepIndex += 1;
-    this.timerId = window.setTimeout(() => this.scheduleNext(), dur * 780);
+    this.timerId = window.setTimeout(() => this.scheduleNext(), dur * 880);
+  }
+
+  startSynth() {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return false;
+    if (!this.ctx) this.ctx = new AudioCtx();
+    if (this.ctx.state === 'suspended') this.ctx.resume();
+    this.isPlaying = true;
+    this.scheduleNext();
+    return true;
   }
 
   start() {
     try {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return false;
-      if (!this.ctx) this.ctx = new AudioCtx();
-      if (this.ctx.state === 'suspended') this.ctx.resume();
       if (this.isPlaying) return true;
-      this.isPlaying = true;
-      this.scheduleNext();
-      return true;
+      // Nếu có file MP3 riêng trong assets/audio/khuc-hat-mung-sinh-nhat.mp3 thì ưu tiên phát
+      if (!this.audioEl) {
+        this.audioEl = new Audio('assets/audio/khuc-hat-mung-sinh-nhat.mp3');
+        this.audioEl.loop = true;
+        this.audioEl.volume = 0.85;
+      }
+      const playPromise = this.audioEl.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        this.isPlaying = true;
+        playPromise
+          .then(() => {
+            this.useAudioFile = true;
+          })
+          .catch(() => {
+            this.useAudioFile = false;
+            if (this.isPlaying) this.startSynth();
+          });
+        return true;
+      }
+      return this.startSynth();
     } catch {
       return false;
     }
@@ -231,6 +285,9 @@ class BirthdayMusicPlayer {
 
   stop() {
     this.isPlaying = false;
+    if (this.audioEl) {
+      this.audioEl.pause();
+    }
     if (this.timerId) {
       clearTimeout(this.timerId);
       this.timerId = null;
