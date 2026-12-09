@@ -345,13 +345,13 @@ ul, ol {
   #HERO SECTION
 \*-----------------------------------*/
 .hero-section {
-  padding: 68px 0 56px;
+  padding: 44px 0 48px;
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.25fr 0.85fr;
-  gap: 56px;
+  grid-template-columns: 1.38fr 0.62fr;
+  gap: 44px;
   align-items: center;
 }
 
@@ -444,8 +444,10 @@ ul, ol {
 /* Museum-Grade Editorial Portrait Frame */
 .editorial-portrait-card {
   position: relative;
-  padding: 18px;
-  border-radius: var(--radius-xl);
+  max-width: 296px;
+  margin-inline: auto;
+  padding: 12px;
+  border-radius: 22px;
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
   border: 1px solid var(--border-gold);
   box-shadow: var(--shadow-luxury);
@@ -454,10 +456,10 @@ ul, ol {
 
 .portrait-passepartout {
   position: relative;
-  border-radius: calc(var(--radius-xl) - 10px);
+  border-radius: 14px;
   overflow: hidden;
   background: radial-gradient(circle at 50% 35%, #ffffff 0%, #f3efe6 78%, #e4dccd 100%);
-  padding: 14px 14px 0;
+  padding: 10px 10px 0;
   border: 1px solid rgba(217, 177, 102, 0.35);
 }
 
@@ -466,15 +468,15 @@ ul, ol {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  box-shadow: inset 0 0 42px rgba(20, 16, 10, 0.14);
+  box-shadow: inset 0 0 30px rgba(20, 16, 10, 0.12);
 }
 
 .portrait-img {
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 4 / 4.6;
   object-fit: cover;
   object-position: top center;
-  border-radius: 14px 14px 0 0;
+  border-radius: 10px 10px 0 0;
 }
 
 .portrait-caption-bar {
