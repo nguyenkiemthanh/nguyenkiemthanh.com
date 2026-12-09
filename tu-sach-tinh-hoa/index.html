@@ -1842,7 +1842,10 @@
          ========================================================================== */
       const MEDIA_BASE = "https://phbac1604-camau.github.io/tu-sach-tinh-hoa/";
       function getCoverImageSrc(book) {
-        if (book.cover_image) return MEDIA_BASE + String(book.cover_image).replace(/^\.?\//, "");
+        const cov = String(book.cover_image || "");
+        if (cov.startsWith("local:")) return "./" + cov.slice(6).replace(/^\.?\//, "");
+        if (cov.startsWith("http://") || cov.startsWith("https://") || cov.startsWith("data:")) return cov;
+        if (cov) return MEDIA_BASE + cov.replace(/^\.?\//, "");
         return MEDIA_BASE + "covers/" + encodeURIComponent(book.slug || "") + ".jpg";
       }
 
