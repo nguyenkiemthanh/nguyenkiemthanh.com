@@ -157,33 +157,78 @@ class BirthdayMusicPlayer {
   constructor() {
     this.ctx = null;
     this.compressor = null;
-    this.audioEl = null;
-    this.useAudioFile = false;
+    this.ytPlayer = null;
+    this.ytReady = false;
+    this.ytFailed = false;
+    this.pendingStart = false;
     this.isPlaying = false;
     this.timerId = null;
     this.stepIndex = 0;
 
-    // Giai điệu "Khúc Hát Mừng Sinh Nhật" (Phan Đinh Tùng) - Giọng Đô trưởng (C major)
-    // [tần số giai điệu (Hz), độ dài (giây), tần số hợp âm trầm (Hz hoặc null)]
+    // Giai điệu dự phòng "Khúc Hát Mừng Sinh Nhật" (Phan Đinh Tùng) - Giọng Đô trưởng (C major)
     const C3 = 130.81, G2 = 98.0, A2 = 110.0, F2 = 87.31;
     const C4 = 261.63, D4 = 293.66, E4 = 329.63, G4 = 392.0, A4 = 440.0;
     const C5 = 523.25, D5 = 587.33, E5 = 659.25, G5 = 783.99;
 
     this.melody = [
-      // Điệp khúc: "Happy birthday, happy birthday to you..."
       [E5, 0.36, C3], [E5, 0.36, null], [D5, 0.42, null], [C5, 0.65, null],
       [D5, 0.36, G2], [D5, 0.36, null], [C5, 0.36, null], [A4, 0.38, null], [G4, 0.72, null],
       [E5, 0.36, A2], [E5, 0.36, null], [D5, 0.42, null], [C5, 0.65, null],
       [D5, 0.36, F2], [D5, 0.36, null], [E5, 0.42, null], [G5, 0.75, G2],
       [E5, 0.36, C3], [D5, 0.36, null], [C5, 0.38, null], [A4, 0.38, F2], [C5, 0.85, C3],
-
-      // Lời 1: "Ngày hôm nay ta cùng họp mặt nơi đây..."
       [E4, 0.32, C3], [G4, 0.32, null], [A4, 0.42, null], [C5, 0.45, null], [C5, 0.32, null], [D5, 0.36, G2], [C5, 0.36, null], [A4, 0.36, null], [G4, 0.68, null],
       [E4, 0.32, A2], [G4, 0.32, null], [A4, 0.42, null], [C5, 0.45, null], [C5, 0.32, null], [D5, 0.38, F2], [E5, 0.42, null], [D5, 0.38, G2], [C5, 0.72, C3],
-      // "Một hai ba ta cùng thổi tắt nến nhé..."
       [E4, 0.32, C3], [G4, 0.32, null], [A4, 0.42, null], [C5, 0.45, null], [C5, 0.32, null], [D5, 0.36, G2], [C5, 0.36, null], [A4, 0.36, null], [G4, 0.68, null],
       [A4, 0.34, F2], [G4, 0.34, null], [E4, 0.36, null], [D4, 0.38, G2], [C4, 0.95, C3]
     ];
+  }
+
+  initYouTube() {
+    if (this.ytPlayer || !window.YT || !window.YT.Player) return;
+    try {
+      this.ytPlayer = new window.YT.Player('yt-player-host', {
+        height: '2',
+        width: '2',
+        videoId: 'Wu8NeFXaoOc',
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          loop: 1,
+          playlist: 'Wu8NeFXaoOc',
+          playsinline: 1,
+          rel: 0
+        },
+        events: {
+          onReady: () => {
+            this.ytReady = true;
+            if (this.pendingStart && this.isPlaying) {
+              this.pendingStart = false;
+              this.playYouTube();
+            }
+          },
+          onError: () => {
+            this.ytFailed = true;
+            if (this.isPlaying && !this.timerId) {
+              this.startSynth();
+            }
+          }
+        }
+      });
+    } catch {
+      this.ytFailed = true;
+    }
+  }
+
+  playYouTube() {
+    if (!this.ytPlayer || !this.ytReady) return false;
+    try {
+      this.ytPlayer.unMute();
+      this.ytPlayer.setVolume(88);
+      this.ytPlayer.playVideo();
+      return true;
+    } catch {
+      return false;
+    }
   }
 
   playTone(freq, duration, bassFreq = null) {
@@ -258,23 +303,19 @@ class BirthdayMusicPlayer {
   start() {
     try {
       if (this.isPlaying) return true;
-      // Nếu có file MP3 riêng trong assets/audio/khuc-hat-mung-sinh-nhat.mp3 thì ưu tiên phát
-      if (!this.audioEl) {
-        this.audioEl = new Audio('assets/audio/khuc-hat-mung-sinh-nhat.mp3');
-        this.audioEl.loop = true;
-        this.audioEl.volume = 0.85;
-      }
-      const playPromise = this.audioEl.play();
-      if (playPromise && typeof playPromise.then === 'function') {
-        this.isPlaying = true;
-        playPromise
-          .then(() => {
-            this.useAudioFile = true;
-          })
-          .catch(() => {
-            this.useAudioFile = false;
-            if (this.isPlaying) this.startSynth();
-          });
+      this.isPlaying = true;
+      if (!this.ytFailed) {
+        if (this.ytReady && this.playYouTube()) {
+          return true;
+        }
+        this.pendingStart = true;
+        this.initYouTube();
+        // Nếu YouTube chưa sẵn sàng sau 2.5s thì tự phát giai điệu dự phòng
+        window.setTimeout(() => {
+          if (this.isPlaying && !this.ytReady && !this.timerId) {
+            this.startSynth();
+          }
+        }, 2500);
         return true;
       }
       return this.startSynth();
@@ -285,8 +326,11 @@ class BirthdayMusicPlayer {
 
   stop() {
     this.isPlaying = false;
-    if (this.audioEl) {
-      this.audioEl.pause();
+    this.pendingStart = false;
+    if (this.ytPlayer && this.ytReady) {
+      try {
+        this.ytPlayer.pauseVideo();
+      } catch {}
     }
     if (this.timerId) {
       clearTimeout(this.timerId);
@@ -304,6 +348,9 @@ class BirthdayMusicPlayer {
 }
 
 const musicPlayer = new BirthdayMusicPlayer();
+window.onYouTubeIframeAPIReady = () => {
+  musicPlayer.initYouTube();
+};
 
 /* --------------------------------------------------------------------------
    2. Ambient Golden Bokeh & Celebratory Confetti

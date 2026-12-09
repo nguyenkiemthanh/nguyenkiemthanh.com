@@ -1016,6 +1016,18 @@ textarea {
   font-size: 0.86rem;
 }
 
+.yt-audio-host {
+  position: fixed;
+  width: 2px;
+  height: 2px;
+  bottom: 0;
+  right: 0;
+  opacity: 0.01;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+}
+
 .toast {
   position: fixed;
   bottom: 24px;
