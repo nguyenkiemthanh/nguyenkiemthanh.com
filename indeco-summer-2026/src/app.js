@@ -300,7 +300,7 @@ function updateDayJournal() {
 }
 
 function renderChapter04() {
-  const pick = [46, 47, 8, 16, 22, 23, 26, 42];
+  const pick = [49, 46, 47, 8, 16, 22, 23, 26, 42];
   const items = pick.map((n) => CATALOG.find((x) => x.index === n)).filter(Boolean);
   const grid = document.getElementById("ch04Grid");
   if (!grid) return;
