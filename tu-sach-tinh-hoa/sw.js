@@ -1,4 +1,4 @@
-const CACHE_NAME = "kiemthanh-tusach-offline-v1";
+const CACHE_NAME = "kiemthanh-tusach-offline-v2";
 const CORE_ASSETS = [
   "./",
   "./index.html",

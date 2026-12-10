@@ -1110,8 +1110,18 @@
       .book-casing-3d { padding: 4px; box-shadow: none; }
       .native-3d-workspace { padding: 6px; }
       .fb-sheet { padding: 14px 16px; }
-      .book-cover-stage { height: 230px; }
-      .book-3d-cover { width: 142px; height: 200px; }
+      .book-cover-stage { height: 224px; }
+      .book-3d-cover { width: 142px; height: 200px; transform: none; transform-style: flat; }
+      .book-cover-frame { width: 100%; height: 100%; display: block; }
+      .book-cover-img { width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: cover; }
+      .audio-bar { padding: 8px 12px; }
+      .audio-inner { gap: 6px; }
+      .track-sub { display: none; }
+      .track-title { font-size: 0.86rem; }
+      .ctrl-btn { padding: 5px 8px; font-size: 0.78rem; }
+      .play-main-btn { padding: 6px 14px; }
+      .player-extra { gap: 6px; }
+      body { padding-bottom: 148px; }
     }
 
     /* Sticky Bottom Audio Player */
@@ -2136,7 +2146,7 @@
         return (
           '<div class="book-cover-frame">' +
             '<div class="book-spine-crease"></div>' +
-            '<img class="book-cover-img" src="' + escapeHtml(src) + '" ' + onErr + ' alt="' + escapeHtml(alt) + '" loading="lazy" decoding="async" />' +
+            '<img class="book-cover-img" src="' + escapeHtml(src) + '" ' + onErr + ' alt="' + escapeHtml(alt) + '" decoding="async" />' +
           '</div>'
         );
       }
