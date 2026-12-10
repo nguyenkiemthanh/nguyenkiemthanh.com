@@ -86,7 +86,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/1-va-99-tai-nang-va-mo-hoi-nuoc-mat.jpg",
-    "audio_size_kb": 311.6
+    "audio_size_kb": 311.4
   },
   {
     "order": 2,
@@ -187,7 +187,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/10-hanh-phuc-hon.jpg",
-    "audio_size_kb": 295.6
+    "audio_size_kb": 295.4
   },
   {
     "order": 3,
@@ -257,7 +257,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/10-nghich-ly-cuoc-song.jpg",
-    "audio_size_kb": 295.2
+    "audio_size_kb": 294.9
   },
   {
     "order": 4,
@@ -327,7 +327,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/100-quy-luat-bat-bien-de-thanh-cong-trong-kinh-doanh.jpg",
-    "audio_size_kb": 301.6
+    "audio_size_kb": 116.0
   },
   {
     "order": 5,
@@ -397,7 +397,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/12-quy-luat-cuoc-doi-than-duoc-cho-cuoc-song-hien-dai.jpg",
-    "audio_size_kb": 295.9
+    "audio_size_kb": 295.5
   },
   {
     "order": 6,
@@ -467,7 +467,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/21-nguyen-tac-vang-cua-nghe-thuat-lanh-dao.jpg",
-    "audio_size_kb": 301.8
+    "audio_size_kb": 139.2
   },
   {
     "order": 7,
@@ -537,7 +537,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/29-solution-52-tuan-mo-rong-mang-luoi-kinh-doanh.jpg",
-    "audio_size_kb": 306.3
+    "audio_size_kb": 305.9
   },
   {
     "order": 8,
@@ -607,7 +607,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/32-nguyen-tac-can-ban-cua-cuoc-song.jpg",
-    "audio_size_kb": 297.8
+    "audio_size_kb": 297.4
   },
   {
     "order": 9,
@@ -677,7 +677,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/451-do-fahrenheit.jpg",
-    "audio_size_kb": 301.8
+    "audio_size_kb": 301.2
   },
   {
     "order": 10,
@@ -747,7 +747,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/48-nguyen-tac-chu-chot-cua-quyen-luc.jpg",
-    "audio_size_kb": 299.0
+    "audio_size_kb": 298.8
   },
   {
     "order": 11,
@@ -817,7 +817,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/5-ngon-ngu-tinh-yeu.jpg",
-    "audio_size_kb": 290.4
+    "audio_size_kb": 290.2
   },
   {
     "order": 12,
@@ -887,7 +887,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/7-thoi-quen-hieu-qua.jpg",
-    "audio_size_kb": 297.8
+    "audio_size_kb": 297.1
   },
   {
     "order": 13,
@@ -957,7 +957,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/7-thoi-quen-de-thanh-dat.jpg",
-    "audio_size_kb": 301.2
+    "audio_size_kb": 301.0
   },
   {
     "order": 14,
@@ -1027,7 +1027,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/ai-che-lung-cho-ban.jpg",
-    "audio_size_kb": 302.8
+    "audio_size_kb": 302.2
   },
   {
     "order": 15,
@@ -1097,7 +1097,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/ai-cung-giao-tiep-nhung-may-nguoi-ket-noi-john-c-maxwell.jpg",
-    "audio_size_kb": 304.0
+    "audio_size_kb": 303.8
   },
   {
     "order": 16,
@@ -1167,7 +1167,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/ai-lay-mieng-pho-mai-cua-toi.jpg",
-    "audio_size_kb": 308.4
+    "audio_size_kb": 307.8
   },
   {
     "order": 17,
@@ -1237,7 +1237,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/ai-survival-strategy.jpg",
-    "audio_size_kb": 302.8
+    "audio_size_kb": 302.3
   },
   {
     "order": 18,
@@ -1307,7 +1307,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/am-may-ngu.jpg",
-    "audio_size_kb": 290.8
+    "audio_size_kb": 290.5
   },
   {
     "order": 19,
@@ -1377,7 +1377,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/an-lac-tung-buoc-chan.jpg",
-    "audio_size_kb": 293.5
+    "audio_size_kb": 293.3
   },
   {
     "order": 20,
@@ -1447,7 +1447,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/around-the-world-in-eighty-days.jpg",
-    "audio_size_kb": 298.0
+    "audio_size_kb": 297.8
   },
   {
     "order": 21,
@@ -1517,7 +1517,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/atomic-habit-thay-doi-ti-hon-hieu-qua-bat-ngo.jpg",
-    "audio_size_kb": 306.0
+    "audio_size_kb": 305.8
   },
   {
     "order": 22,
@@ -1587,7 +1587,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/awaken-your-extraordinary-potential.jpg",
-    "audio_size_kb": 294.3
+    "audio_size_kb": 294.1
   },
   {
     "order": 23,
@@ -1657,7 +1657,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/ba-nguoi-thay-vi-dai-robin-sharma.jpg",
-    "audio_size_kb": 297.0
+    "audio_size_kb": 296.8
   },
   {
     "order": 24,
@@ -1727,7 +1727,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/bac-thay-giao-dich-cu-thich-la-ban.jpg",
-    "audio_size_kb": 300.8
+    "audio_size_kb": 300.4
   },
   {
     "order": 25,
@@ -1797,7 +1797,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/bai-giang-cuoi-cung.jpg",
-    "audio_size_kb": 291.5
+    "audio_size_kb": 291.3
   },
   {
     "order": 26,
@@ -1867,7 +1867,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/bat-dau-voi-cau-hoi-tai-sao.jpg",
-    "audio_size_kb": 308.1
+    "audio_size_kb": 307.9
   },
   {
     "order": 27,
@@ -1937,7 +1937,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/bat-tre-dong-xanh.jpg",
-    "audio_size_kb": 291.4
+    "audio_size_kb": 291.2
   },
   {
     "order": 28,
@@ -2007,7 +2007,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/be-khoa-bi-mat-trieu-phu.jpg",
-    "audio_size_kb": 297.8
+    "audio_size_kb": 297.3
   },
   {
     "order": 29,
@@ -2077,7 +2077,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/bi-mat-the-secret-rhonda-byrne.jpg",
-    "audio_size_kb": 300.2
+    "audio_size_kb": 300.0
   },
   {
     "order": 30,
@@ -2147,7 +2147,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/bi-mat-cua-nuoc-masaru-emoto.jpg",
-    "audio_size_kb": 295.0
+    "audio_size_kb": 294.8
   },
   {
     "order": 31,
@@ -2217,7 +2217,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/bi-mat-tu-duy-trieu-phu.jpg",
-    "audio_size_kb": 303.9
+    "audio_size_kb": 303.7
   },
   {
     "order": 32,
@@ -2287,7 +2287,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/bon-mua-cuoc-song.jpg",
-    "audio_size_kb": 294.8
+    "audio_size_kb": 193.4
   },
   {
     "order": 33,
@@ -2357,7 +2357,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/bon-thoa-uoc-don-miguel-ruiz.jpg",
-    "audio_size_kb": 296.6
+    "audio_size_kb": 296.2
   },
   {
     "order": 34,
@@ -2427,7 +2427,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/ban-ve-binh-phap-ton-tu.jpg",
-    "audio_size_kb": 296.9
+    "audio_size_kb": 296.4
   },
   {
     "order": 35,
@@ -2497,7 +2497,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/ben-rang-tuyet-son.jpg",
-    "audio_size_kb": 298.1
+    "audio_size_kb": 297.6
   },
   {
     "order": 36,
@@ -2567,7 +2567,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/buoc-cham-lai-giua-the-gian-voi-va.jpg",
-    "audio_size_kb": 300.4
+    "audio_size_kb": 300.1
   },
   {
     "order": 37,
@@ -2637,7 +2637,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/ban-co-the-dam-phan-bat-cu-dieu-gi.jpg",
-    "audio_size_kb": 298.7
+    "audio_size_kb": 298.1
   },
   {
     "order": 38,
@@ -2707,7 +2707,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/ban-that-ba-dao.jpg",
-    "audio_size_kb": 300.1
+    "audio_size_kb": 299.7
   },
   {
     "order": 39,
@@ -2777,7 +2777,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/chicken-soup-for-the-soul-tap-1.jpg",
-    "audio_size_kb": 306.4
+    "audio_size_kb": 306.2
   },
   {
     "order": 40,
@@ -2847,7 +2847,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/chicken-soup-for-the-soul-tap-2.jpg",
-    "audio_size_kb": 303.5
+    "audio_size_kb": 303.3
   },
   {
     "order": 41,
@@ -2917,7 +2917,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/chicken-soup-for-the-soul-tap-3.jpg",
-    "audio_size_kb": 304.7
+    "audio_size_kb": 304.5
   },
   {
     "order": 42,
@@ -2987,7 +2987,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/chien-luoc-dai-duong-xanh.jpg",
-    "audio_size_kb": 304.2
+    "audio_size_kb": 303.9
   },
   {
     "order": 43,
@@ -3057,7 +3057,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/chien-thang-con-quy-trong-ban-napoleon-hill.jpg",
-    "audio_size_kb": 300.4
+    "audio_size_kb": 300.0
   },
   {
     "order": 44,
@@ -3127,7 +3127,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/chien-thang-tro-choi-cuoc-song.jpg",
-    "audio_size_kb": 296.3
+    "audio_size_kb": 296.1
   },
   {
     "order": 45,
@@ -3197,7 +3197,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/cho-khe-nhan-vang.jpg",
-    "audio_size_kb": 289.7
+    "audio_size_kb": 289.1
   },
   {
     "order": 46,
@@ -3267,7 +3267,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/cho-khe-nhan-vang-2.jpg",
-    "audio_size_kb": 299.1
+    "audio_size_kb": 298.7
   },
   {
     "order": 47,
@@ -3337,7 +3337,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/chu-nghia-khac-ky-phong-cach-song-ban-linh-va-binh-than.jpg",
-    "audio_size_kb": 303.9
+    "audio_size_kb": 303.7
   },
   {
     "order": 48,
@@ -3407,7 +3407,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/chang-hai-au-ky-dieu.jpg",
-    "audio_size_kb": 290.2
+    "audio_size_kb": 289.8
   },
   {
     "order": 49,
@@ -3477,7 +3477,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/coachability-than-tam-tri-in-the-ai-era.jpg",
-    "audio_size_kb": 309.7
+    "audio_size_kb": 309.1
   },
   {
     "order": 50,
@@ -3547,7 +3547,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/con-duong-chuyen-hoa.jpg",
-    "audio_size_kb": 290.1
+    "audio_size_kb": 289.7
   },
   {
     "order": 51,
@@ -3617,7 +3617,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/con-duong-di-den-thanh-cong-bang-su-tu-te.jpg",
-    "audio_size_kb": 304.0
+    "audio_size_kb": 303.8
   },
   {
     "order": 52,
@@ -3687,7 +3687,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/cu-hich-cuon-sach-tao-nen-su-khac-biet-richard-h-thaler-cass-r-sunstein.jpg",
-    "audio_size_kb": 307.1
+    "audio_size_kb": 306.8
   },
   {
     "order": 53,
@@ -3757,7 +3757,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/ca-voi-trang-co-anh-minh-hoa.jpg",
-    "audio_size_kb": 298.8
+    "audio_size_kb": 298.6
   },
   {
     "order": 54,
@@ -3827,7 +3827,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/cach-song-tu-binh-thuong-tro-nen-phi-thuong.jpg",
-    "audio_size_kb": 304.0
+    "audio_size_kb": 303.5
   },
   {
     "order": 55,
@@ -3897,7 +3897,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/cau-chuyen-dong-song.jpg",
-    "audio_size_kb": 296.7
+    "audio_size_kb": 296.5
   },
   {
     "order": 56,
@@ -3967,7 +3967,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/dam-nghi-lai.jpg",
-    "audio_size_kb": 304.2
+    "audio_size_kb": 303.6
   },
   {
     "order": 57,
@@ -4037,7 +4037,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/dam-nghi-lon.jpg",
-    "audio_size_kb": 295.2
+    "audio_size_kb": 294.8
   },
   {
     "order": 58,
@@ -4107,7 +4107,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/dan-dau-hay-la-chet.jpg",
-    "audio_size_kb": 296.2
+    "audio_size_kb": 147.0
   },
   {
     "order": 59,
@@ -4180,7 +4180,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/danh-thuc-con-nguoi-phi-thuong-trong-ban.jpg",
-    "audio_size_kb": 883.1
+    "audio_size_kb": 881.4
   },
   {
     "order": 60,
@@ -4250,7 +4250,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/dieu-ky-dieu-cua-thai-do-song-mac-anderson.jpg",
-    "audio_size_kb": 297.1
+    "audio_size_kb": 296.9
   },
   {
     "order": 61,
@@ -4320,7 +4320,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/donkihote-nha-quy-toc-tai-ba-xu-mantra.jpg",
-    "audio_size_kb": 304.3
+    "audio_size_kb": 304.0
   },
   {
     "order": 62,
@@ -4390,7 +4390,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/dam-lanh-dao.jpg",
-    "audio_size_kb": 300.5
+    "audio_size_kb": 300.1
   },
   {
     "order": 63,
@@ -4460,7 +4460,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/dam-thanh-cong.jpg",
-    "audio_size_kb": 298.5
+    "audio_size_kb": 298.3
   },
   {
     "order": 64,
@@ -4530,7 +4530,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/dau-chan-tren-cat.jpg",
-    "audio_size_kb": 292.6
+    "audio_size_kb": 291.9
   },
   {
     "order": 65,
@@ -4600,7 +4600,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/flow-the-psychology-of-optimal-experience.jpg",
-    "audio_size_kb": 310.8
+    "audio_size_kb": 310.2
   },
   {
     "order": 66,
@@ -4670,7 +4670,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/gatsby-vi-dai.jpg",
-    "audio_size_kb": 293.9
+    "audio_size_kb": 293.5
   },
   {
     "order": 67,
@@ -4740,7 +4740,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/giet-con-chim-nhai.jpg",
-    "audio_size_kb": 293.6
+    "audio_size_kb": 293.4
   },
   {
     "order": 68,
@@ -4810,7 +4810,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/giai-phap-cho-doi-moi-va-sang-tao.jpg",
-    "audio_size_kb": 308.2
+    "audio_size_kb": 307.8
   },
   {
     "order": 69,
@@ -4880,7 +4880,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/grit-vung-tam-ben-chi-at-thanh-cong.jpg",
-    "audio_size_kb": 299.8
+    "audio_size_kb": 299.5
   },
   {
     "order": 70,
@@ -4950,7 +4950,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/ga-nghien-giay-tu-truyen-cua-nha-sang-lap-nike.jpg",
-    "audio_size_kb": 300.8
+    "audio_size_kb": 300.6
   },
   {
     "order": 71,
@@ -5020,7 +5020,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/hieu-ve-trai-tim-minh-niem.jpg",
-    "audio_size_kb": 292.5
+    "audio_size_kb": 292.3
   },
   {
     "order": 72,
@@ -5090,7 +5090,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/hoa-sen-tren-tuyet.jpg",
-    "audio_size_kb": 290.2
+    "audio_size_kb": 290.1
   },
   {
     "order": 73,
@@ -5160,7 +5160,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/hoa-troi-tren-song-nuoc.jpg",
-    "audio_size_kb": 292.8
+    "audio_size_kb": 292.4
   },
   {
     "order": 74,
@@ -5230,7 +5230,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/hoang-tu-be.jpg",
-    "audio_size_kb": 292.9
+    "audio_size_kb": 292.4
   },
   {
     "order": 75,
@@ -5300,7 +5300,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/homo-deus-luoc-su-tuong-lai.jpg",
-    "audio_size_kb": 303.9
+    "audio_size_kb": 303.5
   },
   {
     "order": 76,
@@ -5370,7 +5370,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/hoan-thanh-moi-viec-khong-he-kho-danh-cho-tuoi-teen.jpg",
-    "audio_size_kb": 301.5
+    "audio_size_kb": 301.1
   },
   {
     "order": 77,
@@ -5443,7 +5443,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/ke-hoach-bi-ngo.jpg",
-    "audio_size_kb": 854.9
+    "audio_size_kb": 854.7
   },
   {
     "order": 78,
@@ -5513,7 +5513,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/khai-phong-than-tam-tri-xai.jpg",
-    "audio_size_kb": 299.0
+    "audio_size_kb": 298.8
   },
   {
     "order": 79,
@@ -5583,7 +5583,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/khi-nguoi-ta-tu-duy.jpg",
-    "audio_size_kb": 306.4
+    "audio_size_kb": 306.2
   },
   {
     "order": 80,
@@ -5653,7 +5653,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/khoi-nghiep-tinh-gon.jpg",
-    "audio_size_kb": 306.8
+    "audio_size_kb": 306.1
   },
   {
     "order": 81,
@@ -5723,7 +5723,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/khoi-nghiep-tinh-gon-2.jpg",
-    "audio_size_kb": 295.9
+    "audio_size_kb": 295.7
   },
   {
     "order": 82,
@@ -5793,7 +5793,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/khoi-nghiep-voi-100-chris-guillebeau.jpg",
-    "audio_size_kb": 298.7
+    "audio_size_kb": 298.3
   },
   {
     "order": 83,
@@ -5863,7 +5863,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/khong-den-mot.jpg",
-    "audio_size_kb": 305.6
+    "audio_size_kb": 305.3
   },
   {
     "order": 84,
@@ -5933,7 +5933,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/khong-diet-khong-sinh-dung-so-hai.jpg",
-    "audio_size_kb": 296.3
+    "audio_size_kb": 295.9
   },
   {
     "order": 85,
@@ -6003,7 +6003,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/kham-pha-suc-manh-ban-than.jpg",
-    "audio_size_kb": 291.0
+    "audio_size_kb": 290.7
   },
   {
     "order": 86,
@@ -6073,7 +6073,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/kheo-an-noi-se-co-duoc-thien-ha.jpg",
-    "audio_size_kb": 294.2
+    "audio_size_kb": 293.8
   },
   {
     "order": 87,
@@ -6143,7 +6143,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/kha-nang-cai-thien-nghich-canh.jpg",
-    "audio_size_kb": 305.3
+    "audio_size_kb": 304.6
   },
   {
     "order": 88,
@@ -6213,7 +6213,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/kinh-thanh-ve-nghe-thuat-ban-hang.jpg",
-    "audio_size_kb": 295.3
+    "audio_size_kb": 294.8
   },
   {
     "order": 89,
@@ -6283,7 +6283,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/kinh-te-hoc-hai-huoc.jpg",
-    "audio_size_kb": 311.6
+    "audio_size_kb": 311.3
   },
   {
     "order": 90,
@@ -6353,7 +6353,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/kieng-ba-chan-cua-su-thanh-cong.jpg",
-    "audio_size_kb": 299.0
+    "audio_size_kb": 298.8
   },
   {
     "order": 91,
@@ -6423,7 +6423,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/lam-chu-binh-minh-song-doi-xuat-chung.jpg",
-    "audio_size_kb": 318.8
+    "audio_size_kb": 318.2
   },
   {
     "order": 92,
@@ -6493,7 +6493,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/lanh-dao-luon-an-sau-cung.jpg",
-    "audio_size_kb": 295.7
+    "audio_size_kb": 295.2
   },
   {
     "order": 93,
@@ -6563,7 +6563,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/lao-tu-dao-duc-kinh.jpg",
-    "audio_size_kb": 305.4
+    "audio_size_kb": 304.7
   },
   {
     "order": 94,
@@ -6633,7 +6633,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/luat-hap-dan-bi-mat-toi-cao.jpg",
-    "audio_size_kb": 302.8
+    "audio_size_kb": 302.2
   },
   {
     "order": 95,
@@ -6703,7 +6703,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/lam-chu-giong-noi-trong-dau.jpg",
-    "audio_size_kb": 293.6
+    "audio_size_kb": 293.4
   },
   {
     "order": 96,
@@ -6773,7 +6773,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/lam-chu-tu-duy-thay-doi-van-menh.jpg",
-    "audio_size_kb": 300.2
+    "audio_size_kb": 300.0
   },
   {
     "order": 97,
@@ -6843,7 +6843,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/loi-song-toi-gian-cua-nguoi-nhat.jpg",
-    "audio_size_kb": 297.6
+    "audio_size_kb": 297.4
   },
   {
     "order": 98,
@@ -6913,7 +6913,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/loi-song-toi-gian-thoi-cong-nghe-so.jpg",
-    "audio_size_kb": 297.0
+    "audio_size_kb": 296.4
   },
   {
     "order": 99,
@@ -6983,7 +6983,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/mac-ke-no-lam-toi-di-richard-branson.jpg",
-    "audio_size_kb": 308.4
+    "audio_size_kb": 307.7
   },
   {
     "order": 100,
@@ -7053,7 +7053,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/marketing-phai-ban-duoc-hang.jpg",
-    "audio_size_kb": 304.6
+    "audio_size_kb": 304.4
   },
   {
     "order": 101,
@@ -7123,7 +7123,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/mastering-meaning.jpg",
-    "audio_size_kb": 294.6
+    "audio_size_kb": 294.2
   },
   {
     "order": 102,
@@ -7193,7 +7193,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/muon-an-duoc-an.jpg",
-    "audio_size_kb": 292.8
+    "audio_size_kb": 292.6
   },
   {
     "order": 103,
@@ -7263,7 +7263,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/muon-kiep-nhan-sinh.jpg",
-    "audio_size_kb": 291.5
+    "audio_size_kb": 291.3
   },
   {
     "order": 104,
@@ -7333,7 +7333,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/muon-kiep-nhan-sinh-2.jpg",
-    "audio_size_kb": 292.8
+    "audio_size_kb": 292.6
   },
   {
     "order": 105,
@@ -7403,7 +7403,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/muon-kiep-nhan-sinh-3.jpg",
-    "audio_size_kb": 292.1
+    "audio_size_kb": 291.9
   },
   {
     "order": 106,
@@ -7473,7 +7473,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/mot-tu-duy-hoan-toan-moi.jpg",
-    "audio_size_kb": 300.8
+    "audio_size_kb": 300.6
   },
   {
     "order": 107,
@@ -7543,7 +7543,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/nghe-thuat-ban-hang-cua-nguoi-do-thai.jpg",
-    "audio_size_kb": 299.4
+    "audio_size_kb": 298.8
   },
   {
     "order": 108,
@@ -7613,7 +7613,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/nghe-thuat-tu-duy-ranh-mach.jpg",
-    "audio_size_kb": 298.5
+    "audio_size_kb": 298.4
   },
   {
     "order": 109,
@@ -7683,7 +7683,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/nghe-thuat-hanh-phuc-trong-the-gioi-phien-nao.jpg",
-    "audio_size_kb": 303.0
+    "audio_size_kb": 278.4
   },
   {
     "order": 110,
@@ -7753,7 +7753,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/nghe-thuat-lang-nghe-trong-giao-tiep.jpg",
-    "audio_size_kb": 292.5
+    "audio_size_kb": 270.7
   },
   {
     "order": 111,
@@ -7823,7 +7823,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/nghe-thuat-noi-truoc-cong-chung.jpg",
-    "audio_size_kb": 295.3
+    "audio_size_kb": 295.0
   },
   {
     "order": 112,
@@ -7893,7 +7893,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/nghe-thuat-quyen-ru.jpg",
-    "audio_size_kb": 293.1
+    "audio_size_kb": 292.5
   },
   {
     "order": 113,
@@ -7963,7 +7963,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/nghe-thuat-theo-duoi-su-toi-gian.jpg",
-    "audio_size_kb": 312.2
+    "audio_size_kb": 311.6
   },
   {
     "order": 114,
@@ -8033,7 +8033,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/nghe-thuat-tinh-te-cua-viec-dech-them-quan-tam.jpg",
-    "audio_size_kb": 300.2
+    "audio_size_kb": 299.8
   },
   {
     "order": 115,
@@ -8103,7 +8103,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/nguoi-giau-co-nhat-thanh-babylon.jpg",
-    "audio_size_kb": 300.5
+    "audio_size_kb": 300.1
   },
   {
     "order": 116,
@@ -8173,7 +8173,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/nguoi-gioi-khong-phai-la-nguoi-lam-tat-ca.jpg",
-    "audio_size_kb": 301.1
+    "audio_size_kb": 300.4
   },
   {
     "order": 117,
@@ -8243,7 +8243,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/nguyen-ly-80-20-bi-quyet-lam-it-duoc-nhieu.jpg",
-    "audio_size_kb": 312.6
+    "audio_size_kb": 312.2
   },
   {
     "order": 118,
@@ -8313,7 +8313,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/nguoi-nam-cham-bi-mat-cua-luat-hap-dan.jpg",
-    "audio_size_kb": 308.7
+    "audio_size_kb": 308.5
   },
   {
     "order": 119,
@@ -8383,7 +8383,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/nguoi-tu-the-ky.jpg",
-    "audio_size_kb": 300.5
+    "audio_size_kb": 300.1
   },
   {
     "order": 120,
@@ -8453,7 +8453,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/nha-lanh-dao-khong-chuc-danh.jpg",
-    "audio_size_kb": 301.8
+    "audio_size_kb": 301.4
   },
   {
     "order": 121,
@@ -8523,7 +8523,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/nhung-ke-xuat-chung.jpg",
-    "audio_size_kb": 306.4
+    "audio_size_kb": 305.9
   },
   {
     "order": 122,
@@ -8593,7 +8593,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/nhung-nguoi-khon-kho.jpg",
-    "audio_size_kb": 296.2
+    "audio_size_kb": 296.0
   },
   {
     "order": 123,
@@ -8663,7 +8663,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/nha-gia-kim.jpg",
-    "audio_size_kb": 292.6
+    "audio_size_kb": 292.2
   },
   {
     "order": 124,
@@ -8733,7 +8733,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/nha-dau-tu-thong-minh.jpg",
-    "audio_size_kb": 297.8
+    "audio_size_kb": 297.1
   },
   {
     "order": 125,
@@ -8803,7 +8803,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/nhat-ky-anne-frank.jpg",
-    "audio_size_kb": 291.8
+    "audio_size_kb": 291.4
   },
   {
     "order": 126,
@@ -8873,7 +8873,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/nhung-cau-chuyen-cuoc-song.jpg",
-    "audio_size_kb": 291.1
+    "audio_size_kb": 290.9
   },
   {
     "order": 127,
@@ -8943,7 +8943,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/nhung-nguyen-tac-thanh-cong.jpg",
-    "audio_size_kb": 297.7
+    "audio_size_kb": 297.1
   },
   {
     "order": 128,
@@ -9013,7 +9013,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/nhung-ngay-thu-ba-voi-thay-morrie.jpg",
-    "audio_size_kb": 298.3
+    "audio_size_kb": 297.7
   },
   {
     "order": 129,
@@ -9083,7 +9083,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/nhung-quy-luat-cua-ban-chat-con-nguoi.jpg",
-    "audio_size_kb": 300.8
+    "audio_size_kb": 300.4
   },
   {
     "order": 130,
@@ -9153,7 +9153,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/nhung-quy-tac-vang-cua-napoleon-hill.jpg",
-    "audio_size_kb": 300.4
+    "audio_size_kb": 300.2
   },
   {
     "order": 131,
@@ -9223,7 +9223,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/nhung-don-tam-ly-trong-thuyet-phuc.jpg",
-    "audio_size_kb": 318.7
+    "audio_size_kb": 318.1
   },
   {
     "order": 132,
@@ -9293,7 +9293,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/nuoi-day-mot-dua-tre-hanh-phuc.jpg",
-    "audio_size_kb": 303.6
+    "audio_size_kb": 303.4
   },
   {
     "order": 133,
@@ -9363,7 +9363,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/noi-dau-cua-chang-werther.jpg",
-    "audio_size_kb": 296.7
+    "audio_size_kb": 296.5
   },
   {
     "order": 134,
@@ -9433,7 +9433,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/phi-ly-tri.jpg",
-    "audio_size_kb": 307.1
+    "audio_size_kb": 306.4
   },
   {
     "order": 135,
@@ -9503,7 +9503,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/phat-trien-ky-nang-lanh-dao.jpg",
-    "audio_size_kb": 296.7
+    "audio_size_kb": 296.0
   },
   {
     "order": 136,
@@ -9573,7 +9573,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/phep-la-cua-su-tinh-thuc.jpg",
-    "audio_size_kb": 294.3
+    "audio_size_kb": 293.6
   },
   {
     "order": 137,
@@ -9643,7 +9643,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/phuong-phap-hoc-tap-khong-gioi-han.jpg",
-    "audio_size_kb": 303.9
+    "audio_size_kb": 303.2
   },
   {
     "order": 138,
@@ -9713,7 +9713,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/phu-nu-diem-tinh-la-nguoi-hanh-phuc-nhat.jpg",
-    "audio_size_kb": 299.7
+    "audio_size_kb": 299.5
   },
   {
     "order": 139,
@@ -9783,7 +9783,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/phung-su-de-dan-dau-tu-duy-lanh-dao-the-ky-21.jpg",
-    "audio_size_kb": 296.4
+    "audio_size_kb": 296.2
   },
   {
     "order": 140,
@@ -9853,7 +9853,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/quang-ganh-lo-di-va-vui-song.jpg",
-    "audio_size_kb": 295.0
+    "audio_size_kb": 294.8
   },
   {
     "order": 141,
@@ -9923,7 +9923,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/scan-the-factfullness.jpg",
-    "audio_size_kb": 300.1
+    "audio_size_kb": 299.7
   },
   {
     "order": 142,
@@ -9993,7 +9993,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/suc-manh-cua-hien-tai.jpg",
-    "audio_size_kb": 305.0
+    "audio_size_kb": 304.3
   },
   {
     "order": 143,
@@ -10063,7 +10063,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/suc-manh-cua-thoi-quen.jpg",
-    "audio_size_kb": 296.0
+    "audio_size_kb": 295.8
   },
   {
     "order": 144,
@@ -10133,7 +10133,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/suc-manh-cua-tinh-lang.jpg",
-    "audio_size_kb": 300.4
+    "audio_size_kb": 300.2
   },
   {
     "order": 145,
@@ -10203,7 +10203,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/suc-manh-tiem-thuc-joseph-murphy.jpg",
-    "audio_size_kb": 298.0
+    "audio_size_kb": 297.8
   },
   {
     "order": 146,
@@ -10273,7 +10273,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/suy-nghi-va-lam-giau.jpg",
-    "audio_size_kb": 304.7
+    "audio_size_kb": 304.5
   },
   {
     "order": 147,
@@ -10343,7 +10343,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/suy-tuong.jpg",
-    "audio_size_kb": 299.8
+    "audio_size_kb": 299.1
   },
   {
     "order": 148,
@@ -10413,7 +10413,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/song-cho-dieu-y-nghia-hon.jpg",
-    "audio_size_kb": 298.0
+    "audio_size_kb": 297.8
   },
   {
     "order": 149,
@@ -10483,7 +10483,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/su-menh-khoi-nghiep.jpg",
-    "audio_size_kb": 305.2
+    "audio_size_kb": 305.0
   },
   {
     "order": 150,
@@ -10553,7 +10553,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/suc-manh-cua-ngon-ngu-khong-loi.jpg",
-    "audio_size_kb": 300.1
+    "audio_size_kb": 299.8
   },
   {
     "order": 151,
@@ -10623,7 +10623,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/suc-manh-cua-ngon-tu.jpg",
-    "audio_size_kb": 290.4
+    "audio_size_kb": 290.0
   },
   {
     "order": 152,
@@ -10693,7 +10693,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/suc-manh-cua-su-tu-te.jpg",
-    "audio_size_kb": 304.0
+    "audio_size_kb": 303.8
   },
   {
     "order": 153,
@@ -10763,7 +10763,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/suc-manh-cua-su-tu-te-va-tinh-than-ben-bi.jpg",
-    "audio_size_kb": 299.7
+    "audio_size_kb": 299.5
   },
   {
     "order": 154,
@@ -10833,7 +10833,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/suc-manh-cua-tap-trung.jpg",
-    "audio_size_kb": 302.1
+    "audio_size_kb": 301.9
   },
   {
     "order": 155,
@@ -10903,7 +10903,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/su-thi-odyssey.jpg",
-    "audio_size_kb": 294.0
+    "audio_size_kb": 293.9
   },
   {
     "order": 156,
@@ -10973,7 +10973,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/t-and-g.jpg",
-    "audio_size_kb": 299.0
+    "audio_size_kb": 298.8
   },
   {
     "order": 157,
@@ -11043,7 +11043,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/tam-ly-hoc-thanh-cong.jpg",
-    "audio_size_kb": 305.3
+    "audio_size_kb": 305.1
   },
   {
     "order": 158,
@@ -11113,7 +11113,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/than-khuc-la-divina-commedia.jpg",
-    "audio_size_kb": 301.4
+    "audio_size_kb": 301.1
   },
   {
     "order": 159,
@@ -11183,7 +11183,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/than-mat-coi-nguon-cua-hanh-phuc.jpg",
-    "audio_size_kb": 297.3
+    "audio_size_kb": 297.1
   },
   {
     "order": 160,
@@ -11253,7 +11253,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/thay-thai-do-doi-cuoc-doi.jpg",
-    "audio_size_kb": 293.3
+    "audio_size_kb": 293.2
   },
   {
     "order": 161,
@@ -11323,7 +11323,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/thay-doi-de-thanh-cong.jpg",
-    "audio_size_kb": 297.0
+    "audio_size_kb": 296.7
   },
   {
     "order": 162,
@@ -11393,7 +11393,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/the-art-of-self-parenting.jpg",
-    "audio_size_kb": 295.0
+    "audio_size_kb": 294.6
   },
   {
     "order": 163,
@@ -11463,7 +11463,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/the-grit-formula.jpg",
-    "audio_size_kb": 303.3
+    "audio_size_kb": 302.6
   },
   {
     "order": 164,
@@ -11533,7 +11533,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/the-personal-legend.jpg",
-    "audio_size_kb": 290.0
+    "audio_size_kb": 289.5
   },
   {
     "order": 165,
@@ -11603,7 +11603,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/the-principles-playbook.jpg",
-    "audio_size_kb": 297.3
+    "audio_size_kb": 61.9
   },
   {
     "order": 166,
@@ -11673,7 +11673,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/the-small-big-tuyet-chieu-thuyet-phuc-ha-guc-khach-hang.jpg",
-    "audio_size_kb": 311.6
+    "audio_size_kb": 311.2
   },
   {
     "order": 167,
@@ -11743,7 +11743,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/thien-nga-den.jpg",
-    "audio_size_kb": 308.5
+    "audio_size_kb": 308.2
   },
   {
     "order": 168,
@@ -11813,7 +11813,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/thiet-ke-giai-phap-gia-tri-alexander-osterwalder-yves-pignuer-greg-bernarda-alan-smith.jpg",
-    "audio_size_kb": 298.1
+    "audio_size_kb": 297.6
   },
   {
     "order": 169,
@@ -11886,7 +11886,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": true,
     "local_pdf": "pdfs/thoi-mien-bang-ngon-tu.pdf",
     "cover_image": "covers/thoi-mien-bang-ngon-tu.jpg",
-    "audio_size_kb": 856.8
+    "audio_size_kb": 856.6
   },
   {
     "order": 170,
@@ -11956,7 +11956,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/thoi-quen-thu-8.jpg",
-    "audio_size_kb": 298.1
+    "audio_size_kb": 297.9
   },
   {
     "order": 171,
@@ -12026,7 +12026,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/thuat-quan-ly-thoi-gian.jpg",
-    "audio_size_kb": 294.5
+    "audio_size_kb": 294.0
   },
   {
     "order": 172,
@@ -12096,7 +12096,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/thuc-tinh-muc-dich-song-eckhart-tolle.jpg",
-    "audio_size_kb": 298.3
+    "audio_size_kb": 298.1
   },
   {
     "order": 173,
@@ -12166,7 +12166,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/thuat-lanh-dao-tu-vi-tu-si-ban-chiec-ferrari.jpg",
-    "audio_size_kb": 299.1
+    "audio_size_kb": 298.9
   },
   {
     "order": 174,
@@ -12236,7 +12236,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/thai-do-quyet-dinh-thanh-cong.jpg",
-    "audio_size_kb": 298.7
+    "audio_size_kb": 298.4
   },
   {
     "order": 175,
@@ -12306,7 +12306,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/thu-gui-steve-jobs.jpg",
-    "audio_size_kb": 296.9
+    "audio_size_kb": 296.4
   },
   {
     "order": 176,
@@ -12376,7 +12376,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/the-gioi-moi-tuoi-dep.jpg",
-    "audio_size_kb": 298.1
+    "audio_size_kb": 297.9
   },
   {
     "order": 177,
@@ -12446,7 +12446,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/the-gioi-phang.jpg",
-    "audio_size_kb": 298.8
+    "audio_size_kb": 298.6
   },
   {
     "order": 178,
@@ -12516,7 +12516,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/tieu-su-steve-jobs.jpg",
-    "audio_size_kb": 295.9
+    "audio_size_kb": 295.7
   },
   {
     "order": 179,
@@ -12586,7 +12586,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/tin-toi-di-toi-dang-noi-doi-day.jpg",
-    "audio_size_kb": 308.2
+    "audio_size_kb": 307.9
   },
   {
     "order": 180,
@@ -12656,7 +12656,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/toi-tai-gioi-ban-cung-the.jpg",
-    "audio_size_kb": 309.4
+    "audio_size_kb": 308.8
   },
   {
     "order": 181,
@@ -12726,7 +12726,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/tram-nam-co-don.jpg",
-    "audio_size_kb": 295.2
+    "audio_size_kb": 294.9
   },
   {
     "order": 182,
@@ -12796,7 +12796,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/tri-tue-dam-dong-vi-sao-da-so-thong-minh-hon-thieu-so.jpg",
-    "audio_size_kb": 292.6
+    "audio_size_kb": 291.9
   },
   {
     "order": 183,
@@ -12866,7 +12866,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/tri-tue-xuc-cam.jpg",
-    "audio_size_kb": 306.0
+    "audio_size_kb": 305.4
   },
   {
     "order": 184,
@@ -12936,7 +12936,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/triet-ly-cuoc-doi.jpg",
-    "audio_size_kb": 292.5
+    "audio_size_kb": 292.3
   },
   {
     "order": 185,
@@ -13006,7 +13006,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/trong-chop-mat.jpg",
-    "audio_size_kb": 307.1
+    "audio_size_kb": 306.9
   },
   {
     "order": 186,
@@ -13076,7 +13076,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/truyen-ngan-dac-sac-cua-tac-gia-duoc-giai-thuong-nobel.jpg",
-    "audio_size_kb": 298.4
+    "audio_size_kb": 298.1
   },
   {
     "order": 187,
@@ -13146,7 +13146,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/tri-tue-xuc-cam-2.jpg",
-    "audio_size_kb": 301.2
+    "audio_size_kb": 300.7
   },
   {
     "order": 188,
@@ -13216,7 +13216,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/truong-ca-achilles.jpg",
-    "audio_size_kb": 294.9
+    "audio_size_kb": 294.7
   },
   {
     "order": 189,
@@ -13286,7 +13286,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/trai-suc-vat.jpg",
-    "audio_size_kb": 289.5
+    "audio_size_kb": 289.0
   },
   {
     "order": 190,
@@ -13356,7 +13356,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/tro-ve-khong.jpg",
-    "audio_size_kb": 308.7
+    "audio_size_kb": 308.5
   },
   {
     "order": 191,
@@ -13426,7 +13426,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/tu-duy-nguoc-dich-chuyen-the-gioi.jpg",
-    "audio_size_kb": 307.4
+    "audio_size_kb": 307.2
   },
   {
     "order": 192,
@@ -13496,7 +13496,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/tu-duy-nhanh-va-cham-2.jpg",
-    "audio_size_kb": 302.9
+    "audio_size_kb": 302.3
   },
   {
     "order": 193,
@@ -13566,7 +13566,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/tu-tot-den-vi-dai.jpg",
-    "audio_size_kb": 301.4
+    "audio_size_kb": 300.8
   },
   {
     "order": 194,
@@ -13636,7 +13636,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/tuan-lam-viec-4-gio.jpg",
-    "audio_size_kb": 306.0
+    "audio_size_kb": 305.4
   },
   {
     "order": 195,
@@ -13706,7 +13706,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/ty-phu-ban-giay.jpg",
-    "audio_size_kb": 301.2
+    "audio_size_kb": 301.0
   },
   {
     "order": 196,
@@ -13776,7 +13776,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/tam-ly-hoc-giai-ma-hanh-vi.jpg",
-    "audio_size_kb": 307.7
+    "audio_size_kb": 307.1
   },
   {
     "order": 197,
@@ -13846,7 +13846,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/tinh-lang.jpg",
-    "audio_size_kb": 288.8
+    "audio_size_kb": 288.3
   },
   {
     "order": 198,
@@ -13940,7 +13940,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/tu-duy-nhanh-va-cham.jpg",
-    "audio_size_kb": 908.3
+    "audio_size_kb": 908.1
   },
   {
     "order": 199,
@@ -14010,7 +14010,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/tu-duy-tich-cuc-thay-doi-cuoc-song.jpg",
-    "audio_size_kb": 293.3
+    "audio_size_kb": 292.9
   },
   {
     "order": 200,
@@ -14080,7 +14080,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/tu-duy-tich-cuc-tao-thanh-cong.jpg",
-    "audio_size_kb": 302.6
+    "audio_size_kb": 302.4
   },
   {
     "order": 201,
@@ -14150,7 +14150,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/tu-duy-tich-cuc-ban-chinh-la-nhung-gi-ban-nghi.jpg",
-    "audio_size_kb": 316.3
+    "audio_size_kb": 315.9
   },
   {
     "order": 202,
@@ -14220,7 +14220,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/tu-duy-vuot-gioi-han.jpg",
-    "audio_size_kb": 291.5
+    "audio_size_kb": 291.3
   },
   {
     "order": 203,
@@ -14290,7 +14290,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/tat-ca-deu-la-chuyen-nho.jpg",
-    "audio_size_kb": 297.3
+    "audio_size_kb": 296.9
   },
   {
     "order": 204,
@@ -14360,7 +14360,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/toi-ac-va-trung-phat.jpg",
-    "audio_size_kb": 297.0
+    "audio_size_kb": 296.6
   },
   {
     "order": 205,
@@ -14430,7 +14430,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/tu-huyet-cam-xuc.jpg",
-    "audio_size_kb": 297.7
+    "audio_size_kb": 297.5
   },
   {
     "order": 206,
@@ -14500,7 +14500,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/tu-thu-cua-ong-bo-tuyet-voi-nhat-the-gioi.jpg",
-    "audio_size_kb": 297.1
+    "audio_size_kb": 296.7
   },
   {
     "order": 207,
@@ -14570,7 +14570,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/tu-truyen-benjamin-franklin.jpg",
-    "audio_size_kb": 298.5
+    "audio_size_kb": 298.4
   },
   {
     "order": 208,
@@ -14640,7 +14640,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/vi-dai-do-lua-chon.jpg",
-    "audio_size_kb": 309.5
+    "audio_size_kb": 309.3
   },
   {
     "order": 209,
@@ -14710,7 +14710,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/vi-giam-doc-mot-phut.jpg",
-    "audio_size_kb": 300.7
+    "audio_size_kb": 300.5
   },
   {
     "order": 210,
@@ -14780,7 +14780,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/vuot-bay-cam-xuc.jpg",
-    "audio_size_kb": 307.1
+    "audio_size_kb": 306.9
   },
   {
     "order": 211,
@@ -14850,7 +14850,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/vuot-qua-ban-nga.jpg",
-    "audio_size_kb": 312.5
+    "audio_size_kb": 312.3
   },
   {
     "order": 212,
@@ -14920,7 +14920,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/vi-tu-si-ban-chiec-ferrari.jpg",
-    "audio_size_kb": 295.3
+    "audio_size_kb": 295.1
   },
   {
     "order": 213,
@@ -14990,7 +14990,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/xay-dung-de-truong-ton.jpg",
-    "audio_size_kb": 308.1
+    "audio_size_kb": 307.7
   },
   {
     "order": 214,
@@ -15060,7 +15060,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/ong-gia-va-bien-ca.jpg",
-    "audio_size_kb": 291.9
+    "audio_size_kb": 291.7
   },
   {
     "order": 215,
@@ -15133,7 +15133,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/di-tim-le-song.jpg",
-    "audio_size_kb": 883.1
+    "audio_size_kb": 340.3
   },
   {
     "order": 216,
@@ -15203,7 +15203,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/dieu-khien-tam-ly-hoc.jpg",
-    "audio_size_kb": 305.0
+    "audio_size_kb": 304.5
   },
   {
     "order": 217,
@@ -15273,7 +15273,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/dieu-nho-nhat-tao-nen-so-phan.jpg",
-    "audio_size_kb": 307.4
+    "audio_size_kb": 306.8
   },
   {
     "order": 218,
@@ -15343,7 +15343,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/dieu-y-nghia-nhat-trong-tung-khoanh-khac-cuoc-doi.jpg",
-    "audio_size_kb": 305.9
+    "audio_size_kb": 305.3
   },
   {
     "order": 219,
@@ -15413,7 +15413,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/diem-bung-phat.jpg",
-    "audio_size_kb": 302.3
+    "audio_size_kb": 301.9
   },
   {
     "order": 220,
@@ -15483,7 +15483,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/dan-ong-den-tu-sao-hoa-dan-ba-den-tu-sao-kim.jpg",
-    "audio_size_kb": 303.0
+    "audio_size_kb": 302.9
   },
   {
     "order": 221,
@@ -15553,7 +15553,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/danh-thuc-nguon-nang-luc-vo-han.jpg",
-    "audio_size_kb": 298.5
+    "audio_size_kb": 298.4
   },
   {
     "order": 222,
@@ -15623,7 +15623,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/duong-may-tren-dat-hoa.jpg",
-    "audio_size_kb": 291.9
+    "audio_size_kb": 291.4
   },
   {
     "order": 223,
@@ -15693,7 +15693,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/duong-xua-may-trang.jpg",
-    "audio_size_kb": 291.0
+    "audio_size_kb": 290.6
   },
   {
     "order": 224,
@@ -15763,7 +15763,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/duong-den-thanh-cong.jpg",
-    "audio_size_kb": 295.0
+    "audio_size_kb": 294.6
   },
   {
     "order": 225,
@@ -15833,7 +15833,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/duoc-hoc.jpg",
-    "audio_size_kb": 297.6
+    "audio_size_kb": 297.0
   },
   {
     "order": 226,
@@ -15903,7 +15903,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/dac-nhan-tam.jpg",
-    "audio_size_kb": 291.7
+    "audio_size_kb": 291.2
   },
   {
     "order": 227,
@@ -15973,7 +15973,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/de-tro-thanh-nguoi-ban-hang-xuat-sac.jpg",
-    "audio_size_kb": 302.8
+    "audio_size_kb": 302.6
   },
   {
     "order": 228,
@@ -16043,7 +16043,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/dong-tien-hanh-phuc.jpg",
-    "audio_size_kb": 300.4
+    "audio_size_kb": 300.2
   },
   {
     "order": 229,
@@ -16113,7 +16113,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/dong-luc-3-0.jpg",
-    "audio_size_kb": 302.3
+    "audio_size_kb": 301.8
   },
   {
     "order": 230,
@@ -16183,7 +16183,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/doi-ngan-dung-ngu-dai.jpg",
-    "audio_size_kb": 298.1
+    "audio_size_kb": 297.8
   },
   {
     "order": 231,
@@ -16253,7 +16253,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/doi-thay-doi-khi-chung-ta-thay-doi-tap-1.jpg",
-    "audio_size_kb": 300.2
+    "audio_size_kb": 300.0
   },
   {
     "order": 232,
@@ -16323,7 +16323,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/doi-thay-doi-khi-chung-ta-thay-doi-tap-1-2.jpg",
-    "audio_size_kb": 309.0
+    "audio_size_kb": 308.8
   },
   {
     "order": 233,
@@ -16393,7 +16393,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/doi-thay-doi-khi-chung-ta-thay-doi-tap-2.jpg",
-    "audio_size_kb": 302.9
+    "audio_size_kb": 302.7
   },
   {
     "order": 234,
@@ -16463,7 +16463,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/doi-thay-doi-khi-chung-ta-thay-doi-tap-3.jpg",
-    "audio_size_kb": 300.0
+    "audio_size_kb": 299.7
   },
   {
     "order": 235,
@@ -16533,7 +16533,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/doi-thay-doi-khi-chung-ta-thay-doi-tap-4.jpg",
-    "audio_size_kb": 299.1
+    "audio_size_kb": 298.5
   },
   {
     "order": 236,
@@ -16603,7 +16603,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/doi-thay-doi-khi-chung-ta-thay-doi-tap-5.jpg",
-    "audio_size_kb": 299.0
+    "audio_size_kb": 298.8
   },
   {
     "order": 237,
@@ -16673,7 +16673,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/doi-thay-doi-khi-chung-ta-thay-doi-tap-5-2.jpg",
-    "audio_size_kb": 306.8
+    "audio_size_kb": 306.4
   },
   {
     "order": 238,
@@ -16743,7 +16743,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/doi-thay-doi-khi-chung-ta-thay-doi-tap-6.jpg",
-    "audio_size_kb": 299.4
+    "audio_size_kb": 299.2
   },
   {
     "order": 239,
@@ -16813,7 +16813,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/doi-thay-doi-khi-chung-ta-thay-doi-tap-6-2.jpg",
-    "audio_size_kb": 306.7
+    "audio_size_kb": 306.5
   },
   {
     "order": 240,
@@ -16883,7 +16883,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/dung-bao-gio-di-an-mot-minh.jpg",
-    "audio_size_kb": 293.3
+    "audio_size_kb": 293.1
   },
   {
     "order": 241,
@@ -16953,7 +16953,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/dung-lam-viec-cham-chi-hay-lam-viec-thong-minh.jpg",
-    "audio_size_kb": 310.4
+    "audio_size_kb": 309.8
   },
   {
     "order": 242,
@@ -17084,9 +17084,9 @@ window.BOOKS_DATA = [
       ]
     },
     "book_blueprint": {},
-    "audio_file": "",
-    "has_audio": false,
-    "audio_voice": "vi-VN-WebSpeech",
+    "audio_file": "audio/cha-giau-cha-ngheo-rich-dad-poor-dad.mp3",
+    "has_audio": true,
+    "audio_voice": "vi-VN-HoaiMyNeural",
     "chapters": [],
     "has_chapters": false,
     "chapter_count": 0,
@@ -17096,7 +17096,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/cha-giau-cha-ngheo-rich-dad-poor-dad.svg",
-    "audio_size_kb": 0.0
+    "audio_size_kb": 355.8
   },
   {
     "order": 243,
@@ -17227,9 +17227,9 @@ window.BOOKS_DATA = [
       ]
     },
     "book_blueprint": {},
-    "audio_file": "",
-    "has_audio": false,
-    "audio_voice": "vi-VN-WebSpeech",
+    "audio_file": "audio/deep-work-lam-ra-lam-choi-ra-choi.mp3",
+    "has_audio": true,
+    "audio_voice": "vi-VN-HoaiMyNeural",
     "chapters": [],
     "has_chapters": false,
     "chapter_count": 0,
@@ -17239,7 +17239,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/deep-work-lam-ra-lam-choi-ra-choi.svg",
-    "audio_size_kb": 0.0
+    "audio_size_kb": 432.1
   },
   {
     "order": 244,
@@ -17370,9 +17370,9 @@ window.BOOKS_DATA = [
       ]
     },
     "book_blueprint": {},
-    "audio_file": "",
-    "has_audio": false,
-    "audio_voice": "vi-VN-WebSpeech",
+    "audio_file": "audio/sapiens-luoc-su-loai-nguoi.mp3",
+    "has_audio": true,
+    "audio_voice": "vi-VN-HoaiMyNeural",
     "chapters": [],
     "has_chapters": false,
     "chapter_count": 0,
@@ -17382,7 +17382,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/sapiens-luoc-su-loai-nguoi.svg",
-    "audio_size_kb": 0.0
+    "audio_size_kb": 470.7
   },
   {
     "order": 245,
@@ -17501,9 +17501,9 @@ window.BOOKS_DATA = [
       ]
     },
     "book_blueprint": {},
-    "audio_file": "",
-    "has_audio": false,
-    "audio_voice": "vi-VN-WebSpeech",
+    "audio_file": "audio/hanh-trinh-ve-phuong-dong.mp3",
+    "has_audio": true,
+    "audio_voice": "vi-VN-HoaiMyNeural",
     "chapters": [],
     "has_chapters": false,
     "chapter_count": 0,
@@ -17513,7 +17513,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/hanh-trinh-ve-phuong-dong.svg",
-    "audio_size_kb": 0.0
+    "audio_size_kb": 379.5
   },
   {
     "order": 246,
@@ -17620,9 +17620,9 @@ window.BOOKS_DATA = [
       ]
     },
     "book_blueprint": {},
-    "audio_file": "",
-    "has_audio": false,
-    "audio_voice": "vi-VN-WebSpeech",
+    "audio_file": "audio/ca-phe-cung-tony.mp3",
+    "has_audio": true,
+    "audio_voice": "vi-VN-HoaiMyNeural",
     "chapters": [],
     "has_chapters": false,
     "chapter_count": 0,
@@ -17632,7 +17632,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/ca-phe-cung-tony.svg",
-    "audio_size_kb": 0.0
+    "audio_size_kb": 354.5
   },
   {
     "order": 247,
@@ -17739,9 +17739,9 @@ window.BOOKS_DATA = [
       ]
     },
     "book_blueprint": {},
-    "audio_file": "",
-    "has_audio": false,
-    "audio_voice": "vi-VN-WebSpeech",
+    "audio_file": "audio/tren-duong-bang.mp3",
+    "has_audio": true,
+    "audio_voice": "vi-VN-HoaiMyNeural",
     "chapters": [],
     "has_chapters": false,
     "chapter_count": 0,
@@ -17751,7 +17751,7 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/tren-duong-bang.svg",
-    "audio_size_kb": 0.0
+    "audio_size_kb": 334.5
   },
   {
     "order": 248,
@@ -17858,9 +17858,9 @@ window.BOOKS_DATA = [
       ]
     },
     "book_blueprint": {},
-    "audio_file": "",
-    "has_audio": false,
-    "audio_voice": "vi-VN-WebSpeech",
+    "audio_file": "audio/tuoi-tre-dang-gia-bao-nhieu.mp3",
+    "has_audio": true,
+    "audio_voice": "vi-VN-HoaiMyNeural",
     "chapters": [],
     "has_chapters": false,
     "chapter_count": 0,
@@ -17870,6 +17870,6 @@ window.BOOKS_DATA = [
     "has_local_pdf": false,
     "local_pdf": "",
     "cover_image": "covers/tuoi-tre-dang-gia-bao-nhieu.svg",
-    "audio_size_kb": 0.0
+    "audio_size_kb": 371.2
   }
 ];
