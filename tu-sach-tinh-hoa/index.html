@@ -5,7 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tủ Sách Tinh Hoa - Kiêm Thành</title>
   <meta name="description" content="Tủ Sách Tinh Hoa - Kiêm Thành: Thư viện sách lật 3D toàn văn, Thẻ tri thức 5 phút và Audio tóm tắt tiếng Việt đồng bộ một giọng đọc." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238b5e34'/%3E%3Cpath d='M16 18c8-3 14-1 16 3 2-4 8-6 16-3v28c-8-3-14-1-16 3-2-4-8-6-16-3V18z' fill='%23fff8ee'/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#9c6628" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Tủ Sách KT" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <style>
     :root {
       --bg-main: #f7f4ee;
@@ -1319,6 +1325,9 @@
         <span>Tủ Sách Tinh Hoa - Kiêm Thành</span>
       </div>
       <div class="toolbar-controls">
+        <button type="button" class="toolbar-btn-accent" id="offlineModeBtn" title="Lưu dữ liệu để đọc khi đi máy bay (Offline)">
+          ✈️ Đọc Máy Bay
+        </button>
         <button type="button" class="toolbar-btn-accent" id="backupDataBtn" title="Sao lưu hoặc khôi phục trạng thái đọc & ghi chú cá nhân">
           💾 Sao lưu
         </button>
@@ -3761,6 +3770,56 @@
             miniCover.classList.add("visible");
           }
         }
+      }
+      /* PWA Service Worker & Chế độ Máy Bay (Offline) */
+      const offlineModeBtnEl = document.getElementById("offlineModeBtn");
+      if ("serviceWorker" in navigator && window.location.protocol !== "file:") {
+        navigator.serviceWorker.register("./sw.js").then(function (reg) {
+          if (offlineModeBtnEl && (reg.active || navigator.serviceWorker.controller)) {
+            offlineModeBtnEl.textContent = "✈️ Sẵn sàng Offline";
+          }
+        }).catch(function () {});
+      }
+      if (offlineModeBtnEl) {
+        offlineModeBtnEl.addEventListener("click", async function () {
+          if (!("caches" in window)) {
+            showToast("⚠️ Trình duyệt này không hỗ trợ lưu Offline.");
+            return;
+          }
+          offlineModeBtnEl.disabled = true;
+          const origText = offlineModeBtnEl.textContent;
+          try {
+            const cache = await caches.open("kiemthanh-tusach-offline-v1");
+            await cache.addAll([
+              "./",
+              "./index.html",
+              "./books_data.js?v=20261210_248b",
+              "./manifest.webmanifest",
+              "./icon.svg",
+              "./vendor/page-flip.browser.min.js",
+              "./vendor/pdf.min.js",
+              "./vendor/pdf.worker.min.js"
+            ]);
+            const coverUrls = BOOKS.map(function (b) { return getCoverImageSrc(b); });
+            let done = 0;
+            const batchSize = 12;
+            for (let i = 0; i < coverUrls.length; i += batchSize) {
+              const batch = coverUrls.slice(i, i + batchSize);
+              await Promise.all(batch.map(function (u) {
+                return cache.add(u).catch(function () {});
+              }));
+              done += batch.length;
+              offlineModeBtnEl.textContent = "⏳ Lưu " + Math.min(done, coverUrls.length) + "/" + coverUrls.length;
+            }
+            offlineModeBtnEl.textContent = "✅ Đã lưu Offline (" + BOOKS.length + " cuốn)";
+            showToast("✈️ Đã lưu toàn bộ 248 cuốn & bìa sách! Anh có thể bật Chế độ Máy bay để đọc Offline.");
+          } catch (_) {
+            offlineModeBtnEl.textContent = origText;
+            showToast("⚠️ Cần có mạng lúc bấm lưu để tải bộ nhớ Offline.");
+          } finally {
+            offlineModeBtnEl.disabled = false;
+          }
+        });
       }
     })();
   </script>

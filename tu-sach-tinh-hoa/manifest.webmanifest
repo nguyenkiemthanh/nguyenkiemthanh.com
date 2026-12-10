@@ -1,0 +1,19 @@
+{
+  "name": "Tủ Sách Tinh Hoa - Kiêm Thành",
+  "short_name": "Tủ Sách KT",
+  "description": "Thư viện 248 đầu sách tinh hoa, Thẻ tri thức 5 phút, Sách Lật 3D và Audio tiếng Việt — hỗ trợ đọc Offline khi đi máy bay.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f4ee",
+  "theme_color": "#9c6628",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
