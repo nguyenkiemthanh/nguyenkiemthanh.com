@@ -1044,6 +1044,56 @@
     }
     .apps-script-input:focus { border-color: #ebb167; }
 
+    /* Thanh điều khiển Nghe Toàn Văn PDF (Chế độ Đi Đường) */
+    .pdf-speech-bar {
+      display: none;
+      width: 100%;
+      background: linear-gradient(135deg, #1b222c, #241e18);
+      border-bottom: 1px solid rgba(235, 177, 103, 0.38);
+      padding: 10px 16px;
+      color: #f3ede4;
+      gap: 10px;
+      flex-direction: column;
+    }
+    .pdf-speech-bar.open { display: flex; }
+    .pdf-speech-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pdf-speech-status {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #ffd596;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pdf-speech-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .pdf-speech-controls .fb-btn {
+      padding: 7px 12px;
+      font-size: 0.82rem;
+    }
+    .pdf-speech-snippet {
+      font-size: 0.84rem;
+      line-height: 1.48;
+      color: #e6dfd5;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 8px 12px;
+      max-height: 68px;
+      overflow-y: auto;
+    }
+
     .native-3d-bar {
       width: 100%;
       max-width: 1020px;
@@ -1455,6 +1505,10 @@
             <span aria-hidden="true">📚</span>
             <span>PDF Drive</span>
           </button>
+          <button type="button" class="fb-btn" id="pdfSpeechToggleBtn" title="Đọc thành tiếng toàn văn file PDF để nghe khi đi đường">
+            <span aria-hidden="true">🎧</span>
+            <span>Nghe PDF</span>
+          </button>
           <button type="button" class="fb-btn" id="configAppsScriptBtn" title="Kết nối Google Apps Script để tự động chuyển 100% file PDF trên Drive sang Lật Trang 3D">
             <span aria-hidden="true">🔗</span>
             <span class="hide-mobile">Luồng 3D</span>
@@ -1486,6 +1540,27 @@
           <button type="button" class="fb-btn active-mode" id="saveAppsScriptUrlBtn">💾 Lưu & Tải PDF 3D Ngay</button>
           <button type="button" class="fb-btn" id="closeAppsScriptDrawerBtn">Đóng</button>
         </div>
+      </div>
+
+      <!-- Thanh Nghe Toàn Văn PDF (Chế độ Đi Đường) -->
+      <div class="pdf-speech-bar" id="pdfSpeechBar" aria-live="polite">
+        <div class="pdf-speech-top">
+          <div class="pdf-speech-status" id="pdfSpeechStatus">🎧 Sẵn sàng đọc toàn văn PDF bằng giọng nói tiếng Việt</div>
+          <div class="pdf-speech-controls">
+            <button type="button" class="fb-btn" id="pdfSpeechPrevPageBtn" title="Lùi 1 trang">⏮ Trang trước</button>
+            <button type="button" class="fb-btn active-mode" id="pdfSpeechPlayPauseBtn" title="Bắt đầu / Tạm dừng đọc PDF">▶ Nghe</button>
+            <button type="button" class="fb-btn" id="pdfSpeechNextPageBtn" title="Sang trang tiếp theo">Trang sau ⏭</button>
+            <span style="font-size:0.8rem;color:#d6cfc4;display:inline-flex;align-items:center;gap:4px;">
+              Trang
+              <input type="number" id="pdfSpeechPageInput" class="page-jump-input" min="1" value="1" aria-label="Nhảy tới trang để nghe" />
+              <span id="pdfSpeechTotalPages">/ 1</span>
+            </span>
+            <button type="button" class="fb-btn" id="pdfSpeechJumpBtn" title="Đọc từ số trang đã nhập">Đi</button>
+            <button type="button" class="fb-btn" id="pdfSpeechRateBtn" title="Đổi tốc độ đọc">⚡ 1.0x</button>
+            <button type="button" class="fb-btn fb-btn-close" id="pdfSpeechStopBtn" title="Dừng và đóng thanh nghe PDF">✕ Tắt</button>
+          </div>
+        </div>
+        <div class="pdf-speech-snippet" id="pdfSpeechSnippet">Bấm "Nghe" để hệ thống trích xuất chữ từ file PDF và đọc liên tục từng trang (tự động nhớ trang đang nghe dở).</div>
       </div>
 
       <div class="flipbook-stage" id="flipbookStage">
@@ -2223,8 +2298,11 @@
                     '<button type="button" class="btn" data-action="read-card" data-slug="' + escapeHtml(slug) + '">' +
                       '📑 Thẻ tri thức' +
                     '</button>' +
-                    '<button type="button" class="btn btn-pdf" data-action="open-flipbook" data-slug="' + escapeHtml(slug) + '">' +
-                      '✨ Đọc Sách Lật 3D Toàn Văn' +
+                    '<button type="button" class="btn btn-pdf" style="grid-column:auto;" data-action="open-flipbook" data-slug="' + escapeHtml(slug) + '">' +
+                      '📖 Đọc Toàn Văn 3D' +
+                    '</button>' +
+                    '<button type="button" class="btn btn-primary" data-action="listen-full-pdf" data-slug="' + escapeHtml(slug) + '">' +
+                      '🎧 Nghe Toàn Văn' +
                     '</button>' +
                   '</div>' +
                 '</div>' +
@@ -2929,6 +3007,7 @@
 
         state.flipbookOpen = false;
         state.activeFlipSlug = null;
+        if (typeof stopPdfSpeech === "function") stopPdfSpeech(true);
         cleanupScrollPdfViewer();
         flipbookModalEl.classList.remove("open");
         flipbookLoaderEl.classList.add("hidden");
@@ -2962,6 +3041,9 @@
         try {
           const buf = await file.arrayBuffer();
           const bytes = new Uint8Array(buf);
+          if (state.activeFlipSlug && bytes.length > 4) {
+            PDF_BYTES_CACHE.set(state.activeFlipSlug, bytes);
+          }
           state.activeViewMode = "3d";
           setActiveModeButtons("3d");
           await launchPdfInto3DFlipbook(bytes, file.name);
@@ -3204,6 +3286,7 @@
         if (state.currentSlug === slug && state.currentChapterIndex === -1) { togglePlayPause(); return; }
 
         stopWebSpeech();
+        if (typeof stopPdfSpeech === "function") stopPdfSpeech(true);
         audioEl.pause();
         state.currentSlug = slug;
         state.currentChapterIndex = -1;
@@ -3256,6 +3339,7 @@
 
         const ch = book.chapters[chIndex];
         stopWebSpeech();
+        if (typeof stopPdfSpeech === "function") stopPdfSpeech(true);
         audioEl.pause();
         state.currentSlug = slug;
         state.currentChapterIndex = chIndex;
@@ -3441,7 +3525,10 @@
             '<button type="button" class="btn btn-primary" id="modalPlayBtn">▶ Nghe tóm tắt sách này</button>' +
             '<button type="button" class="btn" id="modalFavBtn">' + (isFav ? "❤️ Đã lưu Tâm đắc" : "🤍 Đánh dấu Tâm đắc") + '</button>' +
           '</div>' +
-          '<button type="button" class="btn btn-pdf" style="grid-column:auto;" id="modalOpenBookBtn">✨ Đọc Sách Lật 3D Toàn Văn</button>';
+          '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
+            '<button type="button" class="btn btn-pdf" style="grid-column:auto;flex:1 1 200px;" id="modalOpenBookBtn">📖 Đọc Sách Lật 3D Toàn Văn</button>' +
+            '<button type="button" class="btn btn-primary" style="flex:1 1 200px;" id="modalListenPdfBtn">🎧 Nghe Toàn Văn PDF (Đi Đường)</button>' +
+          '</div>';
 
         modalBodyEl.querySelectorAll('[data-action="modal-play-chapter"]').forEach((btn) => {
           btn.addEventListener("click", function () {
@@ -3461,6 +3548,10 @@
           openKnowledgeModal(slug);
         });
         document.getElementById("modalOpenBookBtn").addEventListener("click", function () { openFlipbookModal(slug, "3d"); });
+        document.getElementById("modalListenPdfBtn").addEventListener("click", function () {
+          closeKnowledgeModal();
+          openListenFullPdf(slug);
+        });
 
         modalEl.classList.add("open");
         modalBodyEl.scrollTop = 0;
@@ -3520,6 +3611,7 @@
         else if (action === "play-chapter") playBookChapter(slug, parseInt(actionEl.dataset.chIdx || "0", 10));
         else if (action === "read-card") openKnowledgeModal(slug);
         else if (action === "open-flipbook") openFlipbookModal(slug, "3d");
+        else if (action === "listen-full-pdf") openListenFullPdf(slug);
         else if (action === "filter-author") {
           const author = actionEl.dataset.author || "";
           if (author) {
@@ -3829,6 +3921,395 @@
           } finally {
             offlineModeBtnEl.disabled = false;
           }
+        });
+      }
+
+      /* ==========================================================================
+         PDF Speech Reader (Nghe Toàn Văn PDF Từ Drive / Máy Tính Khi Đi Đường)
+         ========================================================================== */
+      const LS_PDF_SPEECH_PAGE = "kiemthanh_pdf_audio_page_v1";
+      const pdfSpeechToggleBtnEl = document.getElementById("pdfSpeechToggleBtn");
+      const pdfSpeechBarEl = document.getElementById("pdfSpeechBar");
+      const pdfSpeechStatusEl = document.getElementById("pdfSpeechStatus");
+      const pdfSpeechSnippetEl = document.getElementById("pdfSpeechSnippet");
+      const pdfSpeechPrevPageBtnEl = document.getElementById("pdfSpeechPrevPageBtn");
+      const pdfSpeechPlayPauseBtnEl = document.getElementById("pdfSpeechPlayPauseBtn");
+      const pdfSpeechNextPageBtnEl = document.getElementById("pdfSpeechNextPageBtn");
+      const pdfSpeechPageInputEl = document.getElementById("pdfSpeechPageInput");
+      const pdfSpeechTotalPagesEl = document.getElementById("pdfSpeechTotalPages");
+      const pdfSpeechJumpBtnEl = document.getElementById("pdfSpeechJumpBtn");
+      const pdfSpeechRateBtnEl = document.getElementById("pdfSpeechRateBtn");
+      const pdfSpeechStopBtnEl = document.getElementById("pdfSpeechStopBtn");
+
+      const PDF_SPEECH_RATES = [0.85, 1.0, 1.25, 1.5];
+      const pdfSpeechState = {
+        open: false,
+        playing: false,
+        paused: false,
+        slug: null,
+        pdfDoc: null,
+        numPages: 0,
+        currentPage: 1,
+        chunks: [],
+        chunkIndex: 0,
+        rateIdx: 1,
+        sessionToken: 0,
+        wakeLock: null
+      };
+
+      function getSavedPdfSpeechPages() {
+        try {
+          return JSON.parse(safeGetStorage(LS_PDF_SPEECH_PAGE, "{}") || "{}") || {};
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function savePdfSpeechPage(slug, pageNum) {
+        if (!slug) return;
+        const map = getSavedPdfSpeechPages();
+        map[slug] = pageNum;
+        safeSetStorage(LS_PDF_SPEECH_PAGE, JSON.stringify(map));
+      }
+
+      async function acquirePdfWakeLock() {
+        if (!("wakeLock" in navigator) || pdfSpeechState.wakeLock) return;
+        try {
+          pdfSpeechState.wakeLock = await navigator.wakeLock.request("screen");
+          pdfSpeechState.wakeLock.addEventListener("release", function () {
+            pdfSpeechState.wakeLock = null;
+          });
+        } catch (_) {}
+      }
+
+      function releasePdfWakeLock() {
+        if (pdfSpeechState.wakeLock) {
+          try { pdfSpeechState.wakeLock.release(); } catch (_) {}
+          pdfSpeechState.wakeLock = null;
+        }
+      }
+
+      function splitTextIntoSpeechChunks(rawText) {
+        const cleaned = String(rawText || "").replace(/\s+/g, " ").trim();
+        if (!cleaned) return [];
+        const rawSentences = cleaned.split(/(?<=[.!?…。;:])\s+/);
+        const chunks = [];
+        let buffer = "";
+        for (let i = 0; i < rawSentences.length; i++) {
+          let part = rawSentences[i].trim();
+          if (!part) continue;
+          while (part.length > 220) {
+            let cut = part.lastIndexOf(" ", 220);
+            if (cut < 80) cut = 220;
+            if (buffer) { chunks.push(buffer); buffer = ""; }
+            chunks.push(part.slice(0, cut).trim());
+            part = part.slice(cut).trim();
+          }
+          if (!buffer) {
+            buffer = part;
+          } else if ((buffer.length + 1 + part.length) <= 220) {
+            buffer += " " + part;
+          } else {
+            chunks.push(buffer);
+            buffer = part;
+          }
+        }
+        if (buffer) chunks.push(buffer);
+        return chunks;
+      }
+
+      function updatePdfSpeechButtonsUI() {
+        if (pdfSpeechToggleBtnEl) {
+          pdfSpeechToggleBtnEl.classList.toggle("active-mode", pdfSpeechState.open);
+        }
+        if (pdfSpeechPlayPauseBtnEl) {
+          if (pdfSpeechState.playing && !pdfSpeechState.paused) {
+            pdfSpeechPlayPauseBtnEl.textContent = "⏸ Tạm dừng";
+          } else if (pdfSpeechState.paused) {
+            pdfSpeechPlayPauseBtnEl.textContent = "▶ Nghe tiếp";
+          } else {
+            pdfSpeechPlayPauseBtnEl.textContent = "▶ Nghe";
+          }
+        }
+        if (pdfSpeechRateBtnEl) {
+          const rate = PDF_SPEECH_RATES[pdfSpeechState.rateIdx] || 1.0;
+          pdfSpeechRateBtnEl.textContent = "⚡ " + rate + "x";
+        }
+        if (pdfSpeechPageInputEl) {
+          pdfSpeechPageInputEl.value = String(pdfSpeechState.currentPage || 1);
+          if (pdfSpeechState.numPages > 0) {
+            pdfSpeechPageInputEl.max = String(pdfSpeechState.numPages);
+          }
+        }
+        if (pdfSpeechTotalPagesEl) {
+          pdfSpeechTotalPagesEl.textContent = "/ " + (pdfSpeechState.numPages || 1);
+        }
+      }
+
+      function stopPdfSpeech(closeBar) {
+        pdfSpeechState.sessionToken++;
+        pdfSpeechState.playing = false;
+        pdfSpeechState.paused = false;
+        if ("speechSynthesis" in window) {
+          try { window.speechSynthesis.cancel(); } catch (_) {}
+        }
+        releasePdfWakeLock();
+        if (closeBar) {
+          pdfSpeechState.open = false;
+          if (pdfSpeechBarEl) pdfSpeechBarEl.classList.remove("open");
+          if (pdfSpeechState.pdfDoc && typeof pdfSpeechState.pdfDoc.destroy === "function") {
+            try { pdfSpeechState.pdfDoc.destroy(); } catch (_) {}
+          }
+          pdfSpeechState.pdfDoc = null;
+          pdfSpeechState.slug = null;
+        }
+        updatePdfSpeechButtonsUI();
+      }
+
+      async function extractPdfPageChunks(pageNum) {
+        if (!pdfSpeechState.pdfDoc) return [];
+        const page = await pdfSpeechState.pdfDoc.getPage(pageNum);
+        const textContent = await page.getTextContent();
+        const raw = (textContent.items || []).map(function (it) { return it.str || ""; }).join(" ");
+        return splitTextIntoSpeechChunks(raw);
+      }
+
+      function speakCurrentPdfChunk(token) {
+        if (token !== pdfSpeechState.sessionToken || !pdfSpeechState.playing || pdfSpeechState.paused) return;
+        if (pdfSpeechState.chunkIndex >= pdfSpeechState.chunks.length) {
+          if (pdfSpeechState.currentPage < pdfSpeechState.numPages) {
+            startReadingPdfPage(pdfSpeechState.currentPage + 1, 0);
+          } else {
+            pdfSpeechState.playing = false;
+            pdfSpeechState.paused = false;
+            pdfSpeechStatusEl.textContent = "✅ Đã đọc xong toàn bộ " + pdfSpeechState.numPages + " trang sách!";
+            releasePdfWakeLock();
+            updatePdfSpeechButtonsUI();
+          }
+          return;
+        }
+
+        const text = pdfSpeechState.chunks[pdfSpeechState.chunkIndex];
+        pdfSpeechSnippetEl.textContent = text;
+        pdfSpeechStatusEl.textContent =
+          "🎧 Đang đọc Trang " + pdfSpeechState.currentPage + " / " + pdfSpeechState.numPages +
+          " (đoạn " + (pdfSpeechState.chunkIndex + 1) + "/" + pdfSpeechState.chunks.length + ")";
+
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "vi-VN";
+        utter.rate = PDF_SPEECH_RATES[pdfSpeechState.rateIdx] || 1.0;
+        const voices = window.speechSynthesis.getVoices() || [];
+        const viVoice = voices.find(function (v) { return v.lang && v.lang.toLowerCase().startsWith("vi"); });
+        if (viVoice) utter.voice = viVoice;
+
+        utter.onend = function () {
+          if (token !== pdfSpeechState.sessionToken) return;
+          pdfSpeechState.chunkIndex++;
+          speakCurrentPdfChunk(token);
+        };
+        utter.onerror = function () {
+          if (token !== pdfSpeechState.sessionToken) return;
+          pdfSpeechState.chunkIndex++;
+          if (pdfSpeechState.playing && !pdfSpeechState.paused) {
+            speakCurrentPdfChunk(token);
+          }
+        };
+
+        window.speechSynthesis.speak(utter);
+      }
+
+      async function startReadingPdfPage(startPage, startChunkIdx) {
+        if (!pdfSpeechState.pdfDoc || !("speechSynthesis" in window)) return;
+        const token = ++pdfSpeechState.sessionToken;
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+
+        pdfSpeechState.playing = true;
+        pdfSpeechState.paused = false;
+        updatePdfSpeechButtonsUI();
+        acquirePdfWakeLock();
+
+        let pageNum = Math.max(1, Math.min(pdfSpeechState.numPages, startPage));
+        let emptyStreak = 0;
+        let chunks = [];
+
+        while (pageNum <= pdfSpeechState.numPages && emptyStreak < 15) {
+          if (token !== pdfSpeechState.sessionToken) return;
+          pdfSpeechStatusEl.textContent = "⏳ Đang trích xuất chữ Trang " + pageNum + " / " + pdfSpeechState.numPages + "...";
+          chunks = await extractPdfPageChunks(pageNum);
+          if (token !== pdfSpeechState.sessionToken) return;
+          if (chunks.length > 0 && chunks.join(" ").length >= 15) {
+            break;
+          }
+          emptyStreak++;
+          pageNum++;
+        }
+
+        if (chunks.length === 0 || pageNum > pdfSpeechState.numPages) {
+          pdfSpeechState.playing = false;
+          pdfSpeechState.paused = false;
+          releasePdfWakeLock();
+          updatePdfSpeechButtonsUI();
+          pdfSpeechStatusEl.textContent = "⚠️ File PDF này là bản scan dạng ảnh (không có lớp chữ để đọc).";
+          pdfSpeechSnippetEl.textContent = "Hệ thống không tìm thấy chữ trong các trang vừa quét. Anh có thể bấm nút Nghe Tóm Tắt bên dưới để nghe nội dung tinh hoa của sách.";
+          return;
+        }
+
+        pdfSpeechState.currentPage = pageNum;
+        pdfSpeechState.chunks = chunks;
+        pdfSpeechState.chunkIndex = Math.min(startChunkIdx || 0, chunks.length - 1);
+        savePdfSpeechPage(pdfSpeechState.slug, pageNum);
+        updatePdfSpeechButtonsUI();
+        speakCurrentPdfChunk(token);
+      }
+
+      async function openAndStartPdfSpeech(book) {
+        if (!book) return;
+        stopWebSpeech();
+        if (!audioEl.paused) {
+          audioEl.pause();
+          state.isPlaying = false;
+          updatePlayerUI();
+        }
+
+        pdfSpeechState.open = true;
+        if (pdfSpeechBarEl) pdfSpeechBarEl.classList.add("open");
+        updatePdfSpeechButtonsUI();
+
+        if (!("speechSynthesis" in window)) {
+          pdfSpeechStatusEl.textContent = "⚠️ Trình duyệt này không hỗ trợ đọc giọng nói (Web Speech API).";
+          return;
+        }
+        if (!window.pdfjsLib) {
+          pdfSpeechStatusEl.textContent = "⚠️ Thư viện PDF.js chưa sẵn sàng.";
+          return;
+        }
+
+        if (pdfSpeechState.slug === book.slug && pdfSpeechState.pdfDoc) {
+          const savedMap = getSavedPdfSpeechPages();
+          const resumePage = savedMap[book.slug] || pdfSpeechState.currentPage || 1;
+          await startReadingPdfPage(resumePage, 0);
+          return;
+        }
+
+        pdfSpeechState.slug = book.slug;
+        pdfSpeechStatusEl.textContent = "⏳ Đang tải file PDF của sách \"" + book.title + "\"...";
+        pdfSpeechSnippetEl.textContent = "Đang kết nối dữ liệu PDF để trích xuất văn bản đọc khi đi đường...";
+
+        const pdfBytes = await tryFetchPdfBytesFor3D(book);
+        if (flipbookLoaderEl) flipbookLoaderEl.classList.add("hidden");
+
+        if (!pdfBytes) {
+          pdfSpeechStatusEl.textContent = "🔗 Cần kết nối Luồng PDF Drive (chỉ cài 1 lần) hoặc Nạp PDF từ máy";
+          pdfSpeechSnippetEl.textContent = "Để đọc trực tiếp file PDF trên Google Drive khi đi đường, anh bấm nút 🔗 Luồng 3D và dán link Web App Google Apps Script (/exec), hoặc bấm 📂 Nạp PDF để chọn file PDF trên máy.";
+          if (appsScriptDrawerEl) {
+            appsScriptUrlInputEl.value = getAppsScriptReaderUrl();
+            appsScriptDrawerEl.classList.add("open");
+          }
+          return;
+        }
+
+        try {
+          if (!pdfjsLib.GlobalWorkerOptions.workerSrc && window.location.protocol !== "file:") {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = "./vendor/pdf.worker.min.js";
+          }
+          const loadParams = { data: pdfBytes.slice(0) };
+          if (window.location.protocol === "file:") loadParams.disableWorker = true;
+          const doc = await pdfjsLib.getDocument(loadParams).promise;
+          pdfSpeechState.pdfDoc = doc;
+          pdfSpeechState.numPages = doc.numPages || 1;
+          const savedMap = getSavedPdfSpeechPages();
+          const startAt = Math.max(1, Math.min(pdfSpeechState.numPages, savedMap[book.slug] || 1));
+          pdfSpeechState.currentPage = startAt;
+          updatePdfSpeechButtonsUI();
+          await startReadingPdfPage(startAt, 0);
+        } catch (err) {
+          pdfSpeechStatusEl.textContent = "⚠️ Không đọc được cấu trúc file PDF.";
+          pdfSpeechSnippetEl.textContent = err && err.message ? err.message : String(err);
+        }
+      }
+
+      function openListenFullPdf(slug) {
+        const book = BOOKS.find(function (b) { return b.slug === slug; });
+        if (!book) return;
+        openFlipbookModal(slug, "3d");
+        openAndStartPdfSpeech(book);
+      }
+
+      if (pdfSpeechToggleBtnEl) {
+        pdfSpeechToggleBtnEl.addEventListener("click", function () {
+          if (pdfSpeechState.open && pdfSpeechState.playing) {
+            stopPdfSpeech(true);
+            return;
+          }
+          const book = BOOKS.find(function (b) { return b.slug === state.activeFlipSlug; });
+          if (book) openAndStartPdfSpeech(book);
+        });
+      }
+
+      if (pdfSpeechPlayPauseBtnEl) {
+        pdfSpeechPlayPauseBtnEl.addEventListener("click", function () {
+          const book = BOOKS.find(function (b) { return b.slug === state.activeFlipSlug; });
+          if (!pdfSpeechState.pdfDoc) {
+            if (book) openAndStartPdfSpeech(book);
+            return;
+          }
+          if (pdfSpeechState.playing && !pdfSpeechState.paused) {
+            pdfSpeechState.paused = true;
+            try { window.speechSynthesis.pause(); } catch (_) {}
+            releasePdfWakeLock();
+            pdfSpeechStatusEl.textContent = "⏸ Đã tạm dừng ở Trang " + pdfSpeechState.currentPage + " / " + pdfSpeechState.numPages;
+            updatePdfSpeechButtonsUI();
+          } else if (pdfSpeechState.paused) {
+            pdfSpeechState.paused = false;
+            acquirePdfWakeLock();
+            if (window.speechSynthesis.paused) {
+              try { window.speechSynthesis.resume(); } catch (_) {}
+              pdfSpeechStatusEl.textContent = "🎧 Đang đọc Trang " + pdfSpeechState.currentPage + " / " + pdfSpeechState.numPages;
+              updatePdfSpeechButtonsUI();
+            } else {
+              startReadingPdfPage(pdfSpeechState.currentPage, pdfSpeechState.chunkIndex);
+            }
+          } else {
+            startReadingPdfPage(pdfSpeechState.currentPage, 0);
+          }
+        });
+      }
+
+      if (pdfSpeechPrevPageBtnEl) {
+        pdfSpeechPrevPageBtnEl.addEventListener("click", function () {
+          if (!pdfSpeechState.pdfDoc) return;
+          startReadingPdfPage(Math.max(1, pdfSpeechState.currentPage - 1), 0);
+        });
+      }
+
+      if (pdfSpeechNextPageBtnEl) {
+        pdfSpeechNextPageBtnEl.addEventListener("click", function () {
+          if (!pdfSpeechState.pdfDoc) return;
+          startReadingPdfPage(Math.min(pdfSpeechState.numPages, pdfSpeechState.currentPage + 1), 0);
+        });
+      }
+
+      if (pdfSpeechJumpBtnEl) {
+        pdfSpeechJumpBtnEl.addEventListener("click", function () {
+          if (!pdfSpeechState.pdfDoc) return;
+          const p = parseInt(pdfSpeechPageInputEl.value, 10) || 1;
+          startReadingPdfPage(Math.max(1, Math.min(pdfSpeechState.numPages, p)), 0);
+        });
+      }
+
+      if (pdfSpeechRateBtnEl) {
+        pdfSpeechRateBtnEl.addEventListener("click", function () {
+          pdfSpeechState.rateIdx = (pdfSpeechState.rateIdx + 1) % PDF_SPEECH_RATES.length;
+          updatePdfSpeechButtonsUI();
+          if (pdfSpeechState.playing && !pdfSpeechState.paused) {
+            startReadingPdfPage(pdfSpeechState.currentPage, pdfSpeechState.chunkIndex);
+          }
+        });
+      }
+
+      if (pdfSpeechStopBtnEl) {
+        pdfSpeechStopBtnEl.addEventListener("click", function () {
+          stopPdfSpeech(true);
         });
       }
     })();
