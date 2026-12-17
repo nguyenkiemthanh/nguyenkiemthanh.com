@@ -1398,6 +1398,9 @@
         <button type="button" class="toolbar-btn-accent" id="backupDataBtn" title="Sao lưu hoặc khôi phục trạng thái đọc & ghi chú cá nhân">
           💾 Sao lưu
         </button>
+        <button type="button" class="toolbar-btn-accent" id="cloudSyncBtn" title="Đồng bộ tự động tiến độ đọc, ghi chú & trang nghe dở giữa Điện thoại và Máy tính">
+          ☁️ Đồng bộ
+        </button>
         <input type="file" id="importBackupInput" accept=".json,application/json" style="display:none;" />
         <div class="font-group" role="group" aria-label="Điều chỉnh cỡ chữ">
           <button type="button" class="font-btn active" data-size="normal" title="Cỡ chữ tiêu chuẩn">A</button>
@@ -1564,6 +1567,7 @@
             </span>
             <button type="button" class="fb-btn" id="pdfSpeechJumpBtn" title="Đọc từ số trang đã nhập">Đi</button>
             <button type="button" class="fb-btn" id="pdfSpeechRateBtn" title="Đổi tốc độ đọc">⚡ 1.0x</button>
+            <button type="button" class="fb-btn" id="pdfSpeechTimerBtn" title="Hẹn giờ tự tắt khi nghe PDF">⏱️ Tắt</button>
             <button type="button" class="fb-btn" id="pdfSpeechVoiceBtn" title="Đổi giọng đọc tiếng Việt trên thiết bị">🎙️ Giọng đọc</button>
             <button type="button" class="fb-btn fb-btn-close" id="pdfSpeechStopBtn" title="Dừng và đóng thanh nghe PDF">✕ Tắt</button>
           </div>
@@ -1700,7 +1704,7 @@
   <!-- Nạp dữ liệu & thư viện cục bộ chuẩn UTF-8 Zero-CORS; tự động fallback CDN nếu thiếu file cục bộ -->
   <script src="./vendor/page-flip.browser.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js';document.head.appendChild(s);"></script>
   <script src="./vendor/pdf.min.js" onerror="var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';document.head.appendChild(s);"></script>
-  <script src="./books_data.js?v=20261217_audio6"></script>
+  <script src="./books_data.js?v=20261217_audio7"></script>
   <script>
     (function () {
       "use strict";
@@ -1764,6 +1768,7 @@
         safeSetStorage(LS_NOTES, JSON.stringify(notesMap));
         renderHeroStats();
         renderBooksGrid();
+        if (typeof scheduleCloudSyncPush === "function") scheduleCloudSyncPush();
       }
 
       function showToast(msg) {
@@ -1996,6 +2001,7 @@
         safeSetStorage(LS_STATUS, JSON.stringify(statusMap));
         renderHeroStats();
         applyFiltersAndRender(false);
+        if (typeof scheduleCloudSyncPush === "function") scheduleCloudSyncPush();
       }
 
       function getCategoryIndex(cat) {
@@ -3902,11 +3908,11 @@
           offlineModeBtnEl.disabled = true;
           const origText = offlineModeBtnEl.textContent;
           try {
-            const cache = await caches.open("kiemthanh-tusach-offline-v3");
+            const cache = await caches.open("kiemthanh-tusach-offline-v12");
             await cache.addAll([
               "./",
               "./index.html",
-              "./books_data.js?v=20261217_audio6",
+              "./books_data.js?v=20261217_audio7",
               "./manifest.webmanifest",
               "./icon.svg",
               "./vendor/page-flip.browser.min.js",
@@ -3984,6 +3990,7 @@
         const map = getSavedPdfSpeechPages();
         map[slug] = pageNum;
         safeSetStorage(LS_PDF_SPEECH_PAGE, JSON.stringify(map));
+        if (typeof scheduleCloudSyncPush === "function") scheduleCloudSyncPush();
       }
 
       async function acquirePdfWakeLock() {
@@ -4251,6 +4258,19 @@
         updatePdfSpeechButtonsUI();
       }
 
+      function cleanPdfSpeechText(raw) {
+        return String(raw || "")
+          .replace(/https?:\/\/\S+/gi, " ")
+          .replace(/\bwww\.[a-z0-9.-]+\.[a-z]{2,}\S*/gi, " ")
+          .replace(/Ebook\s+miễn\s+phí\s+tại\s*:?\s*/gi, " ")
+          .replace(/\[\s*\d{1,3}\s*\]/g, " ")
+          .replace(/[-_=*•·.]{4,}/g, " ")
+          .replace(/^\s*(?:Trang\s*)?\d{1,4}\s*[-–—]?\s*/i, "")
+          .replace(/\s*[-–—]?\s*(?:Trang\s*)?\d{1,4}\s*$/i, "")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
       async function extractPdfPageChunks(pageNum) {
         if (!pdfSpeechState.pdfDoc) return [];
         const page = await pdfSpeechState.pdfDoc.getPage(pageNum);
@@ -4274,7 +4294,7 @@
             raw = str;
           }
         }
-        return splitTextIntoSpeechChunks(raw);
+        return splitTextIntoSpeechChunks(cleanPdfSpeechText(raw));
       }
 
       async function speakCurrentPdfChunk(token) {
@@ -4589,6 +4609,163 @@
         pdfSpeechStopBtnEl.addEventListener("click", function () {
           stopPdfSpeech(true);
         });
+      }
+
+      /* ==========================================================================
+         Hẹn giờ tắt khi Nghe PDF & Đồng bộ Đa Thiết Bị (Điện thoại <-> Máy tính)
+         ========================================================================== */
+      const pdfSpeechTimerBtnEl = document.getElementById("pdfSpeechTimerBtn");
+      const PDF_SLEEP_MINUTES = [0, 15, 30, 45];
+      let pdfSleepIdx = 0;
+      let pdfSleepTimerHandle = null;
+
+      function updatePdfTimerLabel() {
+        if (!pdfSpeechTimerBtnEl) return;
+        const mins = PDF_SLEEP_MINUTES[pdfSleepIdx] || 0;
+        pdfSpeechTimerBtnEl.textContent = mins > 0 ? ("⏱️ " + mins + "p") : "⏱️ Tắt";
+        pdfSpeechTimerBtnEl.classList.toggle("active-mode", mins > 0);
+      }
+
+      if (pdfSpeechTimerBtnEl) {
+        pdfSpeechTimerBtnEl.addEventListener("click", function () {
+          pdfSleepIdx = (pdfSleepIdx + 1) % PDF_SLEEP_MINUTES.length;
+          if (pdfSleepTimerHandle) { clearTimeout(pdfSleepTimerHandle); pdfSleepTimerHandle = null; }
+          const mins = PDF_SLEEP_MINUTES[pdfSleepIdx] || 0;
+          updatePdfTimerLabel();
+          if (mins > 0) {
+            pdfSleepTimerHandle = setTimeout(function () {
+              pdfSleepIdx = 0;
+              updatePdfTimerLabel();
+              stopPdfSpeech(false);
+              if (pdfSpeechStatusEl) pdfSpeechStatusEl.textContent = "⏱️ Đã hết giờ hẹn — Tạm dừng tự động.";
+            }, mins * 60 * 1000);
+            showToast("⏱️ Sẽ tự tắt nghe PDF sau " + mins + " phút.");
+          } else {
+            showToast("⏱️ Đã tắt hẹn giờ.");
+          }
+        });
+      }
+
+      const LS_CLOUD_SYNC_KEY = "kiemthanh_cloud_sync_key_v1";
+      const cloudSyncBtnEl = document.getElementById("cloudSyncBtn");
+      let cloudSyncPushTimer = null;
+
+      function getCloudSyncKey() {
+        return String(safeGetStorage(LS_CLOUD_SYNC_KEY, "") || "").trim();
+      }
+
+      function updateCloudSyncBtnLabel(syncing) {
+        if (!cloudSyncBtnEl) return;
+        const key = getCloudSyncKey();
+        if (syncing) {
+          cloudSyncBtnEl.textContent = "☁️ Đang đồng bộ...";
+        } else if (key) {
+          cloudSyncBtnEl.textContent = "☁️ Đã bật (" + key.slice(0, 10) + ")";
+          cloudSyncBtnEl.title = "Đang đồng bộ theo mã: " + key + " (Bấm để đổi hoặc tắt)";
+        } else {
+          cloudSyncBtnEl.textContent = "☁️ Đồng bộ";
+          cloudSyncBtnEl.title = "Nhập mã đồng bộ để đồng bộ tiến độ giữa Điện thoại và Máy tính";
+        }
+      }
+
+      async function pushCloudSyncNow() {
+        const key = getCloudSyncKey();
+        const readerUrl = getAppsScriptReaderUrl();
+        if (!key || !readerUrl) return false;
+        try {
+          const payload = {
+            updated_at: Date.now(),
+            status: statusMap,
+            notes: notesMap,
+            pdf_pages: getSavedPdfSpeechPages(),
+            last_slug: safeGetStorage(LS_LAST_SLUG, "")
+          };
+          const resp = await fetch(readerUrl, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ sync_key: key, payload: payload })
+          });
+          const json = await resp.json();
+          return Boolean(json && json.ok);
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function scheduleCloudSyncPush() {
+        if (!getCloudSyncKey()) return;
+        if (cloudSyncPushTimer) clearTimeout(cloudSyncPushTimer);
+        cloudSyncPushTimer = setTimeout(function () {
+          pushCloudSyncNow();
+        }, 1800);
+      }
+
+      async function pullCloudSync(showNotice) {
+        const key = getCloudSyncKey();
+        const readerUrl = getAppsScriptReaderUrl();
+        if (!key || !readerUrl) return;
+        updateCloudSyncBtnLabel(true);
+        try {
+          const resp = await fetch(readerUrl + "?sync_get=" + encodeURIComponent(key));
+          const json = await resp.json();
+          if (json && json.ok && json.data) {
+            const remote = json.data;
+            if (remote.status && typeof remote.status === "object") {
+              Object.keys(remote.status).forEach(function (k) {
+                if (!statusMap[k] || statusMap[k] === "unread") statusMap[k] = remote.status[k];
+              });
+              safeSetStorage(LS_STATUS, JSON.stringify(statusMap));
+            }
+            if (remote.notes && typeof remote.notes === "object") {
+              Object.keys(remote.notes).forEach(function (k) {
+                if (!notesMap[k] && remote.notes[k]) notesMap[k] = remote.notes[k];
+              });
+              safeSetStorage(LS_NOTES, JSON.stringify(notesMap));
+            }
+            if (remote.pdf_pages && typeof remote.pdf_pages === "object") {
+              const localPages = getSavedPdfSpeechPages();
+              Object.keys(remote.pdf_pages).forEach(function (k) {
+                const rv = parseInt(remote.pdf_pages[k], 10) || 1;
+                const lv = parseInt(localPages[k], 10) || 1;
+                if (rv > lv) localPages[k] = rv;
+              });
+              safeSetStorage(LS_PDF_SPEECH_PAGE, JSON.stringify(localPages));
+            }
+            renderHeroStats();
+            applyFiltersAndRender(false);
+            if (showNotice) showToast("☁️ Đã đồng bộ tiến độ đọc & ghi chú từ đám mây!");
+          } else if (json && json.ok && json.empty) {
+            await pushCloudSyncNow();
+            if (showNotice) showToast("☁️ Đã tạo hồ sơ đồng bộ mới: " + key);
+          } else if (showNotice && json && json.error) {
+            showToast("⚠️ Đồng bộ chưa bật quyền Drive: " + json.error);
+          }
+        } catch (_) {
+          if (showNotice) showToast("⚠️ Không kết nối được máy chủ đồng bộ.");
+        } finally {
+          updateCloudSyncBtnLabel(false);
+        }
+      }
+
+      if (cloudSyncBtnEl) {
+        cloudSyncBtnEl.addEventListener("click", function () {
+          const cur = getCloudSyncKey();
+          const input = prompt(
+            "Nhập MÃ ĐỒNG BỘ CÁ NHÂN (chữ/số viết liền, ví dụ: thanh-vip) để tự động đồng bộ tiến độ đọc, trang nghe dở và ghi chú giữa Điện thoại & Máy tính.\n(Để trống nếu muốn tắt đồng bộ):",
+            cur
+          );
+          if (input === null) return;
+          const cleanKey = input.toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 48);
+          safeSetStorage(LS_CLOUD_SYNC_KEY, cleanKey);
+          updateCloudSyncBtnLabel(false);
+          if (cleanKey) {
+            pullCloudSync(true).then(function () { pushCloudSyncNow(); });
+          } else {
+            showToast("☁️ Đã tắt đồng bộ đám mây (dữ liệu chỉ lưu trên máy này).");
+          }
+        });
+        updateCloudSyncBtnLabel(false);
+        if (getCloudSyncKey()) pullCloudSync(false);
       }
     })();
   </script>
