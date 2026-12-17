@@ -2,27 +2,67 @@
  * Google Apps Script Bridge - Tủ Sách Tinh Hoa (Kiêm Thành)
  * Cho phép website:
  *  1) Đọc toàn văn file PDF từ Google Drive (?id=FILE_ID)
- *  2) Tạo audio MP3 giọng nữ tiếng Việt chuẩn tự nhiên (?tts=TEXT)
+ *  2) Tạo audio MP3 giọng nữ tiếng Việt liền mạch (?tts=TEXT, hỗ trợ tới 1200 ký tự bằng fetchAll song song)
  */
+function splitTtsParts(text, maxLen) {
+  var cleaned = String(text || "").replace(/\s+/g, " ").trim();
+  if (!cleaned) return [];
+  var sentences = cleaned.split(/(?<=[.!?…。;:,])\s+/);
+  var parts = [];
+  var buf = "";
+  for (var i = 0; i < sentences.length; i++) {
+    var s = sentences[i].trim();
+    if (!s) continue;
+    while (s.length > maxLen) {
+      var cut = s.lastIndexOf(" ", maxLen);
+      if (cut < 60) cut = maxLen;
+      if (buf) { parts.push(buf); buf = ""; }
+      parts.push(s.slice(0, cut).trim());
+      s = s.slice(cut).trim();
+    }
+    if (!buf) {
+      buf = s;
+    } else if (buf.length + 1 + s.length <= maxLen) {
+      buf += " " + s;
+    } else {
+      parts.push(buf);
+      buf = s;
+    }
+  }
+  if (buf) parts.push(buf);
+  return parts;
+}
+
 function doGet(e) {
   try {
     var ttsText = (e && e.parameter && e.parameter.tts) ? String(e.parameter.tts).trim() : "";
     if (ttsText) {
-      var q = ttsText.slice(0, 195);
-      var ttsUrl = "https://translate.google.com/translate_tts?ie=UTF-8&tl=vi&client=tw-ob&q=" + encodeURIComponent(q);
-      var res = UrlFetchApp.fetch(ttsUrl, {
-        muteHttpExceptions: true,
-        headers: { "User-Agent": "Mozilla/5.0" }
+      var parts = splitTtsParts(ttsText.slice(0, 1200), 185);
+      if (!parts.length) return jsonOut({ ok: false, error: "Nội dung trống." });
+      var reqs = parts.map(function (p) {
+        return {
+          url: "https://translate.google.com/translate_tts?ie=UTF-8&tl=vi&client=tw-ob&q=" + encodeURIComponent(p),
+          muteHttpExceptions: true,
+          headers: { "User-Agent": "Mozilla/5.0" }
+        };
       });
-      if (res.getResponseCode() === 200) {
-        var mp3Bytes = res.getContent();
+      var responses = UrlFetchApp.fetchAll(reqs);
+      var merged = [];
+      for (var r = 0; r < responses.length; r++) {
+        if (responses[r].getResponseCode() === 200) {
+          var b = responses[r].getContent();
+          for (var j = 0; j < b.length; j++) merged.push(b[j]);
+        }
+      }
+      if (merged.length > 0) {
         return jsonOut({
           ok: true,
           mime: "audio/mpeg",
-          base64: Utilities.base64Encode(mp3Bytes)
+          parts: parts.length,
+          base64: Utilities.base64Encode(merged)
         });
       }
-      return jsonOut({ ok: false, error: "TTS HTTP " + res.getResponseCode() });
+      return jsonOut({ ok: false, error: "Không tải được audio TTS." });
     }
 
     var fileId = (e && e.parameter && e.parameter.id) ? String(e.parameter.id).trim() : "";

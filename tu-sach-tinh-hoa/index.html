@@ -1700,7 +1700,7 @@
   <!-- Nạp dữ liệu & thư viện cục bộ chuẩn UTF-8 Zero-CORS; tự động fallback CDN nếu thiếu file cục bộ -->
   <script src="./vendor/page-flip.browser.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js';document.head.appendChild(s);"></script>
   <script src="./vendor/pdf.min.js" onerror="var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';document.head.appendChild(s);"></script>
-  <script src="./books_data.js?v=20261217_audio5"></script>
+  <script src="./books_data.js?v=20261217_audio6"></script>
   <script>
     (function () {
       "use strict";
@@ -3906,7 +3906,7 @@
             await cache.addAll([
               "./",
               "./index.html",
-              "./books_data.js?v=20261217_audio5",
+              "./books_data.js?v=20261217_audio6",
               "./manifest.webmanifest",
               "./icon.svg",
               "./vendor/page-flip.browser.min.js",
@@ -4112,7 +4112,7 @@
         const rawSentences = cleaned.split(/(?<=[.!?…。;:])\s+/);
         const chunks = [];
         let buffer = "";
-        const MAX_CHUNK = 185;
+        const MAX_CHUNK = 720;
         for (let i = 0; i < rawSentences.length; i++) {
           let part = rawSentences[i].trim();
           if (!part) continue;
@@ -4215,7 +4215,7 @@
         const readerUrl = getAppsScriptReaderUrl();
         if (!readerUrl) return null;
         try {
-          const resp = await fetch(readerUrl + "?tts=" + encodeURIComponent(key.slice(0, 190)));
+          const resp = await fetch(readerUrl + "?tts=" + encodeURIComponent(key.slice(0, 1150)));
           const json = await resp.json();
           if (json && json.ok && json.base64) {
             const dataUrl = "data:audio/mpeg;base64," + json.base64;
@@ -4305,6 +4305,9 @@
         if (mp3Url) {
           if (pdfSpeechState.chunkIndex + 1 < pdfSpeechState.chunks.length) {
             fetchTtsMp3DataUrl(pdfSpeechState.chunks[pdfSpeechState.chunkIndex + 1]);
+          }
+          if (pdfSpeechState.chunkIndex + 2 < pdfSpeechState.chunks.length) {
+            fetchTtsMp3DataUrl(pdfSpeechState.chunks[pdfSpeechState.chunkIndex + 2]);
           }
           try {
             pdfTtsAudio.onended = function () {
