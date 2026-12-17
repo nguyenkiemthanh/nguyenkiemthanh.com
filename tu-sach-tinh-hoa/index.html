@@ -1557,6 +1557,7 @@
             </span>
             <button type="button" class="fb-btn" id="pdfSpeechJumpBtn" title="Đọc từ số trang đã nhập">Đi</button>
             <button type="button" class="fb-btn" id="pdfSpeechRateBtn" title="Đổi tốc độ đọc">⚡ 1.0x</button>
+            <button type="button" class="fb-btn" id="pdfSpeechVoiceBtn" title="Đổi giọng đọc tiếng Việt trên thiết bị">🎙️ Giọng đọc</button>
             <button type="button" class="fb-btn fb-btn-close" id="pdfSpeechStopBtn" title="Dừng và đóng thanh nghe PDF">✕ Tắt</button>
           </div>
         </div>
@@ -1692,7 +1693,7 @@
   <!-- Nạp dữ liệu & thư viện cục bộ chuẩn UTF-8 Zero-CORS; tự động fallback CDN nếu thiếu file cục bộ -->
   <script src="./vendor/page-flip.browser.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js';document.head.appendChild(s);"></script>
   <script src="./vendor/pdf.min.js" onerror="var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';document.head.appendChild(s);"></script>
-  <script src="./books_data.js?v=20261217_audio2"></script>
+  <script src="./books_data.js?v=20261217_audio3"></script>
   <script>
     (function () {
       "use strict";
@@ -2370,6 +2371,9 @@
         fbPageJumpInputEl.max = String(total);
         fbPageJumpInputEl.value = String(curr);
         fbTotalPagesLabelEl.textContent = "/ " + total;
+        if (typeof onBookPageChangedFromViewer === "function") {
+          onBookPageChangedFromViewer(curr, total);
+        }
       }
 
       async function renderPdfPageOnCanvas(pageNumber) {
@@ -3895,7 +3899,7 @@
             await cache.addAll([
               "./",
               "./index.html",
-              "./books_data.js?v=20261217_audio2",
+              "./books_data.js?v=20261217_audio3",
               "./manifest.webmanifest",
               "./icon.svg",
               "./vendor/page-flip.browser.min.js",
@@ -3939,7 +3943,9 @@
       const pdfSpeechTotalPagesEl = document.getElementById("pdfSpeechTotalPages");
       const pdfSpeechJumpBtnEl = document.getElementById("pdfSpeechJumpBtn");
       const pdfSpeechRateBtnEl = document.getElementById("pdfSpeechRateBtn");
+      const pdfSpeechVoiceBtnEl = document.getElementById("pdfSpeechVoiceBtn");
       const pdfSpeechStopBtnEl = document.getElementById("pdfSpeechStopBtn");
+      const LS_PDF_VOICE_NAME = "kiemthanh_pdf_voice_name_v1";
 
       const PDF_SPEECH_RATES = [0.85, 1.0, 1.25, 1.5];
       const pdfSpeechState = {
@@ -3950,6 +3956,7 @@
         pdfDoc: null,
         numPages: 0,
         currentPage: 1,
+        pendingPage: 0,
         chunks: [],
         chunkIndex: 0,
         rateIdx: 1,
@@ -3989,15 +3996,24 @@
         }
       }
 
-      function pickWarmFemaleViVoice() {
-        if (!("speechSynthesis" in window)) return null;
+      function getVietnameseVoices() {
+        if (!("speechSynthesis" in window)) return [];
         const voices = window.speechSynthesis.getVoices() || [];
-        const viVoices = voices.filter(function (v) {
+        return voices.filter(function (v) {
           const lang = (v.lang || "").toLowerCase();
           const name = (v.name || "").toLowerCase();
           return lang.startsWith("vi") || name.includes("vietnam") || name.includes("tiếng việt");
         });
+      }
+
+      function pickWarmFemaleViVoice() {
+        const viVoices = getVietnameseVoices();
         if (!viVoices.length) return null;
+        const savedVoiceName = safeGetStorage(LS_PDF_VOICE_NAME, "");
+        if (savedVoiceName) {
+          const matched = viVoices.find(function (v) { return v.name === savedVoiceName; });
+          if (matched) return matched;
+        }
         const isMale = function (v) {
           const n = (v.name || "").toLowerCase();
           return n.includes("namminh") || n.includes("nam minh") || n.includes("male") || /\ban\b/.test(n);
@@ -4018,11 +4034,28 @@
         return viVoices.find(function (v) { return !isMale(v); }) || viVoices[0];
       }
 
+      function updateVoiceButtonLabel() {
+        if (!pdfSpeechVoiceBtnEl) return;
+        const v = pickWarmFemaleViVoice();
+        if (!v) {
+          pdfSpeechVoiceBtnEl.textContent = "🎙️ Mặc định";
+          return;
+        }
+        const shortName = v.name
+          .replace(/Microsoft\s+/i, "")
+          .replace(/Online\s*\(Natural\)\s*-\s*Vietnamese.*/i, "")
+          .replace(/\s*-\s*Vietnamese.*/i, "")
+          .trim()
+          .slice(0, 14);
+        pdfSpeechVoiceBtnEl.textContent = "🎙️ " + (shortName || "Tiếng Việt");
+        pdfSpeechVoiceBtnEl.title = "Giọng đang chọn: " + v.name + " (Bấm để đổi giọng nếu máy có nhiều giọng)";
+      }
+
       if ("speechSynthesis" in window) {
-        try { window.speechSynthesis.getVoices(); } catch (_) {}
+        try { window.speechSynthesis.getVoices(); updateVoiceButtonLabel(); } catch (_) {}
         if ("onvoiceschanged" in window.speechSynthesis) {
           window.speechSynthesis.onvoiceschanged = function () {
-            try { window.speechSynthesis.getVoices(); } catch (_) {}
+            try { window.speechSynthesis.getVoices(); updateVoiceButtonLabel(); } catch (_) {}
           };
         }
       }
@@ -4033,7 +4066,7 @@
         const rawSentences = cleaned.split(/(?<=[.!?…。;:])\s+/);
         const chunks = [];
         let buffer = "";
-        const MAX_CHUNK = 520;
+        const MAX_CHUNK = 320;
         for (let i = 0; i < rawSentences.length; i++) {
           let part = rawSentences[i].trim();
           if (!part) continue;
@@ -4081,6 +4114,18 @@
             if (state.pageFlipInstance.getCurrentPageIndex() !== targetIdx) {
               try { state.pageFlipInstance.flip(targetIdx); } catch (_) {}
             }
+          }
+        }
+      }
+
+      function onBookPageChangedFromViewer(currPage, totalFlipPages) {
+        if (!pdfSpeechState.open || !pdfSpeechState.pdfDoc) return;
+        if (pdfSpeechState.numPages && totalFlipPages && totalFlipPages !== pdfSpeechState.numPages && totalFlipPages <= 10) return;
+        if (!pdfSpeechState.playing || pdfSpeechState.paused) {
+          pdfSpeechState.pendingPage = currPage;
+          if (pdfSpeechPageInputEl) pdfSpeechPageInputEl.value = String(currPage);
+          if (pdfSpeechStatusEl) {
+            pdfSpeechStatusEl.textContent = "🎧 Đang ở Trang " + currPage + " / " + pdfSpeechState.numPages + " — Bấm ▶ Nghe để đọc từ trang này";
           }
         }
       }
@@ -4240,11 +4285,13 @@
         }
 
         pdfSpeechState.currentPage = pageNum;
+        pdfSpeechState.pendingPage = 0;
         pdfSpeechState.chunks = chunks;
         pdfSpeechState.chunkIndex = Math.min(startChunkIdx || 0, chunks.length - 1);
         savePdfSpeechPage(pdfSpeechState.slug, pageNum);
         syncBookViewToPage(pageNum);
         updatePdfSpeechButtonsUI();
+        updateVoiceButtonLabel();
         speakCurrentPdfChunk(token);
       }
 
@@ -4271,7 +4318,7 @@
         }
 
         if (pdfSpeechState.slug === book.slug && pdfSpeechState.pdfDoc) {
-          const visiblePage = getCurrentVisiblePdfPage(pdfSpeechState.numPages);
+          const visiblePage = getCurrentVisibleBookPage(pdfSpeechState.numPages);
           const savedMap = getSavedPdfSpeechPages();
           const resumePage = (visiblePage > 1) ? visiblePage : (savedMap[book.slug] || pdfSpeechState.currentPage || 1);
           await startReadingPdfPage(resumePage, 0);
@@ -4304,7 +4351,7 @@
           const doc = await pdfjsLib.getDocument(loadParams).promise;
           pdfSpeechState.pdfDoc = doc;
           pdfSpeechState.numPages = doc.numPages || 1;
-          const visiblePage = getCurrentVisiblePdfPage(pdfSpeechState.numPages);
+          const visiblePage = getCurrentVisibleBookPage(pdfSpeechState.numPages);
           const savedMap = getSavedPdfSpeechPages();
           const preferredPage = (visiblePage > 1) ? visiblePage : (savedMap[book.slug] || 1);
           const startAt = Math.max(1, Math.min(pdfSpeechState.numPages, preferredPage));
@@ -4349,6 +4396,13 @@
             pdfSpeechStatusEl.textContent = "⏸ Đã tạm dừng ở Trang " + pdfSpeechState.currentPage + " / " + pdfSpeechState.numPages;
             updatePdfSpeechButtonsUI();
           } else if (pdfSpeechState.paused) {
+            const visiblePage = getCurrentVisibleBookPage(pdfSpeechState.numPages);
+            const targetNewPage = pdfSpeechState.pendingPage || (visiblePage > 0 ? visiblePage : 0);
+            if (targetNewPage > 0 && targetNewPage !== pdfSpeechState.currentPage) {
+              pdfSpeechState.pendingPage = 0;
+              startReadingPdfPage(targetNewPage, 0);
+              return;
+            }
             pdfSpeechState.paused = false;
             acquirePdfWakeLock();
             if (window.speechSynthesis.paused) {
@@ -4359,7 +4413,10 @@
               startReadingPdfPage(pdfSpeechState.currentPage, pdfSpeechState.chunkIndex);
             }
           } else {
-            startReadingPdfPage(pdfSpeechState.currentPage, 0);
+            const visiblePage = getCurrentVisibleBookPage(pdfSpeechState.numPages);
+            const targetPage = pdfSpeechState.pendingPage || (visiblePage > 0 ? visiblePage : pdfSpeechState.currentPage);
+            pdfSpeechState.pendingPage = 0;
+            startReadingPdfPage(targetPage, 0);
           }
         });
       }
@@ -4400,6 +4457,26 @@
         pdfSpeechRateBtnEl.addEventListener("click", function () {
           pdfSpeechState.rateIdx = (pdfSpeechState.rateIdx + 1) % PDF_SPEECH_RATES.length;
           updatePdfSpeechButtonsUI();
+          if (pdfSpeechState.playing && !pdfSpeechState.paused) {
+            startReadingPdfPage(pdfSpeechState.currentPage, pdfSpeechState.chunkIndex);
+          }
+        });
+      }
+
+      if (pdfSpeechVoiceBtnEl) {
+        pdfSpeechVoiceBtnEl.addEventListener("click", function () {
+          const viVoices = getVietnameseVoices();
+          if (viVoices.length <= 1) {
+            const curName = viVoices[0] ? viVoices[0].name : "mặc định";
+            showToast("⚠️ Thiết bị hiện chỉ có 1 giọng tiếng Việt (" + curName + "). Mở bằng Microsoft Edge hoặc điện thoại sẽ có giọng nữ HoaiMy / Google Tiếng Việt.");
+            return;
+          }
+          const curVoice = pickWarmFemaleViVoice();
+          const curIdx = curVoice ? viVoices.findIndex(function (v) { return v.name === curVoice.name; }) : -1;
+          const nextVoice = viVoices[(curIdx + 1) % viVoices.length];
+          safeSetStorage(LS_PDF_VOICE_NAME, nextVoice.name);
+          updateVoiceButtonLabel();
+          showToast("🎙️ Đã đổi sang giọng: " + nextVoice.name);
           if (pdfSpeechState.playing && !pdfSpeechState.paused) {
             startReadingPdfPage(pdfSpeechState.currentPage, pdfSpeechState.chunkIndex);
           }
