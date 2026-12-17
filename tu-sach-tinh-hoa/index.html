@@ -1692,7 +1692,7 @@
   <!-- Nạp dữ liệu & thư viện cục bộ chuẩn UTF-8 Zero-CORS; tự động fallback CDN nếu thiếu file cục bộ -->
   <script src="./vendor/page-flip.browser.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js';document.head.appendChild(s);"></script>
   <script src="./vendor/pdf.min.js" onerror="var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';document.head.appendChild(s);"></script>
-  <script src="./books_data.js?v=20261217_audio1"></script>
+  <script src="./books_data.js?v=20261217_audio2"></script>
   <script>
     (function () {
       "use strict";
@@ -3895,7 +3895,7 @@
             await cache.addAll([
               "./",
               "./index.html",
-              "./books_data.js?v=20261217_audio1",
+              "./books_data.js?v=20261217_audio2",
               "./manifest.webmanifest",
               "./icon.svg",
               "./vendor/page-flip.browser.min.js",
@@ -3989,25 +3989,65 @@
         }
       }
 
+      function pickWarmFemaleViVoice() {
+        if (!("speechSynthesis" in window)) return null;
+        const voices = window.speechSynthesis.getVoices() || [];
+        const viVoices = voices.filter(function (v) {
+          const lang = (v.lang || "").toLowerCase();
+          const name = (v.name || "").toLowerCase();
+          return lang.startsWith("vi") || name.includes("vietnam") || name.includes("tiếng việt");
+        });
+        if (!viVoices.length) return null;
+        const isMale = function (v) {
+          const n = (v.name || "").toLowerCase();
+          return n.includes("namminh") || n.includes("nam minh") || n.includes("male") || /\ban\b/.test(n);
+        };
+        const hoaiMy = viVoices.find(function (v) {
+          const n = (v.name || "").toLowerCase();
+          return n.includes("hoaimy") || n.includes("hoai my");
+        });
+        if (hoaiMy) return hoaiMy;
+        const femaleNamed = viVoices.find(function (v) {
+          const n = (v.name || "").toLowerCase();
+          return !isMale(v) && (
+            n.includes("female") || n.includes("linh") || n.includes("lan") ||
+            n.includes("mai") || n.includes("chi") || n.includes("google")
+          );
+        });
+        if (femaleNamed) return femaleNamed;
+        return viVoices.find(function (v) { return !isMale(v); }) || viVoices[0];
+      }
+
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.getVoices(); } catch (_) {}
+        if ("onvoiceschanged" in window.speechSynthesis) {
+          window.speechSynthesis.onvoiceschanged = function () {
+            try { window.speechSynthesis.getVoices(); } catch (_) {}
+          };
+        }
+      }
+
       function splitTextIntoSpeechChunks(rawText) {
         const cleaned = String(rawText || "").replace(/\s+/g, " ").trim();
         if (!cleaned) return [];
         const rawSentences = cleaned.split(/(?<=[.!?…。;:])\s+/);
         const chunks = [];
         let buffer = "";
+        const MAX_CHUNK = 520;
         for (let i = 0; i < rawSentences.length; i++) {
           let part = rawSentences[i].trim();
           if (!part) continue;
-          while (part.length > 220) {
-            let cut = part.lastIndexOf(" ", 220);
-            if (cut < 80) cut = 220;
+          while (part.length > MAX_CHUNK) {
+            let cut = part.lastIndexOf(",", MAX_CHUNK);
+            if (cut < 180) cut = part.lastIndexOf(" ", MAX_CHUNK);
+            if (cut < 120) cut = MAX_CHUNK;
             if (buffer) { chunks.push(buffer); buffer = ""; }
             chunks.push(part.slice(0, cut).trim());
             part = part.slice(cut).trim();
           }
           if (!buffer) {
             buffer = part;
-          } else if ((buffer.length + 1 + part.length) <= 220) {
+          } else if ((buffer.length + 1 + part.length) <= MAX_CHUNK) {
             buffer += " " + part;
           } else {
             chunks.push(buffer);
@@ -4016,6 +4056,33 @@
         }
         if (buffer) chunks.push(buffer);
         return chunks;
+      }
+
+      function getCurrentVisibleBookPage(totalPdfPages) {
+        if (state.activeViewMode === "3d" && state.pageFlipInstance && typeof state.pageFlipInstance.getCurrentPageIndex === "function") {
+          const totalFlip = typeof state.pageFlipInstance.getPageCount === "function" ? state.pageFlipInstance.getPageCount() : 0;
+          if (!totalPdfPages || totalFlip === totalPdfPages || totalFlip > 10) {
+            return (state.pageFlipInstance.getCurrentPageIndex() || 0) + 1;
+          }
+        }
+        if (state.activeViewMode === "full") {
+          const scrollInp = document.getElementById("scrollPageJumpInput");
+          const val = scrollInp ? parseInt(scrollInp.value, 10) : 0;
+          if (val > 0) return val;
+        }
+        return 0;
+      }
+
+      function syncBookViewToPage(pageNum) {
+        if (state.activeViewMode === "3d" && state.pageFlipInstance && typeof state.pageFlipInstance.getPageCount === "function") {
+          const totalFlip = state.pageFlipInstance.getPageCount();
+          if (pdfSpeechState.numPages && totalFlip === pdfSpeechState.numPages) {
+            const targetIdx = Math.max(0, Math.min(totalFlip - 1, pageNum - 1));
+            if (state.pageFlipInstance.getCurrentPageIndex() !== targetIdx) {
+              try { state.pageFlipInstance.flip(targetIdx); } catch (_) {}
+            }
+          }
+        }
       }
 
       function updatePdfSpeechButtonsUI() {
@@ -4070,7 +4137,25 @@
         if (!pdfSpeechState.pdfDoc) return [];
         const page = await pdfSpeechState.pdfDoc.getPage(pageNum);
         const textContent = await page.getTextContent();
-        const raw = (textContent.items || []).map(function (it) { return it.str || ""; }).join(" ");
+        let raw = "";
+        const items = textContent.items || [];
+        for (let i = 0; i < items.length; i++) {
+          const it = items[i];
+          const str = (it.str || "").trim();
+          if (!str) {
+            if (it.hasEOL && raw && !/[.!?…:;,\n]$/.test(raw)) raw += " ";
+            continue;
+          }
+          if (raw) {
+            if (raw.endsWith("-")) {
+              raw = raw.slice(0, -1) + str;
+            } else {
+              raw += " " + str;
+            }
+          } else {
+            raw = str;
+          }
+        }
         return splitTextIntoSpeechChunks(raw);
       }
 
@@ -4098,8 +4183,8 @@
         const utter = new SpeechSynthesisUtterance(text);
         utter.lang = "vi-VN";
         utter.rate = PDF_SPEECH_RATES[pdfSpeechState.rateIdx] || 1.0;
-        const voices = window.speechSynthesis.getVoices() || [];
-        const viVoice = voices.find(function (v) { return v.lang && v.lang.toLowerCase().startsWith("vi"); });
+        utter.pitch = 0.92;
+        const viVoice = pickWarmFemaleViVoice();
         if (viVoice) utter.voice = viVoice;
 
         utter.onend = function () {
@@ -4158,6 +4243,7 @@
         pdfSpeechState.chunks = chunks;
         pdfSpeechState.chunkIndex = Math.min(startChunkIdx || 0, chunks.length - 1);
         savePdfSpeechPage(pdfSpeechState.slug, pageNum);
+        syncBookViewToPage(pageNum);
         updatePdfSpeechButtonsUI();
         speakCurrentPdfChunk(token);
       }
@@ -4185,8 +4271,9 @@
         }
 
         if (pdfSpeechState.slug === book.slug && pdfSpeechState.pdfDoc) {
+          const visiblePage = getCurrentVisiblePdfPage(pdfSpeechState.numPages);
           const savedMap = getSavedPdfSpeechPages();
-          const resumePage = savedMap[book.slug] || pdfSpeechState.currentPage || 1;
+          const resumePage = (visiblePage > 1) ? visiblePage : (savedMap[book.slug] || pdfSpeechState.currentPage || 1);
           await startReadingPdfPage(resumePage, 0);
           return;
         }
@@ -4217,8 +4304,10 @@
           const doc = await pdfjsLib.getDocument(loadParams).promise;
           pdfSpeechState.pdfDoc = doc;
           pdfSpeechState.numPages = doc.numPages || 1;
+          const visiblePage = getCurrentVisiblePdfPage(pdfSpeechState.numPages);
           const savedMap = getSavedPdfSpeechPages();
-          const startAt = Math.max(1, Math.min(pdfSpeechState.numPages, savedMap[book.slug] || 1));
+          const preferredPage = (visiblePage > 1) ? visiblePage : (savedMap[book.slug] || 1);
+          const startAt = Math.max(1, Math.min(pdfSpeechState.numPages, preferredPage));
           pdfSpeechState.currentPage = startAt;
           updatePdfSpeechButtonsUI();
           await startReadingPdfPage(startAt, 0);
@@ -4294,6 +4383,16 @@
           if (!pdfSpeechState.pdfDoc) return;
           const p = parseInt(pdfSpeechPageInputEl.value, 10) || 1;
           startReadingPdfPage(Math.max(1, Math.min(pdfSpeechState.numPages, p)), 0);
+        });
+      }
+
+      if (pdfSpeechPageInputEl) {
+        pdfSpeechPageInputEl.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" && pdfSpeechState.pdfDoc) {
+            e.preventDefault();
+            const p = parseInt(pdfSpeechPageInputEl.value, 10) || 1;
+            startReadingPdfPage(Math.max(1, Math.min(pdfSpeechState.numPages, p)), 0);
+          }
         });
       }
 
