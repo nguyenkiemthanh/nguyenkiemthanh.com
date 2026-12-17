@@ -12,7 +12,7 @@ window.TUSACH_META = {
   ],
   "books_per_page": 12,
   "flipbook_engine": "self_hosted_pdfjs_stpageflip",
-  "apps_script_reader_url": "",
+  "apps_script_reader_url": "https://script.google.com/macros/s/AKfycbyvuWZDO17JSwpE2OQUaoIszPiws3fTW4_E8lgN4b1XJzj0tU_ZXvw9bfMJKl1g1Rf2/exec",
   "built_at": "2026-12-09T14:50:59.532735+00:00",
   "total_books": 241
 };
