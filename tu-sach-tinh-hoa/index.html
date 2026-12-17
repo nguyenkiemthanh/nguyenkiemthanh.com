@@ -1700,7 +1700,7 @@
   <!-- Nạp dữ liệu & thư viện cục bộ chuẩn UTF-8 Zero-CORS; tự động fallback CDN nếu thiếu file cục bộ -->
   <script src="./vendor/page-flip.browser.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js';document.head.appendChild(s);"></script>
   <script src="./vendor/pdf.min.js" onerror="var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';document.head.appendChild(s);"></script>
-  <script src="./books_data.js?v=20261217_audio4"></script>
+  <script src="./books_data.js?v=20261217_audio5"></script>
   <script>
     (function () {
       "use strict";
@@ -3906,7 +3906,7 @@
             await cache.addAll([
               "./",
               "./index.html",
-              "./books_data.js?v=20261217_audio4",
+              "./books_data.js?v=20261217_audio5",
               "./manifest.webmanifest",
               "./icon.svg",
               "./vendor/page-flip.browser.min.js",
@@ -4112,7 +4112,7 @@
         const rawSentences = cleaned.split(/(?<=[.!?…。;:])\s+/);
         const chunks = [];
         let buffer = "";
-        const MAX_CHUNK = 320;
+        const MAX_CHUNK = 185;
         for (let i = 0; i < rawSentences.length; i++) {
           let part = rawSentences[i].trim();
           if (!part) continue;
@@ -4204,10 +4204,37 @@
         }
       }
 
+      const pdfTtsAudio = new Audio();
+      pdfTtsAudio.preload = "auto";
+      const TTS_MP3_CACHE = new Map();
+
+      async function fetchTtsMp3DataUrl(text) {
+        const key = String(text || "").trim();
+        if (!key) return null;
+        if (TTS_MP3_CACHE.has(key)) return TTS_MP3_CACHE.get(key);
+        const readerUrl = getAppsScriptReaderUrl();
+        if (!readerUrl) return null;
+        try {
+          const resp = await fetch(readerUrl + "?tts=" + encodeURIComponent(key.slice(0, 190)));
+          const json = await resp.json();
+          if (json && json.ok && json.base64) {
+            const dataUrl = "data:audio/mpeg;base64," + json.base64;
+            if (TTS_MP3_CACHE.size > 30) {
+              const firstKey = TTS_MP3_CACHE.keys().next().value;
+              TTS_MP3_CACHE.delete(firstKey);
+            }
+            TTS_MP3_CACHE.set(key, dataUrl);
+            return dataUrl;
+          }
+        } catch (_) {}
+        return null;
+      }
+
       function stopPdfSpeech(closeBar) {
         pdfSpeechState.sessionToken++;
         pdfSpeechState.playing = false;
         pdfSpeechState.paused = false;
+        try { pdfTtsAudio.pause(); pdfTtsAudio.onended = null; pdfTtsAudio.onerror = null; } catch (_) {}
         if ("speechSynthesis" in window) {
           try { window.speechSynthesis.cancel(); } catch (_) {}
         }
@@ -4250,7 +4277,7 @@
         return splitTextIntoSpeechChunks(raw);
       }
 
-      function speakCurrentPdfChunk(token) {
+      async function speakCurrentPdfChunk(token) {
         if (token !== pdfSpeechState.sessionToken || !pdfSpeechState.playing || pdfSpeechState.paused) return;
         if (pdfSpeechState.chunkIndex >= pdfSpeechState.chunks.length) {
           if (pdfSpeechState.currentPage < pdfSpeechState.numPages) {
@@ -4271,6 +4298,33 @@
           "🎧 Đang đọc Trang " + pdfSpeechState.currentPage + " / " + pdfSpeechState.numPages +
           " (đoạn " + (pdfSpeechState.chunkIndex + 1) + "/" + pdfSpeechState.chunks.length + ")";
 
+        // Ưu tiên phát MP3 giọng nữ tiếng Việt chuẩn (qua Apps Script) + tải trước đoạn sau
+        const mp3Url = await fetchTtsMp3DataUrl(text);
+        if (token !== pdfSpeechState.sessionToken || !pdfSpeechState.playing || pdfSpeechState.paused) return;
+
+        if (mp3Url) {
+          if (pdfSpeechState.chunkIndex + 1 < pdfSpeechState.chunks.length) {
+            fetchTtsMp3DataUrl(pdfSpeechState.chunks[pdfSpeechState.chunkIndex + 1]);
+          }
+          try {
+            pdfTtsAudio.onended = function () {
+              if (token !== pdfSpeechState.sessionToken) return;
+              pdfSpeechState.chunkIndex++;
+              speakCurrentPdfChunk(token);
+            };
+            pdfTtsAudio.onerror = function () {
+              if (token !== pdfSpeechState.sessionToken) return;
+              pdfSpeechState.chunkIndex++;
+              speakCurrentPdfChunk(token);
+            };
+            pdfTtsAudio.src = mp3Url;
+            pdfTtsAudio.playbackRate = PDF_SPEECH_RATES[pdfSpeechState.rateIdx] || 1.0;
+            await pdfTtsAudio.play();
+            return;
+          } catch (_) {}
+        }
+
+        // Fallback về Web Speech nếu thiết bị offline hoặc chưa bật TTS MP3
         const utter = new SpeechSynthesisUtterance(text);
         utter.lang = "vi-VN";
         utter.rate = PDF_SPEECH_RATES[pdfSpeechState.rateIdx] || 1.0;
@@ -4297,6 +4351,7 @@
       async function startReadingPdfPage(startPage, startChunkIdx) {
         if (!pdfSpeechState.pdfDoc || !("speechSynthesis" in window)) return;
         const token = ++pdfSpeechState.sessionToken;
+        try { pdfTtsAudio.pause(); pdfTtsAudio.onended = null; } catch (_) {}
         try { window.speechSynthesis.cancel(); } catch (_) {}
 
         pdfSpeechState.playing = true;
@@ -4441,6 +4496,7 @@
           if (pdfSpeechState.playing && !pdfSpeechState.paused) {
             pdfSpeechState.sessionToken++;
             pdfSpeechState.paused = true;
+            try { pdfTtsAudio.pause(); } catch (_) {}
             try { window.speechSynthesis.cancel(); } catch (_) {}
             releasePdfWakeLock();
             pdfSpeechStatusEl.textContent = "⏸ Đã tạm dừng ở Trang " + pdfSpeechState.currentPage + " / " + pdfSpeechState.numPages;

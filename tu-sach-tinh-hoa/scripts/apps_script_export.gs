@@ -1,23 +1,33 @@
 /**
  * Google Apps Script Bridge - Tủ Sách Tinh Hoa (Kiêm Thành)
- * Cho phép website đọc toàn văn file PDF từ Google Drive để:
- *  1) Hiển thị Sách Lật 3D StPageFlip
- *  2) Đọc thành tiếng toàn văn PDF (Nghe khi đi đường)
- *
- * Cách triển khai (chỉ làm 1 lần):
- *  1. Truy cập https://script.google.com -> Dự án mới (New Project)
- *  2. Xóa code mặc định, dán toàn bộ đoạn code này vào -> Lưu (Ctrl+S)
- *  3. Bấm "Triển khai" (Deploy) -> "Tùy chọn triển khai mới" (New deployment)
- *  4. Loại: Ứng dụng web (Web app)
- *     - Thực thi dưới danh nghĩa (Execute as): Tôi (Me)
- *     - Người có quyền truy cập (Who has access): Bất kỳ ai (Anyone)
- *  5. Copy URL Web App (.../exec) dán vào mục "🔗 Luồng 3D" trên Tủ Sách Tinh Hoa.
+ * Cho phép website:
+ *  1) Đọc toàn văn file PDF từ Google Drive (?id=FILE_ID)
+ *  2) Tạo audio MP3 giọng nữ tiếng Việt chuẩn tự nhiên (?tts=TEXT)
  */
 function doGet(e) {
   try {
+    var ttsText = (e && e.parameter && e.parameter.tts) ? String(e.parameter.tts).trim() : "";
+    if (ttsText) {
+      var q = ttsText.slice(0, 195);
+      var ttsUrl = "https://translate.google.com/translate_tts?ie=UTF-8&tl=vi&client=tw-ob&q=" + encodeURIComponent(q);
+      var res = UrlFetchApp.fetch(ttsUrl, {
+        muteHttpExceptions: true,
+        headers: { "User-Agent": "Mozilla/5.0" }
+      });
+      if (res.getResponseCode() === 200) {
+        var mp3Bytes = res.getContent();
+        return jsonOut({
+          ok: true,
+          mime: "audio/mpeg",
+          base64: Utilities.base64Encode(mp3Bytes)
+        });
+      }
+      return jsonOut({ ok: false, error: "TTS HTTP " + res.getResponseCode() });
+    }
+
     var fileId = (e && e.parameter && e.parameter.id) ? String(e.parameter.id).trim() : "";
     if (!fileId) {
-      return jsonOut({ ok: false, error: "Thiếu tham số id của file Google Drive." });
+      return jsonOut({ ok: false, error: "Thiếu tham số id hoặc tts." });
     }
     var file = DriveApp.getFileById(fileId);
     var blob = file.getBlob();
