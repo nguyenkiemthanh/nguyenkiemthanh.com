@@ -1,8 +1,8 @@
-const CACHE_NAME = "kiemthanh-tusach-offline-v8";
+const CACHE_NAME = "kiemthanh-tusach-offline-v9";
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./books_data.js?v=20261217_audio3",
+  "./books_data.js?v=20261217_audio4",
   "./manifest.webmanifest",
   "./icon.svg",
   "./vendor/page-flip.browser.min.js",
